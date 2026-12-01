@@ -1,5 +1,7 @@
 # Recolección histórica de Extremadura desde la web SIAR
 
+> **Nota histórica:** este documento refleja el estado previo a la incorporación de Extremadura a V3 y al nuevo panel. Para el funcionamiento posterior, véase [Recolector web por comunidades y revisión previa a V3](recolector-web-comunidades-validacion-20261201.md). Los datos de Extremadura y sus pendientes se incorporaron después de esta fotografía; no interpretes las frases en presente de este documento como el estado actual.
+
 Fecha de comprobación: 1 de diciembre de 2026, hora del servidor. Documento operativo y de procedencia; no es una validación científica ni una importación a SIAR Sync V3.
 
 ## Objetivo y alcance

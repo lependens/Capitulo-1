@@ -4,6 +4,10 @@ V3 tiene publicaciones de [CSV evolutivos](../datos_siar_v3) registradas en GitH
 
 Componente FastAPI para consultar SIAR y sincronizar los CSV diarios de estaciones de Baleares. La interfaz se sirve desde `templates/index.html`; la lógica de descarga y sincronización está en `siar_worker.py`.
 
+## Recolección web independiente
+
+- [Recolección histórica de Extremadura sin API: procedencia y criterios para V3](docs/recoleccion-web-extremadura-20261201.md). Datos candidatos; incorporación a V3 pendiente de validación y procedimiento.
+
 ## Estado de producción
 
 **Actualizado: 2026-10-23. SIAR-SYNC-RUNTIME = HOLD.** v2.3.2 y v2.3.3 fueron desplegadas y validadas; v2.3.3 es la versión canónica en GitHub, no una PR pendiente. El despliegue conocido está en `/home/josep/siar-sync`; esta copia no sustituye ni actualiza producción.

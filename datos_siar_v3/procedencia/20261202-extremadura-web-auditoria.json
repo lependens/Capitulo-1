@@ -1,0 +1,582 @@
+{
+  "source": "SIAR web, recolección automatizada sin API",
+  "scope": "Extremadura",
+  "created_utc": "2026-12-02",
+  "source_snapshot_sha256": "80cb457cca6491defac49ef7fd9c047ea3acef7a84bb9381e017a35c734cf145",
+  "source_manifest_sha256": "2c6cb7ae21b56c60b17958cf0dcbc424c737663a336de5da849bbc3f6542e997",
+  "stations": 56,
+  "rows": 337385,
+  "csvs": [
+    {
+      "station": "BA01",
+      "rows": 9789,
+      "csv_sha256": "ae4c9c016b5cb982c5ade5965488b92b4541e38a0c4b51f8ea7bb58ed765e520"
+    },
+    {
+      "station": "BA02",
+      "rows": 9820,
+      "csv_sha256": "fbc291da3fc84afd2792cf8e0c0d0bcb55d0dd6136d13b9eb11f597d5da17831"
+    },
+    {
+      "station": "BA04",
+      "rows": 9816,
+      "csv_sha256": "39cb93c7b2fc497fe8063c40a299a1ac59c65e8e0d1d9e8b11d6b4c66a765a08"
+    },
+    {
+      "station": "BA05",
+      "rows": 9805,
+      "csv_sha256": "c5057e846805e08d3416980913263635274712daa89fbef8b3f0e74d31ff2983"
+    },
+    {
+      "station": "BA06",
+      "rows": 9806,
+      "csv_sha256": "7fe9fe782fe53bb2f05ae30a949925e4ac4c16288928f6b5ad2012644a450ca7"
+    },
+    {
+      "station": "BA08",
+      "rows": 6150,
+      "csv_sha256": "488be68dc63e87933105e5f869e8cdada7c3f5b5b79ef9e2b36fa1a35200c5e6"
+    },
+    {
+      "station": "BA09",
+      "rows": 6141,
+      "csv_sha256": "89dd080810d62c6d62d056d2274bf4aaca16e9df8b46707c4d2033784cf19e0e"
+    },
+    {
+      "station": "BA101",
+      "rows": 8740,
+      "csv_sha256": "457708ce09ccb4ac5f91d206f97dd0b91a9a32bf9a6ad92e2a87f1edc8b65fd9"
+    },
+    {
+      "station": "BA102",
+      "rows": 7386,
+      "csv_sha256": "4f1c7515d876710fd67e9d355cc6ba6752fbde6733bc09a184db931e20fc3199"
+    },
+    {
+      "station": "BA103",
+      "rows": 7273,
+      "csv_sha256": "2edc7726fa84e01bb9ff754ce0b80d60c5f45b5c9000b381c887596646f2ff40"
+    },
+    {
+      "station": "BA104",
+      "rows": 6789,
+      "csv_sha256": "c343e2d2e2dcdb49f70031ee20f987fbb31e22065bf5435f7deb2b31108567c1"
+    },
+    {
+      "station": "BA105",
+      "rows": 6188,
+      "csv_sha256": "78c6e53b51ab8a38a326b70fccb0dd12d0128970cc7210c35af827721a7c1b4c"
+    },
+    {
+      "station": "BA106",
+      "rows": 5475,
+      "csv_sha256": "70c897998e6c64fc7e926a2902f45a7220cea90349b38107d2e5e308cb570533"
+    },
+    {
+      "station": "BA107",
+      "rows": 1333,
+      "csv_sha256": "c7ddccdfd0b951f417f8c54ea88b6e8ec7376ed365bc1df132fb6133b0268e86"
+    },
+    {
+      "station": "BA108",
+      "rows": 1317,
+      "csv_sha256": "4d8642d1cd60c08455daa3469fb3eb3e6950db0211a7978c6af9f0e3dd8e7a6e"
+    },
+    {
+      "station": "BA109",
+      "rows": 756,
+      "csv_sha256": "43b19c0dccdfc5bbc290b5c517cfa7e86f5fe196de3e8d9765c5d0a1b4d06188"
+    },
+    {
+      "station": "BA203",
+      "rows": 9826,
+      "csv_sha256": "ac8d61d56251f090afb7b509cacb32542a7742d18727bc7eb5dfb16eb866c41e"
+    },
+    {
+      "station": "BA204",
+      "rows": 9824,
+      "csv_sha256": "89f295c77228c13b8b6a8500ab37e80a3c36d1ac9fc178b62c4dc4643013a26a"
+    },
+    {
+      "station": "BA205",
+      "rows": 9811,
+      "csv_sha256": "d939e16e048341d0b5ec24b56e927af427e3ecfc54c191ded7330f07f65949e4"
+    },
+    {
+      "station": "BA206",
+      "rows": 9824,
+      "csv_sha256": "f09ac2f424ee3c252ad877f7a6b2cfcbb870b5b848151ce15fd517a82923856f"
+    },
+    {
+      "station": "BA210",
+      "rows": 9772,
+      "csv_sha256": "ad821c464975ca92c27c436009a5477b5ce03bfe0c6aa4e0bc0c24ea01e77202"
+    },
+    {
+      "station": "CC01",
+      "rows": 9810,
+      "csv_sha256": "97d1109b0d1bdd9990d2d34e47842f1f3a3a8cb44be7912e5d5a0574dfcf74f7"
+    },
+    {
+      "station": "CC04",
+      "rows": 9813,
+      "csv_sha256": "0b69defc0085c08054e47f4a9103a7dde0a82e184128f4a5936e86470cc36299"
+    },
+    {
+      "station": "CC07",
+      "rows": 9819,
+      "csv_sha256": "5e8fcfff8a2bb01de0b2bd9d2dbeccaa1814bad671ab5ce8d4539049f0d4b403"
+    },
+    {
+      "station": "CC09",
+      "rows": 9808,
+      "csv_sha256": "a381a5c684c36abac6e146d9bce5be551181a9791b39a02eef2a6260a731bfd0"
+    },
+    {
+      "station": "CC10",
+      "rows": 9823,
+      "csv_sha256": "58e267efd630a19103aa9f4b80d99630f63f23ce840fcae56ff61bc0230a8a9c"
+    },
+    {
+      "station": "CC11",
+      "rows": 9788,
+      "csv_sha256": "c0d29b8315c3a41c644f33dda096ec86086353f1faecd97f6b85ae46b2f3e6e6"
+    },
+    {
+      "station": "CC12",
+      "rows": 9811,
+      "csv_sha256": "8a4019610d0942a4b9ea657f74a5148e6ed502c153fc05bfb426620c87e2dc1f"
+    },
+    {
+      "station": "CC14",
+      "rows": 9263,
+      "csv_sha256": "4cba47df0e103857db8ab46de2e92688d665c557072770fba3d6612c95c9c18c"
+    },
+    {
+      "station": "CC16",
+      "rows": 7334,
+      "csv_sha256": "ad093342a66a64b13f12d98a873cf72309aca0aec2e31c5974f06838e1a4b8b1"
+    },
+    {
+      "station": "CC17",
+      "rows": 7351,
+      "csv_sha256": "d410f51a9b2c28c808b122b8cd24a6522a5ea6dc15ff7031c4c45cff20ac8738"
+    },
+    {
+      "station": "CC18",
+      "rows": 6096,
+      "csv_sha256": "adc6e26d82d6a62b2a8a2348a8b2297275bf7b874e052e14db2f64fa3ce0b309"
+    },
+    {
+      "station": "CC19",
+      "rows": 5616,
+      "csv_sha256": "4aff666087a64d3791043995596ae8ec3396fdf9cba046c61cdcfb965ddfc836"
+    },
+    {
+      "station": "CC101",
+      "rows": 8272,
+      "csv_sha256": "ba5d2435082b757faa528f548955b572eedd60958c8d69dbdc62a55659882371"
+    },
+    {
+      "station": "CC103",
+      "rows": 7189,
+      "csv_sha256": "803de12eb627c61bcfdfc75e6dc406ab8190183d5ed80edf8c812f6e13c727c5"
+    },
+    {
+      "station": "CC104",
+      "rows": 6933,
+      "csv_sha256": "fdee2ada4028582de6e28624cd802fe6d4f87c1cfe53e6909bc812e177c8f156"
+    },
+    {
+      "station": "CC105",
+      "rows": 5981,
+      "csv_sha256": "a003b5e7065ef329240e39a63dea15b80a2d80a3c7ffd4508bd86e2efaec6da7"
+    },
+    {
+      "station": "CC107",
+      "rows": 1689,
+      "csv_sha256": "d130545d1d6cbfb3f7626ddece47f8b56d9bf459aa3e5d5d9b8f792a62f89b21"
+    },
+    {
+      "station": "CC108",
+      "rows": 1252,
+      "csv_sha256": "857126e1d492fae80551a684b351122df63bc6cc491a690658401124a3ac808b"
+    },
+    {
+      "station": "CC109",
+      "rows": 1253,
+      "csv_sha256": "c42b0bc8fa4c4de7114a453cc6b5194fb3d9b426c3db2d5fc3516c1bb226ce7c"
+    },
+    {
+      "station": "BA03",
+      "rows": 3637,
+      "csv_sha256": "31b64991e33113b647bb4a0517b807367827b1b2197185ab3a17867bc9b42014"
+    },
+    {
+      "station": "BA07",
+      "rows": 3171,
+      "csv_sha256": "35b1d9f6a9823fd01d96b60f86c39488be285eb09f3a09170c86d5166a6ff3de"
+    },
+    {
+      "station": "BA201",
+      "rows": 720,
+      "csv_sha256": "a83273d59eb039078e476bdce44d4855851ecbb1c834b5acdb8483dd0825403c"
+    },
+    {
+      "station": "BA202",
+      "rows": 879,
+      "csv_sha256": "b9418db9389e5bb3b00c0d87962f6f8365e77efcfa3c3968cd2debbe7da1a3b7"
+    },
+    {
+      "station": "BA207",
+      "rows": 2105,
+      "csv_sha256": "8701031dcca20739ef4f3a3120afe195f4ae82d9b93665aa613ebab537c33bae"
+    },
+    {
+      "station": "BA208",
+      "rows": 186,
+      "csv_sha256": "2a61ab2abef8d9f5e20f65d019dba7919bd72a27f44c8a5b5aadfaaaac83f1e3"
+    },
+    {
+      "station": "BA209",
+      "rows": 874,
+      "csv_sha256": "6e2ef712cce30753d3febc58fd9e40d3317567aefb8ab8c4e63e9b6012c02439"
+    },
+    {
+      "station": "CC02",
+      "rows": 843,
+      "csv_sha256": "9d7f4731ce6c7da929ddddc0bae66c3a0527d43f1286087bd474d62755135733"
+    },
+    {
+      "station": "CC03",
+      "rows": 4149,
+      "csv_sha256": "16584df73a62489438bcba75e37e30d3349c01c1bc49cb79fba22b88cb6ca8f7"
+    },
+    {
+      "station": "CC05",
+      "rows": 1850,
+      "csv_sha256": "3c13ff163c195c8cff12976e052af7e4970a2133019d74a324975b303de3d70e"
+    },
+    {
+      "station": "CC06",
+      "rows": 503,
+      "csv_sha256": "c96040e89ae3770d290e3b2240a2e7bf4282114e672c8954e85f77f2c8887fad"
+    },
+    {
+      "station": "CC08",
+      "rows": 3663,
+      "csv_sha256": "8b5c37ef1a0aa08e2cf869b955d4e42e2a5d27670ef8c8e4517fe0ee5b439ada"
+    },
+    {
+      "station": "CC13",
+      "rows": 9770,
+      "csv_sha256": "ef0064b048c584c6614564b9fd2c5a3712e91eaf037a19563557af493db5cace"
+    },
+    {
+      "station": "CC15",
+      "rows": 1605,
+      "csv_sha256": "38152d297d6d4048d345d7f57c66eaf451b7f908f699234d2f03ae01965c9e7f"
+    },
+    {
+      "station": "CC102",
+      "rows": 5847,
+      "csv_sha256": "afe1416182a4b692992c92092912a1eca4c95b027a435cdab802c493947b1eeb"
+    },
+    {
+      "station": "CC106",
+      "rows": 5041,
+      "csv_sha256": "2e9f904ad3ce6d00eaa5a59ff87b83a48f3b0e8876e99b2b82c1603b958d2ed6"
+    }
+  ],
+  "audit": {
+    "method": "Tres fechas por estación elegidas por muestreo reproducible y consultadas de nuevo en SIAR web; comparación de las variables V3 salvo temperatura de suelo",
+    "seed": "18f475e5e3330e1cbdd685a225470822af5030dcad62b44e281ba4986cd91681",
+    "results": "PASS",
+    "dates_checked": 168,
+    "dates_by_station": {
+      "BA01": [
+        "2004-12-12",
+        "2015-02-16",
+        "2023-12-02"
+      ],
+      "BA02": [
+        "2004-08-12",
+        "2007-07-12",
+        "2025-07-21"
+      ],
+      "BA04": [
+        "2002-10-25",
+        "2005-04-11",
+        "2009-10-15"
+      ],
+      "BA05": [
+        "2002-10-15",
+        "2011-03-24",
+        "2023-01-16"
+      ],
+      "BA06": [
+        "2007-09-01",
+        "2011-04-27",
+        "2026-04-19"
+      ],
+      "BA08": [
+        "2010-03-24",
+        "2022-04-07",
+        "2022-07-03"
+      ],
+      "BA09": [
+        "2013-09-13",
+        "2019-09-01",
+        "2023-01-19"
+      ],
+      "BA101": [
+        "2013-08-18",
+        "2022-04-24",
+        "2023-02-09"
+      ],
+      "BA102": [
+        "2009-11-20",
+        "2015-11-21",
+        "2021-03-23"
+      ],
+      "BA103": [
+        "2008-10-11",
+        "2012-11-22",
+        "2019-10-22"
+      ],
+      "BA104": [
+        "2016-06-14",
+        "2020-01-10",
+        "2024-10-12"
+      ],
+      "BA105": [
+        "2012-06-27",
+        "2023-02-16",
+        "2024-06-27"
+      ],
+      "BA106": [
+        "2023-12-10",
+        "2024-06-14",
+        "2025-02-03"
+      ],
+      "BA107": [
+        "2023-11-12",
+        "2024-07-07",
+        "2026-03-14"
+      ],
+      "BA108": [
+        "2023-06-16",
+        "2024-02-17",
+        "2025-04-20"
+      ],
+      "BA109": [
+        "2024-12-06",
+        "2025-01-15",
+        "2025-02-02"
+      ],
+      "BA203": [
+        "2004-12-15",
+        "2022-04-06",
+        "2026-11-23"
+      ],
+      "BA204": [
+        "2001-08-20",
+        "2004-12-08",
+        "2008-05-26"
+      ],
+      "BA205": [
+        "2005-12-09",
+        "2007-06-14",
+        "2023-01-21"
+      ],
+      "BA206": [
+        "2000-06-30",
+        "2018-12-07",
+        "2021-01-15"
+      ],
+      "BA210": [
+        "2018-07-18",
+        "2021-03-15",
+        "2023-04-24"
+      ],
+      "CC01": [
+        "2011-08-28",
+        "2024-08-14",
+        "2024-10-24"
+      ],
+      "CC04": [
+        "2001-02-16",
+        "2005-08-20",
+        "2017-11-14"
+      ],
+      "CC07": [
+        "2009-01-01",
+        "2012-10-08",
+        "2015-07-06"
+      ],
+      "CC09": [
+        "2003-11-14",
+        "2006-12-15",
+        "2024-08-28"
+      ],
+      "CC10": [
+        "2000-12-27",
+        "2008-04-03",
+        "2026-07-31"
+      ],
+      "CC11": [
+        "2004-08-08",
+        "2009-08-21",
+        "2019-06-02"
+      ],
+      "CC12": [
+        "2001-12-28",
+        "2003-03-30",
+        "2023-02-09"
+      ],
+      "CC14": [
+        "2006-08-12",
+        "2012-06-11",
+        "2014-06-18"
+      ],
+      "CC16": [
+        "2007-04-06",
+        "2018-01-24",
+        "2018-07-15"
+      ],
+      "CC17": [
+        "2006-11-05",
+        "2010-05-29",
+        "2026-01-30"
+      ],
+      "CC18": [
+        "2010-07-18",
+        "2018-09-12",
+        "2021-06-11"
+      ],
+      "CC19": [
+        "2012-03-10",
+        "2014-02-01",
+        "2023-09-17"
+      ],
+      "CC101": [
+        "2008-09-25",
+        "2017-04-13",
+        "2023-10-03"
+      ],
+      "CC103": [
+        "2012-08-22",
+        "2017-12-06",
+        "2018-06-04"
+      ],
+      "CC104": [
+        "2017-01-20",
+        "2024-02-28",
+        "2025-04-22"
+      ],
+      "CC105": [
+        "2014-09-27",
+        "2018-01-05",
+        "2026-10-31"
+      ],
+      "CC107": [
+        "2022-05-03",
+        "2024-08-19",
+        "2025-11-21"
+      ],
+      "CC108": [
+        "2026-03-02",
+        "2026-03-16",
+        "2026-06-28"
+      ],
+      "CC109": [
+        "2024-12-08",
+        "2025-02-12",
+        "2026-05-25"
+      ],
+      "BA03": [
+        "2003-01-03",
+        "2003-12-22",
+        "2005-05-15"
+      ],
+      "BA07": [
+        "2002-01-23",
+        "2003-04-03",
+        "2004-06-01"
+      ],
+      "BA201": [
+        "2004-09-15",
+        "2005-08-04",
+        "2005-10-07"
+      ],
+      "BA202": [
+        "2004-11-03",
+        "2005-05-29",
+        "2005-07-31"
+      ],
+      "BA207": [
+        "2005-02-17",
+        "2005-10-12",
+        "2011-12-29"
+      ],
+      "BA208": [
+        "2004-06-19",
+        "2004-07-13",
+        "2004-10-12"
+      ],
+      "BA209": [
+        "2005-08-03",
+        "2005-09-01",
+        "2006-09-02"
+      ],
+      "CC02": [
+        "2000-05-17",
+        "2001-09-01",
+        "2001-11-08"
+      ],
+      "CC03": [
+        "2002-10-19",
+        "2004-03-25",
+        "2006-06-27"
+      ],
+      "CC05": [
+        "2001-10-22",
+        "2001-12-23",
+        "2005-02-16"
+      ],
+      "CC06": [
+        "2000-03-20",
+        "2000-07-28",
+        "2000-08-17"
+      ],
+      "CC08": [
+        "2001-07-05",
+        "2005-11-16",
+        "2007-07-10"
+      ],
+      "CC13": [
+        "2016-11-29",
+        "2016-12-09",
+        "2017-12-23"
+      ],
+      "CC15": [
+        "2002-06-09",
+        "2003-09-07",
+        "2004-03-05"
+      ],
+      "CC102": [
+        "2006-05-31",
+        "2015-05-15",
+        "2018-12-19"
+      ],
+      "CC106": [
+        "2011-12-29",
+        "2016-07-07",
+        "2018-06-26"
+      ]
+    },
+    "detailed_evidence_server": "/home/josep/siar-sync-v3-data/preparacion-extremadura-20261201/auditoria-web-20261202"
+  },
+  "ba206_soil_values_excluded": 4980,
+  "note": "Valores de temperatura de suelo web excluidos de la copia V3 según criterio anterior; originales conservados en el servidor. Fechas sin valores conservadas como pendientes según periodo de instalación y baja."
+}

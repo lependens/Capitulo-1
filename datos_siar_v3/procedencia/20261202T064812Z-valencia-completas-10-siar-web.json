@@ -1,0 +1,99 @@
+{
+  "source": "SIAR web, recolección manual automatizada sin API",
+  "scope": "Comunitat Valenciana - cuatro estaciones completadas",
+  "snapshot_sha256": "304ee7ecf81c802318c3287a79326ace80726130ec4e682acd5311240879ed8a",
+  "dates_pending_review": 4,
+  "rows": 6944,
+  "excluded_soil_extra": "Valores de suelo web excluidos de la copia V3; originales preservados en SQLite",
+  "stations": [
+    {
+      "station": "CS12",
+      "rows": 2840,
+      "csv_sha256": "5f9f8253c7a54a760bfb1f18fa33cc4d9d76467fb8e5468fd304e1324554aae2",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS13",
+      "rows": 132,
+      "csv_sha256": "1dff9e860f4b44210e89ba754100b6e67234b2e24809293fe06b8f9ac1f08b12",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V109",
+      "rows": 3584,
+      "csv_sha256": "c801d06269b81465557e15ec457f9a54dbf36d206aefe0c3a4be0398be4cc3ce",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V110",
+      "rows": 388,
+      "csv_sha256": "e85f65e8be43dc684f537d2741cc4feea058dd34ae1bd80985c094057730b15a",
+      "excluded_soil_rows": 0
+    }
+  ],
+  "dates_without_values_or_missing_from_block": 4,
+  "web_audit": {
+    "seed": "7dde7b9952e40f936e42ad0f25d975dc53646bc99cf809a8dd902fba6aff8a48",
+    "stations": 4,
+    "dates": 12,
+    "results": {
+      "CS12": [
+        {
+          "date": "2021-07-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-01-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-09-19",
+          "status": "PASS"
+        }
+      ],
+      "CS13": [
+        {
+          "date": "2026-09-07",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-09-22",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-11-06",
+          "status": "PASS"
+        }
+      ],
+      "V109": [
+        {
+          "date": "2017-05-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2017-08-31",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-12-05",
+          "status": "PASS"
+        }
+      ],
+      "V110": [
+        {
+          "date": "2026-07-10",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-08-05",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-10-19",
+          "status": "PASS"
+        }
+      ]
+    },
+    "detail_location_server": "/home/josep/siar-sync-v3-data/preparaciones-web/20261202T064812Z-valencia-completas/10/auditoria-web"
+  }
+}

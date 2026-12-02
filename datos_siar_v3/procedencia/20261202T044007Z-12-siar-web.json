@@ -1,0 +1,99 @@
+{
+  "source": "SIAR web, recolección manual automatizada sin API",
+  "scope": "Galicia",
+  "snapshot_sha256": "dc61bd54ff1cec6966b7425f99787208ff7c5c0cf9d92109ba2a6751b6ab4899",
+  "dates_pending_review": 375,
+  "rows": 30895,
+  "excluded_soil_extra": "Valores de suelo web excluidos de la copia V3; originales preservados en SQLite",
+  "stations": [
+    {
+      "station": "C01",
+      "rows": 7784,
+      "csv_sha256": "8aef6e2f0f69c3f4b1d93692fd82b869c184e421cdce3035df4ff4143c20043a",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "C02",
+      "rows": 7727,
+      "csv_sha256": "eab0f289d590e2a8d115c4394baaae6576b8ada854fa9fe559b33ed8f633c10c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "LU01",
+      "rows": 7589,
+      "csv_sha256": "9d3bf76b4bb44600fd9563b4dc48a8c82235765bc077a275c23e930c1dd29085",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "LU02",
+      "rows": 7795,
+      "csv_sha256": "5034cc5e60c1dde05cfba68be780741ca0470da2d4794c0bdc48a3e718d4c347",
+      "excluded_soil_rows": 5404
+    }
+  ],
+  "dates_without_values_or_missing_from_block": 375,
+  "web_audit": {
+    "seed": "1b153e27464d7569a93b5f041f295f4e769d89f683e52d40b69a7ebfad25f1e2",
+    "stations": 4,
+    "dates": 12,
+    "results": {
+      "C01": [
+        {
+          "date": "2018-07-08",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-01-03",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-02-16",
+          "status": "PASS"
+        }
+      ],
+      "C02": [
+        {
+          "date": "2008-12-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-08-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-11-19",
+          "status": "PASS"
+        }
+      ],
+      "LU01": [
+        {
+          "date": "2008-07-25",
+          "status": "PASS"
+        },
+        {
+          "date": "2018-07-07",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-01-25",
+          "status": "PASS"
+        }
+      ],
+      "LU02": [
+        {
+          "date": "2014-06-02",
+          "status": "PASS"
+        },
+        {
+          "date": "2018-05-09",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-04-22",
+          "status": "PASS"
+        }
+      ]
+    },
+    "detail_location_server": "/home/josep/siar-sync-v3-data/preparaciones-web/20261202T044007Z/12/auditoria-web"
+  }
+}

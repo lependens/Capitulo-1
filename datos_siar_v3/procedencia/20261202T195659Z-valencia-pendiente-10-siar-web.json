@@ -1,0 +1,1993 @@
+{
+  "source": "SIAR web, recolección manual automatizada sin API",
+  "scope": "Comunitat Valenciana - datos disponibles hasta la instantanea",
+  "snapshot_sha256": "edfd3d8cbc1891165aba733ffa8b3146adb02bd617c3b7082987158db9e9bdc7",
+  "dates_pending_review": 6597,
+  "rows": 516736,
+  "excluded_soil_extra": "Valores de suelo web excluidos de la copia V3; originales preservados en SQLite",
+  "stations": [
+    {
+      "station": "A01",
+      "rows": 79,
+      "csv_sha256": "1c384304ff0ad4ab560a39f7d3fddf50c4aa3e747574c0cf47689641e61aa018",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A02",
+      "rows": 9831,
+      "csv_sha256": "c7cca7cd43a6f8e9c98d1d42dafc2f12c7a25fe10fb08995c4566e0725c38314",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A03",
+      "rows": 9831,
+      "csv_sha256": "85a3016453b8b33420ceae05ccdebbc8d5e24f7a40707d949d89f73db6b72acd",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A04",
+      "rows": 9831,
+      "csv_sha256": "06c15bb1edf26d6117be484dc6eccef40e874cad6e977cc1b2f1b3bcebd045ef",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A05",
+      "rows": 9800,
+      "csv_sha256": "b71f9e4d2a4dcc2283b365047d1ef4c007b2d625f471281f85937d7ffe513978",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A06",
+      "rows": 9812,
+      "csv_sha256": "c0115d244097c7567befc35900131da4d88e600747df5112d34fa1a77ef82c75",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A07",
+      "rows": 2305,
+      "csv_sha256": "ce886dd1689ec0b587c285ca68810439ea2fe34d789bfa4665456de1430bc828",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A08",
+      "rows": 9718,
+      "csv_sha256": "322ed8f90e043adef491b736ac42ec893d440c842d006fc3b36db79fa3c02946",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A09",
+      "rows": 9831,
+      "csv_sha256": "8f3abc836a404b4551061111c610aee10af40bc5466daf1a4b9484c07d4c6c24",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A10",
+      "rows": 9830,
+      "csv_sha256": "f86760f086d9230efe756a3cc88dc075e5d6c643a10891c0f1cd5d059221eb69",
+      "excluded_soil_rows": 5413
+    },
+    {
+      "station": "A101",
+      "rows": 9831,
+      "csv_sha256": "da4663d543d142d716c506585adb371f8643d8c788a95693d1557178e8b4ee59",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A102",
+      "rows": 6130,
+      "csv_sha256": "eba583f333b169b6ea41ed814fb7b6d09277569a302f9cf23e8af864d333455e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A1020",
+      "rows": 6109,
+      "csv_sha256": "9896a4097a392688e64c9d646545ef7be2f3af9d294bf82a58bb368740987ce5",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A11",
+      "rows": 5191,
+      "csv_sha256": "8482acf59c385cd7ecce5a6b000fdbd1c7688820bff6e08b6cb19b2658628e94",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A12",
+      "rows": 9515,
+      "csv_sha256": "65d536d142695beed31468b08abd973de81073b6ab8eefe1495f0afae4d8ff7d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A13",
+      "rows": 9831,
+      "csv_sha256": "6981bd2e2fe8a48aebc36ee3a0d45e024d7205ea0bb87b473b0966dd0ba700e7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A14",
+      "rows": 17,
+      "csv_sha256": "3ad7f09e64ba369d0115184a5e5b144723a5af892a01d9c47448134373276d71",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A15",
+      "rows": 9831,
+      "csv_sha256": "06a28ac9537d9fb19031a8b46aa52c39074a8877ef7a4bb1424b502ea949e8ac",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A16",
+      "rows": 4646,
+      "csv_sha256": "1007d9b4a3fc6940fcccbbb370b9ef7f810ae6f61117c265b9a02b848b4c0c60",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A17",
+      "rows": 581,
+      "csv_sha256": "00b81659832809eb6a61aba822b6d853712763097950a5be6a2d5952810d5aa8",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A18",
+      "rows": 9830,
+      "csv_sha256": "a2618bc016b42ed9557b912d9c5b089982f0353a9176c4521521fb3a37e7157f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A19",
+      "rows": 9387,
+      "csv_sha256": "7a53b7d713bf81c609461b3ae7c19a30e13007a882dcc727a259740a83575bbf",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A20",
+      "rows": 8398,
+      "csv_sha256": "b26df5d43e5a1ae0c02e15946b4febb100cc157c63d2dac0fb43a6778a49e380",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "A21",
+      "rows": 4254,
+      "csv_sha256": "0d4fdb99700a2f79f835031e92beb26ac5b2e84f9c1131c30f54ac78538ddca6",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS01",
+      "rows": 9830,
+      "csv_sha256": "0a0522cf061c6941854f3e7f21dcfb144146c9641525a51d88d15768d5081cc0",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS02",
+      "rows": 604,
+      "csv_sha256": "03e238920209c16839019c33c0ff7cac04ca9da04916e8653a3acb091db883fc",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS03",
+      "rows": 9816,
+      "csv_sha256": "4b33ebb89a189afc6a29eb11381f1f11a156f562b6dbcf6891ec531ff2bb8115",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS04",
+      "rows": 5481,
+      "csv_sha256": "4643bfe8c23a73120581b4675d793e5b656ed168510d414dc98a43269d6ae5be",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS05",
+      "rows": 9415,
+      "csv_sha256": "f6d27e5309d9cc81c083ecc9a72d141adcb9ff8e9ee162c99ab209295f2f5b1a",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS06",
+      "rows": 9149,
+      "csv_sha256": "660d709ccec14aaa09da95c7472267e82d32c3b19c7723c1de23f4629e625a9b",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS07",
+      "rows": 9407,
+      "csv_sha256": "683f682994981d93f53960d53b8caf519315f8c22d1c4d4821959c4b78df0489",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS08",
+      "rows": 9150,
+      "csv_sha256": "8179968c74958761e404c57571745fa26596f8bb927dbe27eb5d40c64ddd1baf",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS09",
+      "rows": 9408,
+      "csv_sha256": "8f024c829d649e8ea2b008eede569358b11a169b06cb289a41a0717e43a9a35d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS10",
+      "rows": 2429,
+      "csv_sha256": "9a8b2cb65ca3f6d8512435cac5066e012206dcff897feae5d79293fc343a5243",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS101",
+      "rows": 9769,
+      "csv_sha256": "1174a620184fb996760c66b2567a299de6153915b853f4f5655adc561415a0fe",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CS11",
+      "rows": 6681,
+      "csv_sha256": "faa501281b6e77b1589de17cf32a8c510b5b0bcbe80b8a8fa6ce6418fa224856",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V01",
+      "rows": 9819,
+      "csv_sha256": "a32bf954ddc03d297278961885253e78fc0b0507709e660f312d93f97555e01d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V02",
+      "rows": 9831,
+      "csv_sha256": "0da25c71971e5fb8607db1780f091d913aef86bb5f8a1e01589cc946a22d32fc",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V03",
+      "rows": 4455,
+      "csv_sha256": "c0b29d33bb7aedd4f6c4ce01dee48f624516ff6d430aab0e376b68000e247423",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V04",
+      "rows": 9831,
+      "csv_sha256": "cab1605492816309e24678d769ffd96560edce62906c06922a4a196987f43f97",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V05",
+      "rows": 9640,
+      "csv_sha256": "4d8d9975b78ce985811ac57ca3b98c6e59893a4961b6c8d2e241a0a5803b88c7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V06",
+      "rows": 9389,
+      "csv_sha256": "ffe5dd99da893095eb8eb966a7c14ab9b2b0886b3b979a8d4a4c43b656304761",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V07",
+      "rows": 9828,
+      "csv_sha256": "74922c1adcfa372ce0d491a511c3f3e34f429aff2058a74b1258ca0010972a4e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V08",
+      "rows": 229,
+      "csv_sha256": "07113c5aa998702d96e9fc7a5e072225a8ef5d083d0b2c03eeefb6cdf537f5bf",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V09",
+      "rows": 70,
+      "csv_sha256": "6b68e6c723da09e2bd93dc429793edc74637ed0c1e1d16c0ce201f65d4d63845",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V10",
+      "rows": 9830,
+      "csv_sha256": "0c8513edc886e9421ec67f7e79183c37d5361de3df45f5c594450c0166f87e7b",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V101",
+      "rows": 9831,
+      "csv_sha256": "30d268c011faf6f1f54de54b0effde04fb2df792d558ca23fcc431c536c14ce7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V1010",
+      "rows": 3522,
+      "csv_sha256": "e35a36c529d88a85746c1a6763b4058a045fe10dbb7097add937c4b706bec756",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V102",
+      "rows": 9831,
+      "csv_sha256": "dcc2cf8b84a65ff43e03a905a4200761618d749ea6dfcd52457f29913c8e2267",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V1020",
+      "rows": 447,
+      "csv_sha256": "ca98291a2724f811dcc3373b08d1acc17eb1571da4f35902cd5dbb9550e998b5",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V103",
+      "rows": 9826,
+      "csv_sha256": "fa29b2fac35c9037914d39097894a692ef77570b759438da3296ebeed7ced163",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V1030",
+      "rows": 3226,
+      "csv_sha256": "f614e2141d118bf6eeb4602b6aa4e455ca95cf96b11d0ffffef6fa939147e9df",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V104",
+      "rows": 9770,
+      "csv_sha256": "535281758f8cc1f257c8436e4c931e2866a7923b39baa22e4665f97a2615ca3f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V105",
+      "rows": 702,
+      "csv_sha256": "4ceb0a98eb2fb5fa3f4fc7208a04a3ad7b903e77355d716c45eaca8f448cf530",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V106",
+      "rows": 9068,
+      "csv_sha256": "184df17f5fd827f7e9fe79bc74810dc378633171f57b56716d95e55df5bb7db7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V107",
+      "rows": 1746,
+      "csv_sha256": "43506e21887eff2ace2baf3dbf08ae482eb45a2ba16939c7a914d8cd660ae9f5",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V108",
+      "rows": 3651,
+      "csv_sha256": "f27b7441caef0404a083e504cf0c670d244bb985818deb34dd70e20cdb1c2809",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V11",
+      "rows": 28,
+      "csv_sha256": "eda7595ead878d1c710c18b681a5ccb195c1f720d9910e52e42377171518a7c4",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V12",
+      "rows": 692,
+      "csv_sha256": "ede422a64ced7d355f3724433066c6ce78e8592b01c23fbbbf84450a563008e6",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V13",
+      "rows": 1188,
+      "csv_sha256": "435b1e7e9fa3b5f1ba5c82b712bc1730f50348ba619e4bc4b6ec482752f70a36",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V14",
+      "rows": 8910,
+      "csv_sha256": "e7822c78c049510c5889ae92c0d87d520aaa5873ccf863b5919b694c15d99e40",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V16",
+      "rows": 2167,
+      "csv_sha256": "74aa6d8347acd5269e979a5b7853effb4fd19b3b11ce428e0031e2866b7bf263",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V17",
+      "rows": 9382,
+      "csv_sha256": "fdfa73d24b0432276afca72b5b1a8e8439fdc5620383f63697d5cc6b6db5f3d4",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V18",
+      "rows": 9377,
+      "csv_sha256": "ec9b2640e4be9fc5ff4ae9a9dd8078c553ac9e289a87a8dd3cab2a323606df3c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V19",
+      "rows": 9010,
+      "csv_sha256": "f9419972d3c3f61daf767fc16825f4613eeac3ff41e19ed2badceff5b051b7eb",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V20",
+      "rows": 9349,
+      "csv_sha256": "83f71e24ff80f95047ee25cd2f6c812309f6b345a4eed4c3b02df6d7ffc5ec55",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V21",
+      "rows": 9413,
+      "csv_sha256": "5e6c593f31c9c647f2d5461cf62480bc8b1bfd8d083c9d1e411957e5942d3504",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V22",
+      "rows": 9338,
+      "csv_sha256": "9fa62f0d31631aad430885ea1e3336a68a95e07d249b6257a98f8e195b6222bb",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V23",
+      "rows": 9292,
+      "csv_sha256": "6efd9108fd86077d57daf1eec5dda0cdd7e524864863ea6b0a579de043f2a948",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V24",
+      "rows": 3887,
+      "csv_sha256": "3694bd8f4dbdf66e2f963eb00a62f6117108233c5ee34c3ae2b169bc423019c2",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V25",
+      "rows": 7452,
+      "csv_sha256": "bc95fa3e80dfae014c203d9b344e49a6a511287a4e2234936ad58f400ef915fc",
+      "excluded_soil_rows": 5274
+    },
+    {
+      "station": "V26",
+      "rows": 6594,
+      "csv_sha256": "4623dd00c8cba5bcbe0b738928e22f91611ebbbc31d5aa725bad75e41377a7a0",
+      "excluded_soil_rows": 5403
+    },
+    {
+      "station": "V27",
+      "rows": 6797,
+      "csv_sha256": "295d17f3a6500d7a76235746a1e2bf3c2118c5bca68daaad0ad08cb6d07ff3ed",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V28",
+      "rows": 4754,
+      "csv_sha256": "b3c2043c8a1cdb3d324489609d51b3685b5df679718efae514ee914f7b9c951c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V29",
+      "rows": 4753,
+      "csv_sha256": "efbb554b3f8222c91e36bd8a75facb0f09c703d1ad80efd4304bd5dbe0b0998a",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "V30",
+      "rows": 4253,
+      "csv_sha256": "4262135bd0032a193570b69c4d8c979a1aae6416ff3bff16b709160f7a6715ef",
+      "excluded_soil_rows": 0
+    }
+  ],
+  "dates_without_values_or_missing_from_block": 6597,
+  "web_audit": {
+    "seed": "86fe75f71df2c570d4cb0c51f07ac1a59270b1ca4dc4012d2674e6052ad3840b",
+    "stations": 76,
+    "dates": 228,
+    "results": {
+      "A01": [
+        {
+          "date": "2000-01-23",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-01-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-02-15",
+          "status": "PASS"
+        }
+      ],
+      "A02": [
+        {
+          "date": "2007-12-05",
+          "status": "PASS"
+        },
+        {
+          "date": "2010-09-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2016-12-11",
+          "status": "PASS"
+        }
+      ],
+      "A03": [
+        {
+          "date": "2003-03-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2005-12-04",
+          "status": "PASS"
+        },
+        {
+          "date": "2011-03-14",
+          "status": "PASS"
+        }
+      ],
+      "A04": [
+        {
+          "date": "2002-02-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2002-06-21",
+          "status": "PASS"
+        },
+        {
+          "date": "2009-12-23",
+          "status": "PASS"
+        }
+      ],
+      "A05": [
+        {
+          "date": "2012-05-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-01-07",
+          "status": "PASS"
+        },
+        {
+          "date": "2024-03-23",
+          "status": "PASS"
+        }
+      ],
+      "A06": [
+        {
+          "date": "2014-10-04",
+          "status": "PASS"
+        },
+        {
+          "date": "2016-08-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-01-23",
+          "status": "PASS"
+        }
+      ],
+      "A07": [
+        {
+          "date": "2000-10-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2003-02-24",
+          "status": "PASS"
+        },
+        {
+          "date": "2006-07-06",
+          "status": "PASS"
+        }
+      ],
+      "A08": [
+        {
+          "date": "2002-04-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2005-07-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-11-11",
+          "status": "PASS"
+        }
+      ],
+      "A09": [
+        {
+          "date": "2001-03-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2003-10-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2020-02-26",
+          "status": "PASS"
+        }
+      ],
+      "A10": [
+        {
+          "date": "2016-03-05",
+          "status": "PASS"
+        },
+        {
+          "date": "2017-11-27",
+          "status": "PASS"
+        },
+        {
+          "date": "2024-01-20",
+          "status": "PASS"
+        }
+      ],
+      "A101": [
+        {
+          "date": "2007-09-30",
+          "status": "PASS"
+        },
+        {
+          "date": "2010-11-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-11-18",
+          "status": "PASS"
+        }
+      ],
+      "A102": [
+        {
+          "date": "2011-08-26",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-04-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-12-20",
+          "status": "PASS"
+        }
+      ],
+      "A1020": [
+        {
+          "date": "2010-04-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-10-27",
+          "status": "PASS"
+        },
+        {
+          "date": "2024-09-23",
+          "status": "PASS"
+        }
+      ],
+      "A11": [
+        {
+          "date": "2001-08-31",
+          "status": "PASS"
+        },
+        {
+          "date": "2004-12-03",
+          "status": "PASS"
+        },
+        {
+          "date": "2006-07-15",
+          "status": "PASS"
+        }
+      ],
+      "A12": [
+        {
+          "date": "2000-07-08",
+          "status": "PASS"
+        },
+        {
+          "date": "2016-03-25",
+          "status": "PASS"
+        },
+        {
+          "date": "2020-04-25",
+          "status": "PASS"
+        }
+      ],
+      "A13": [
+        {
+          "date": "2003-08-21",
+          "status": "PASS"
+        },
+        {
+          "date": "2010-04-30",
+          "status": "PASS"
+        },
+        {
+          "date": "2011-03-13",
+          "status": "PASS"
+        }
+      ],
+      "A14": [
+        {
+          "date": "2000-01-31",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-02-02",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-02-03",
+          "status": "PASS"
+        }
+      ],
+      "A15": [
+        {
+          "date": "2005-06-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-01-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-07-25",
+          "status": "PASS"
+        }
+      ],
+      "A16": [
+        {
+          "date": "2000-03-18",
+          "status": "PASS"
+        },
+        {
+          "date": "2003-05-10",
+          "status": "PASS"
+        },
+        {
+          "date": "2004-08-12",
+          "status": "PASS"
+        }
+      ],
+      "A17": [
+        {
+          "date": "2000-03-09",
+          "status": "PASS"
+        },
+        {
+          "date": "2002-03-24",
+          "status": "PASS"
+        },
+        {
+          "date": "2002-07-13",
+          "status": "PASS"
+        }
+      ],
+      "A18": [
+        {
+          "date": "2000-09-24",
+          "status": "PASS"
+        },
+        {
+          "date": "2002-02-03",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-02-15",
+          "status": "PASS"
+        }
+      ],
+      "A19": [
+        {
+          "date": "2023-07-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-06-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-07-26",
+          "status": "PASS"
+        }
+      ],
+      "A20": [
+        {
+          "date": "2007-12-31",
+          "status": "PASS"
+        },
+        {
+          "date": "2008-09-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2018-08-07",
+          "status": "PASS"
+        }
+      ],
+      "A21": [
+        {
+          "date": "2017-03-06",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-03-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-10-10",
+          "status": "PASS"
+        }
+      ],
+      "CS01": [
+        {
+          "date": "2008-12-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-12-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "PASS"
+        }
+      ],
+      "CS02": [
+        {
+          "date": "2000-01-04",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-11-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-12-24",
+          "status": "PASS"
+        }
+      ],
+      "CS03": [
+        {
+          "date": "2015-03-09",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-06-27",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-05-23",
+          "status": "PASS"
+        }
+      ],
+      "CS04": [
+        {
+          "date": "2010-12-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-04-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2017-01-17",
+          "status": "PASS"
+        }
+      ],
+      "CS05": [
+        {
+          "date": "2008-08-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2024-01-11",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-08-17",
+          "status": "PASS"
+        }
+      ],
+      "CS06": [
+        {
+          "date": "2002-07-18",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-09-26",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-03-05",
+          "status": "PASS"
+        }
+      ],
+      "CS07": [
+        {
+          "date": "2006-06-04",
+          "status": "PASS"
+        },
+        {
+          "date": "2007-07-03",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-07-16",
+          "status": "PASS"
+        }
+      ],
+      "CS08": [
+        {
+          "date": "2020-08-14",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-10-14",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-09-13",
+          "status": "PASS"
+        }
+      ],
+      "CS09": [
+        {
+          "date": "2006-01-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-12-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-05-05",
+          "status": "PASS"
+        }
+      ],
+      "CS10": [
+        {
+          "date": "2005-10-27",
+          "status": "PASS"
+        },
+        {
+          "date": "2006-01-23",
+          "status": "PASS"
+        },
+        {
+          "date": "2006-02-21",
+          "status": "PASS"
+        }
+      ],
+      "CS101": [
+        {
+          "date": "2009-03-22",
+          "status": "PASS"
+        },
+        {
+          "date": "2009-11-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-02-09",
+          "status": "PASS"
+        }
+      ],
+      "CS11": [
+        {
+          "date": "2014-01-31",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-10-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-03-13",
+          "status": "PASS"
+        }
+      ],
+      "V01": [
+        {
+          "date": "2011-07-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2020-04-24",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-09-18",
+          "status": "PASS"
+        }
+      ],
+      "V02": [
+        {
+          "date": "2020-12-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-11-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-02-17",
+          "status": "PASS"
+        }
+      ],
+      "V03": [
+        {
+          "date": "2006-09-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2007-05-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-02-06",
+          "status": "PASS"
+        }
+      ],
+      "V04": [
+        {
+          "date": "2007-04-04",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-02-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-07-12",
+          "status": "PASS"
+        }
+      ],
+      "V05": [
+        {
+          "date": "2011-06-23",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-05-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2016-06-25",
+          "status": "PASS"
+        }
+      ],
+      "V06": [
+        {
+          "date": "2008-10-21",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-05-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-11-30",
+          "status": "PASS"
+        }
+      ],
+      "V07": [
+        {
+          "date": "2009-07-14",
+          "status": "PASS"
+        },
+        {
+          "date": "2010-03-30",
+          "status": "PASS"
+        },
+        {
+          "date": "2011-05-06",
+          "status": "PASS"
+        }
+      ],
+      "V08": [
+        {
+          "date": "2000-02-09",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-04-05",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-05-14",
+          "status": "PASS"
+        }
+      ],
+      "V09": [
+        {
+          "date": "2000-01-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-01-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-02-12",
+          "status": "PASS"
+        }
+      ],
+      "V10": [
+        {
+          "date": "2000-10-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-11-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-05-25",
+          "status": "PASS"
+        }
+      ],
+      "V101": [
+        {
+          "date": "2005-09-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2011-04-30",
+          "status": "PASS"
+        },
+        {
+          "date": "2020-09-17",
+          "status": "PASS"
+        }
+      ],
+      "V1010": [
+        {
+          "date": "2003-06-14",
+          "status": "PASS"
+        },
+        {
+          "date": "2005-06-17",
+          "status": "PASS"
+        },
+        {
+          "date": "2008-07-01",
+          "status": "PASS"
+        }
+      ],
+      "V102": [
+        {
+          "date": "2004-01-10",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-02-10",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-07-16",
+          "status": "PASS"
+        }
+      ],
+      "V1020": [
+        {
+          "date": "2009-01-06",
+          "status": "PASS"
+        },
+        {
+          "date": "2009-02-03",
+          "status": "PASS"
+        },
+        {
+          "date": "2009-09-13",
+          "status": "PASS"
+        }
+      ],
+      "V103": [
+        {
+          "date": "2003-12-25",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-10-27",
+          "status": "PASS"
+        },
+        {
+          "date": "2022-01-09",
+          "status": "PASS"
+        }
+      ],
+      "V1030": [
+        {
+          "date": "2002-04-23",
+          "status": "PASS"
+        },
+        {
+          "date": "2002-07-30",
+          "status": "PASS"
+        },
+        {
+          "date": "2002-10-28",
+          "status": "PASS"
+        }
+      ],
+      "V104": [
+        {
+          "date": "2009-07-05",
+          "status": "PASS"
+        },
+        {
+          "date": "2011-08-21",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-12-24",
+          "status": "PASS"
+        }
+      ],
+      "V105": [
+        {
+          "date": "2000-02-14",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-05-26",
+          "status": "PASS"
+        },
+        {
+          "date": "2001-04-03",
+          "status": "PASS"
+        }
+      ],
+      "V106": [
+        {
+          "date": "2007-12-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-09-11",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-05-15",
+          "status": "PASS"
+        }
+      ],
+      "V107": [
+        {
+          "date": "2010-05-03",
+          "status": "PASS"
+        },
+        {
+          "date": "2013-05-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-10-22",
+          "status": "PASS"
+        }
+      ],
+      "V108": [
+        {
+          "date": "2020-04-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-11-17",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-05-19",
+          "status": "PASS"
+        }
+      ],
+      "V11": [
+        {
+          "date": "2000-03-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-03-26",
+          "status": "PASS"
+        },
+        {
+          "date": "2000-03-28",
+          "status": "PASS"
+        }
+      ],
+      "V12": [
+        {
+          "date": "2000-09-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2001-05-11",
+          "status": "PASS"
+        },
+        {
+          "date": "2001-06-09",
+          "status": "PASS"
+        }
+      ],
+      "V13": [
+        {
+          "date": "2001-05-17",
+          "status": "PASS"
+        },
+        {
+          "date": "2001-09-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2001-12-18",
+          "status": "PASS"
+        }
+      ],
+      "V14": [
+        {
+          "date": "2002-10-14",
+          "status": "PASS"
+        },
+        {
+          "date": "2013-10-11",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-12-23",
+          "status": "PASS"
+        }
+      ],
+      "V16": [
+        {
+          "date": "2004-05-10",
+          "status": "PASS"
+        },
+        {
+          "date": "2004-05-30",
+          "status": "PASS"
+        },
+        {
+          "date": "2005-01-16",
+          "status": "PASS"
+        }
+      ],
+      "V17": [
+        {
+          "date": "2002-10-09",
+          "status": "PASS"
+        },
+        {
+          "date": "2007-01-08",
+          "status": "PASS"
+        },
+        {
+          "date": "2017-07-14",
+          "status": "PASS"
+        }
+      ],
+      "V18": [
+        {
+          "date": "2018-08-22",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-06-10",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-09-17",
+          "status": "PASS"
+        }
+      ],
+      "V19": [
+        {
+          "date": "2003-07-16",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-09-28",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-06-28",
+          "status": "PASS"
+        }
+      ],
+      "V20": [
+        {
+          "date": "2005-01-06",
+          "status": "PASS"
+        },
+        {
+          "date": "2011-03-27",
+          "status": "PASS"
+        },
+        {
+          "date": "2017-03-24",
+          "status": "PASS"
+        }
+      ],
+      "V21": [
+        {
+          "date": "2007-08-20",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-02-15",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-03-20",
+          "status": "PASS"
+        }
+      ],
+      "V22": [
+        {
+          "date": "2001-04-11",
+          "status": "PASS"
+        },
+        {
+          "date": "2007-10-04",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-10-13",
+          "status": "PASS"
+        }
+      ],
+      "V23": [
+        {
+          "date": "2008-06-18",
+          "status": "PASS"
+        },
+        {
+          "date": "2012-02-02",
+          "status": "PASS"
+        },
+        {
+          "date": "2019-12-11",
+          "status": "PASS"
+        }
+      ],
+      "V24": [
+        {
+          "date": "2006-05-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2013-07-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2014-07-01",
+          "status": "PASS"
+        }
+      ],
+      "V25": [
+        {
+          "date": "2006-07-17",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-08-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-10-26",
+          "status": "PASS"
+        }
+      ],
+      "V26": [
+        {
+          "date": "2021-08-21",
+          "status": "PASS"
+        },
+        {
+          "date": "2024-11-06",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-06-02",
+          "status": "PASS"
+        }
+      ],
+      "V27": [
+        {
+          "date": "2013-08-07",
+          "status": "PASS"
+        },
+        {
+          "date": "2015-06-25",
+          "status": "PASS"
+        },
+        {
+          "date": "2023-11-26",
+          "status": "PASS"
+        }
+      ],
+      "V28": [
+        {
+          "date": "2015-01-01",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-06-17",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-04-28",
+          "status": "PASS"
+        }
+      ],
+      "V29": [
+        {
+          "date": "2015-04-13",
+          "status": "PASS"
+        },
+        {
+          "date": "2021-06-19",
+          "status": "PASS"
+        },
+        {
+          "date": "2025-07-28",
+          "status": "PASS"
+        }
+      ],
+      "V30": [
+        {
+          "date": "2016-04-29",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-04-11",
+          "status": "PASS"
+        },
+        {
+          "date": "2026-11-03",
+          "status": "PASS"
+        }
+      ]
+    },
+    "detail_location_server": "/home/josep/siar-sync-v3-data/preparaciones-web/20261202T195659Z-valencia-pendiente/10/auditoria-web"
+  },
+  "scope_note": "Bloques recuperados; las consultas fallidas quedan pendientes y no son ausencias confirmadas.",
+  "failed_blocks_total_community": 52,
+  "failed_blocks": [
+    {
+      "station": "A05",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "A07",
+      "start": "2001-05-16",
+      "end": "2001-06-15",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "A12",
+      "start": "2000-01-01",
+      "end": "2000-01-16",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2009-11-18",
+      "end": "2009-12-12",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2009-12-13",
+      "end": "2010-01-12",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-01-13",
+      "end": "2010-02-12",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-02-13",
+      "end": "2010-03-15",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-03-16",
+      "end": "2010-04-15",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-04-16",
+      "end": "2010-05-16",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-05-17",
+      "end": "2010-06-16",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-06-17",
+      "end": "2010-07-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-07-18",
+      "end": "2010-08-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-08-18",
+      "end": "2010-09-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-09-18",
+      "end": "2010-10-18",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "A20",
+      "start": "2010-10-19",
+      "end": "2010-11-18",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "CS02",
+      "start": "2001-07-29",
+      "end": "2001-08-28",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "CS02",
+      "start": "2001-09-29",
+      "end": "2001-10-29",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "CS06",
+      "start": "2001-01-17",
+      "end": "2001-01-21",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "CS101",
+      "start": "2000-10-11",
+      "end": "2000-11-10",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "CS101",
+      "start": "2001-07-11",
+      "end": "2001-08-10",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V05",
+      "start": "2009-01-12",
+      "end": "2009-02-11",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V05",
+      "start": "2009-02-12",
+      "end": "2009-03-14",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V05",
+      "start": "2009-05-16",
+      "end": "2009-06-15",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V05",
+      "start": "2009-09-17",
+      "end": "2009-10-17",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V05",
+      "start": "2009-10-18",
+      "end": "2009-11-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V13",
+      "start": "2000-07-06",
+      "end": "2000-08-05",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V15",
+      "start": "2000-08-10",
+      "end": "2000-09-09",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": false
+    },
+    {
+      "station": "V17",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V18",
+      "start": "2001-06-10",
+      "end": "2001-07-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V18",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2009-11-18",
+      "end": "2009-12-12",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2009-12-13",
+      "end": "2010-01-12",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-01-13",
+      "end": "2010-02-12",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-02-13",
+      "end": "2010-03-15",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-03-16",
+      "end": "2010-04-15",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-04-16",
+      "end": "2010-05-16",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-05-17",
+      "end": "2010-06-16",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-06-17",
+      "end": "2010-07-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-07-18",
+      "end": "2010-08-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-08-18",
+      "end": "2010-09-17",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-09-18",
+      "end": "2010-10-18",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V19",
+      "start": "2010-10-19",
+      "end": "2010-11-18",
+      "attempts": 2,
+      "error_type": "Error",
+      "included_in_batch": true
+    },
+    {
+      "station": "V20",
+      "start": "2001-05-10",
+      "end": "2001-06-09",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V20",
+      "start": "2001-07-11",
+      "end": "2001-08-10",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V20",
+      "start": "2001-09-11",
+      "end": "2001-10-11",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V21",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V22",
+      "start": "2001-06-10",
+      "end": "2001-07-10",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V22",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V23",
+      "start": "2001-05-10",
+      "end": "2001-06-09",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V23",
+      "start": "2001-08-11",
+      "end": "2001-09-10",
+      "attempts": 2,
+      "error_type": "TimeoutError",
+      "included_in_batch": true
+    },
+    {
+      "station": "V23",
+      "start": "2001-09-11",
+      "end": "2001-10-11",
+      "attempts": 2,
+      "error_type": "ValueError",
+      "included_in_batch": true
+    }
+  ],
+  "failed_blocks_note": "Estos intervalos no se interpretan como ausencias confirmadas y requieren reintento; pueden afectar a estaciones con otros periodos importados.",
+  "other_stations": [
+    {
+      "station": "CS12",
+      "rows": 2840,
+      "already_in_v3": 2840,
+      "dates_without_values": 2
+    },
+    {
+      "station": "CS13",
+      "rows": 132,
+      "already_in_v3": 132,
+      "dates_without_values": 1
+    },
+    {
+      "station": "V109",
+      "rows": 3584,
+      "already_in_v3": 3584,
+      "dates_without_values": 0
+    },
+    {
+      "station": "V110",
+      "rows": 388,
+      "already_in_v3": 388,
+      "dates_without_values": 1
+    },
+    {
+      "station": "V15",
+      "rows": 0,
+      "already_in_v3": 0,
+      "dates_without_values": 9800
+    }
+  ],
+  "other_stations_note": "Las estaciones que no se incluyen en el lote se consignan aquí; las fechas vacías no son confirmaciones de ausencia."
+}

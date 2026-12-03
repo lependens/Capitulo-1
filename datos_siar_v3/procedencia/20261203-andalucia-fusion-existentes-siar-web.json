@@ -1,0 +1,666 @@
+{
+  "fecha": "2026-12-03",
+  "origen": "Recopilador de consultas de la web oficial SIAR sin API; fusionado con CSV previamente existentes de SIAR Sync V3",
+  "snapshot_sha256": "cc4e55642b8d915cce61908d0b9823dc034e9008c238b98f133d84a9b9597f0b",
+  "commit_datos": "d8ac62c1db8100f988d15c2032ac5c510c750634",
+  "estaciones": 65,
+  "filas_anteriores": 310147,
+  "filas_incorporadas": 239997,
+  "fechas_coincidentes": 2666,
+  "nuevas_fechas_pendientes_revision": 2361,
+  "criterio": "Se conservan exactamente las filas preexistentes; se añaden solo fechas sin fila. Las fechas sin datos no se consideran confirmadas por la mera ausencia. Variables extra de suelo se excluyen del esquema canónico y se conservan en origen.",
+  "solapamientos": "GR01: V3 avanzó mientras el recopilador web estaba activo; 2666 fechas coincidentes, conservadas las filas de V3.",
+  "excepciones": "AL07 2026-02-14 permanece PENDING_RETRY; SE07 intervalo fallido 2026-03-12 a 2026-04-11 pendiente, no tratado como sin datos.",
+  "estaciones_detalle": [
+    {
+      "station": "AL01",
+      "previous": 9753,
+      "added": 30,
+      "overlap": 0,
+      "old_sha256": "8dc1a6461586ad9a5276873bf244e20b00bcc0a30879e2d875976eb37160f4c2",
+      "merged_sha256": "b798cb0e4b11614d7f46353e0e4b6e7a5be9ac3addf821c686cb968c53e246bc",
+      "source_sha256": "34ed3312f1df4c76adf014aef2880dc9b92f01b0209d48d60d77cc35ffa6ca86",
+      "excluded_soil_rows": 30
+    },
+    {
+      "station": "AL02",
+      "previous": 9582,
+      "added": 30,
+      "overlap": 0,
+      "old_sha256": "3834146ffb501076e7bcf1d61257379432453eab35b0af9cc014fbf8ac53cfbf",
+      "merged_sha256": "b3d9890f6ce384270f5353aa78cc7054a8e534407e4b0a80d5165325b37e49ca",
+      "source_sha256": "063a2f3cc75940f76244ba9af4766eaf2fa2e82e42b5a4f14d7bce8ed9c89cc3",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "AL04",
+      "previous": 9750,
+      "added": 30,
+      "overlap": 0,
+      "old_sha256": "cd3f655e34aea3ccf3ced97b62a32fa81681fd995df3eec1abb93b14b8708c31",
+      "merged_sha256": "2fa20bf7e301672357c81e17f1e57b6f986f46789a865bf9069e6d1ca0043708",
+      "source_sha256": "43052d2a2179d3ce28dc8fdaf26873581def358e38cf8701c31846aa1b469deb",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "AL05",
+      "previous": 9748,
+      "added": 30,
+      "overlap": 0,
+      "old_sha256": "02c0d8f9939b5cad49dbcefc6dc5cf4cec351d881320954b169ad9f147b82595",
+      "merged_sha256": "f93d8b2fd4166a7c2b5f4c6b7a1e36d369bdbc73605b4daa15ac0a2a6879cfe2",
+      "source_sha256": "44ed5e5ed2494e31cfd53644f6f28e4e59185d78cb0ee81657d18ca60f2d19ab",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "AL06",
+      "previous": 9806,
+      "added": 30,
+      "overlap": 0,
+      "old_sha256": "fcc8953b0542188a27e94eac83fed72212d3cb45e8421f5cdaabb2bdf6c5db5e",
+      "merged_sha256": "c01f6c1ebba3cae124c1ab126aca2b85aa9fd9548250b34240dc59e187c391bb",
+      "source_sha256": "3c5c8c9836ceb2d1c7606fecc240e61cf22bab137ac0ed5ae47b2e20af8f3d17",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "AL07",
+      "previous": 9539,
+      "added": 289,
+      "overlap": 0,
+      "old_sha256": "d8ac97d3c376930f057c004863b6ac26f46733bbf8a70750d47ca098e7dbff3d",
+      "merged_sha256": "36eb0a862b4abdef6df24360fc6af190640a293d22e80a16524d8be3dcb4adb2",
+      "source_sha256": "644383a68e158b67e5df5bae316cd6fc49bda8034d8fb7c97be242afbd7324ab",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "AL08",
+      "previous": 4665,
+      "added": 4467,
+      "overlap": 0,
+      "old_sha256": "d7189fca87ab981d23f9f1573d6bcc57ef7d4b1c3dc82d9ba6df8c953664f313",
+      "merged_sha256": "49efb1a469c1a24bae6703285c81e132ee19e2833356967b1d83b595351b718e",
+      "source_sha256": "e86bc141319e0a305901397851fd3da785430cfad2aa2e0a62ccd646016d794d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA01",
+      "previous": 9110,
+      "added": 331,
+      "overlap": 0,
+      "old_sha256": "923f128b5f3db73245e370c065320828a238194ca36d9d23f9f8636d211a7272",
+      "merged_sha256": "5ef19f15d76abc83874772a5a734e92799c6aebb5893c197268eda6e3573a975",
+      "source_sha256": "86a5076eb0661c9bc0db1ec8e9636dc3e3fc7e45d64469680bd951355761b615",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA02",
+      "previous": 8819,
+      "added": 689,
+      "overlap": 0,
+      "old_sha256": "12c28719822c1b58139b207d5f59714a3e31f384b5dc262d8a96c6b7751b9670",
+      "merged_sha256": "3627a01008322c9ae9a76b585df5edfb0b200a5fd1dc5ce120bbbb5dbddb37b1",
+      "source_sha256": "b1bb6fe106df3ca2c0a08f06769de7cff4d6eb905d9ee3dd918c66b8d1e4a7c3",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA04",
+      "previous": 8974,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "50921141c735e22b211cd39a375bc509d7ac23beaebc54ff991791c16bcbc7b7",
+      "merged_sha256": "a58a32ec1b02d4c2952da72c0e64dcceeca08af49cbb4244bf866bd515b8ace0",
+      "source_sha256": "07626d0bdf740066ba3bbed74c227d2af89308418db4b33dc690da69c4854d4a",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA05",
+      "previous": 8685,
+      "added": 332,
+      "overlap": 0,
+      "old_sha256": "c879e99ba8ee5cba60f2168ea42378f5f0176a5bfccaddaafb9a2258335e3f37",
+      "merged_sha256": "24225397cc56f35c008825f0c8b54f0ecb627567ceafb183ee45d457a05cd84a",
+      "source_sha256": "7b37d38114252f598591f776d8e530051307cb613b0de19c202c2b70095d8731",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA06",
+      "previous": 9147,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "63b877ed8fed9b4b2c1e0e6330f343bb7dfac078a99d4aff08da5a8d128f4fc4",
+      "merged_sha256": "3148ab36f00ab2f23d52422706185655f018d997dcabbc8e16499da6ead9d91a",
+      "source_sha256": "c6e624b14f347acfb84eac867e071203f26f252d233c776de485c1c7f959a815",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA07",
+      "previous": 9073,
+      "added": 322,
+      "overlap": 0,
+      "old_sha256": "6ffe509843f49c5164b1228dc4c820390ce5d960df984b99c12da6c80aa8f74a",
+      "merged_sha256": "cb80b385a9bcac5487fcffa5d8102a22d1b3d9f827da4718a32dbe56f5190153",
+      "source_sha256": "1bf888f0feb02d4b75831d13a49e8102389e0b361ec89f53d763242ccd29efb9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA10",
+      "previous": 987,
+      "added": 4645,
+      "overlap": 0,
+      "old_sha256": "0587ba000dd73277c85fac467a0b5bd0823150c939ae70e190a87b7b23f9009e",
+      "merged_sha256": "1577b5f37172c425bd6e08ef7ba90404f91216695602c266b9f68cea194b15a5",
+      "source_sha256": "74feeccc17bc7baaba84c768528646380facdf249d156700d82435eed8395264",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA101",
+      "previous": 1205,
+      "added": 6864,
+      "overlap": 0,
+      "old_sha256": "b6c8ef6978dd64f6dd4bbe991269588cfafa5e14292eb7de4371607e132c6c4b",
+      "merged_sha256": "6f0027f5f627f8bf2a23b586d949d7a217958f485e4454a24d6b6b7cca508d33",
+      "source_sha256": "8b4069880445f6538184716d42623c97564e9960f26dddb1fa8badb48791f02f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CA11",
+      "previous": 1975,
+      "added": 3150,
+      "overlap": 0,
+      "old_sha256": "8fc1a5df940ce82caa811d7fd3cfdcf886a01e5d6aecf5af88dfdfff37eb9020",
+      "merged_sha256": "bab15b686d2c395985d14704e077baae4b6cf5b5987a6bc70c15fdebfb608aec",
+      "source_sha256": "2764bc365164ea283cd984e262d3c7a58db61d56a35f80c82f419c4d4bf2c33b",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO01",
+      "previous": 584,
+      "added": 9079,
+      "overlap": 0,
+      "old_sha256": "f1320a94ae647dae537fff54897f5eac47cc2eab233178ccaeda636acc94415e",
+      "merged_sha256": "b32981a6818a614556731b694f4178bc844a06abe3dd11670818277582d2a04d",
+      "source_sha256": "5d7f92bddd7646da6a45e974c9b353b8d0a5da899393b062b626ba4527ca14fa",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO02",
+      "previous": 1800,
+      "added": 7134,
+      "overlap": 0,
+      "old_sha256": "586397ffe3bd09b541d969fe7b300c1e7a35af43e159a14765cc00abdecdceb1",
+      "merged_sha256": "b7d881c72507308f7f136f09e1e002419b2a0c4905cd896f4da1a3634d9368a5",
+      "source_sha256": "6cc05b5e9213764c7443cf49e4b67f35988148792403d3b4e0482ca0b55e5ac8",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO04",
+      "previous": 1550,
+      "added": 7975,
+      "overlap": 0,
+      "old_sha256": "674e6ae26ce5b2ef1aedcbe080fcb8970a65bd21579a97a6c5790cc5f6cc568a",
+      "merged_sha256": "388f98268738f7e83aa01c7f5ef3860b2161ddb2c9877bde046fcabaa3637ec4",
+      "source_sha256": "a84aed8c625919de2a88aeb2a44db20d28c6d1af959b340a10fa120884f9a6e5",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO05",
+      "previous": 2247,
+      "added": 7211,
+      "overlap": 0,
+      "old_sha256": "f456be0a3f46bd903efd8b6f5a1ae515e0cb993b629a82f5898f67ab532e198c",
+      "merged_sha256": "a7ea273afdca0fd8f1c736a8820b241e757d744f5cf9b38bd8300e6be7a13a4c",
+      "source_sha256": "3bc2da83574056d7e67fcec6031d091372dfadce426639aabd21a752b2a9a94a",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO06",
+      "previous": 3720,
+      "added": 5796,
+      "overlap": 0,
+      "old_sha256": "5fe611f06e49b4a33cbc5c0148bc37600afdc42c0600027ce0cd023a7c08354d",
+      "merged_sha256": "a95611b282d46774deb2b049dbf4b5955ca6425abf30725709e6fbe296b507cd",
+      "source_sha256": "c0b4142c7401598cb49442d88eb8dbcaa950d5fb73a742e9121172a91c27407f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO07",
+      "previous": 433,
+      "added": 9078,
+      "overlap": 0,
+      "old_sha256": "f6d40a037509a2b09894844024164ac8bf947ffe289a7b52746ed1d36726b792",
+      "merged_sha256": "97429507e6cde8d9ba641d81f1c8352c4784f654377dc7caa8d521f524d4cdf1",
+      "source_sha256": "43e8f197dba6baa6835a77d9d180f1d3157bdaeb47740f844ce7948778146a9b",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO08",
+      "previous": 1172,
+      "added": 8324,
+      "overlap": 0,
+      "old_sha256": "160a0dc71a615d9a7ce0b1d543e196c960b0cffaf17dc94dab202c0373e0a947",
+      "merged_sha256": "f3f89228b2f531349800e656be4eb4525c9b97a2006aae3520147cd2c8b24425",
+      "source_sha256": "b718a58a2dcaa2a140e33402dcc8c3df4291a7dd46b24552b40b4abc04b345ac",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO09",
+      "previous": 365,
+      "added": 6813,
+      "overlap": 0,
+      "old_sha256": "9e8d171c8e987f5d9520e710d1be2fba52414b09857ba580502a9b34b940ddf0",
+      "merged_sha256": "1236838adef61b02614775ed642ba92c933f540b68d0167a48ebe50d8083fa97",
+      "source_sha256": "462c7bef1236530f45f3d771bb73bd7dd5d0f6b4006bafa707a813c5c0130a0c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO101",
+      "previous": 379,
+      "added": 7953,
+      "overlap": 0,
+      "old_sha256": "fc49c46ff3c126ecb563eddf228998ed977d7f676ea8ba2f4e41dcc42b4b6d7a",
+      "merged_sha256": "73a82ed90ace8d4a2deb7edb08f8d6105b3f6b8b58e2514d7b10f0007743829e",
+      "source_sha256": "b0d0e9ee9f2e7cc5da6c6dfafcbbd6657438ce4a933df4d5dbf2dd72f9cd4b71",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "CO102",
+      "previous": 506,
+      "added": 6892,
+      "overlap": 0,
+      "old_sha256": "d81116730f372052efe46d41d9a53c0ae418530f6309535906d432c1bdf3a1c9",
+      "merged_sha256": "80ac18b61edcc2a878fa3d7bd36170607c7635928e1c8cd7ef4dd6951a6627ed",
+      "source_sha256": "6878ec202873bc21d6aad570c6945363470318835519a147832af974d03eacc1",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR01",
+      "previous": 9454,
+      "added": 154,
+      "overlap": 2666,
+      "old_sha256": "f2a538905bfc3fdc3a25f70c7c0573499dc207059aae20862cec387f359be599",
+      "merged_sha256": "9496c890ca78678338dc8571e2c3c7b60093624b8c4e5f92d80c6483c5377bb6",
+      "source_sha256": "0baaaf9244e9c374890164eb7ad0740f810d543e434aef97a739bea00898aa09",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR02",
+      "previous": 511,
+      "added": 9006,
+      "overlap": 0,
+      "old_sha256": "e5c797eb19ae55932e3023411fda0bb59140ad42f651f628de306309d042e33a",
+      "merged_sha256": "d53f1c50f58ce1b8f5ee9a6670dcfb0f1818290b99ef56ef022644fb8a2e0b0b",
+      "source_sha256": "e1cf1580c787a58f5ab22a733caf97d5b3a188b4b8cd004afbc62756fc4f6ad0",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR03",
+      "previous": 1227,
+      "added": 8349,
+      "overlap": 0,
+      "old_sha256": "e12c916bb7c0ffe8a0b60d46bc270fef31e24994bc0eec5c3d9dab22fe949d82",
+      "merged_sha256": "7a93389b74ecd1a0661c4c451cdeb68acf345e3438f6a6d8da29222777385573",
+      "source_sha256": "de8d3b5c6b4ed42c1a4093cefe7e7317f798f2176800449e7605c25fd5b161c0",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR05",
+      "previous": 1590,
+      "added": 7966,
+      "overlap": 0,
+      "old_sha256": "d7faee51bb8fe75678feaa1cf90d0751c7439b15a95ab0485d5c16630c4bca04",
+      "merged_sha256": "65b60ea5764698d650be96da75f2d2ed4b05e35ab1f66a763cebdb19c2a76571",
+      "source_sha256": "cfa648093455638a39de883e62246f5eb9d70caaf2dc30adb8b5287bee17ff09",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR06",
+      "previous": 2307,
+      "added": 7152,
+      "overlap": 0,
+      "old_sha256": "4e6008189de3eabe7d484435723e37f3f82a24b47115e81097f682b774643bee",
+      "merged_sha256": "fd872d84cbb9fe9115ff65cf93b941df9b67f3eed628d6d39b5d9e864a9a27e1",
+      "source_sha256": "6561f67dda89d08e4e560e75cbf6f8965ee50cfc6d9f14135556193a37c4527c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR07",
+      "previous": 1902,
+      "added": 7589,
+      "overlap": 0,
+      "old_sha256": "dac75385948372e9ad8f10bc7256612831e976c4171d38d992d77c43db7ad073",
+      "merged_sha256": "94afeab287d18b6bf41899c30be3f1a86817ba7f04a69577df46a9fc1d383f59",
+      "source_sha256": "ab46dae33f27d056c0866fb158ebb2f71a3224fbf9ede62bf0048c08c4571a37",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR08",
+      "previous": 1173,
+      "added": 8333,
+      "overlap": 0,
+      "old_sha256": "f43c26c58378f3b5bb372c1dcd400fd5cd311e795fd5a437df7e1f61563333d9",
+      "merged_sha256": "c7612b5a06b1a17bfd3f31e4903a50d6b5e7afdf97c8f3e6ab2a46eb20156c2f",
+      "source_sha256": "dd786a888f8f696c1f53e33d31bdd39009333e5b78991e596fb637e823a8e742",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR10",
+      "previous": 1458,
+      "added": 7960,
+      "overlap": 0,
+      "old_sha256": "11b31145b8951442aea5798d3e64b337c37f9d2ef13409e179c5eb9f0ddcfbe5",
+      "merged_sha256": "0a36acfcfa2921fc68789bfc2ba5c83b4eb589e45f9584d6950b0bc7886c7389",
+      "source_sha256": "b90a7aa6c442a77b05269a17fcb1c4e830c9fba18ed11d96fdc9633c4d0db138",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR101",
+      "previous": 1402,
+      "added": 6368,
+      "overlap": 0,
+      "old_sha256": "5fb9b8c23a12fd2553a78b972cb2552c14e62afde4ed5d83df38de84b9a34ecd",
+      "merged_sha256": "0ac4473cf7c026911e6dff24292a7b2babfd5b64954fe60352d3349b97027d6b",
+      "source_sha256": "6a3f90c3a68f4bc5dd4ab119c5a174e95767ec5a6a31b9d320003294b613b0b5",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR102",
+      "previous": 448,
+      "added": 3946,
+      "overlap": 0,
+      "old_sha256": "74cba76fbc4572f26b7e67d4abb61aa2c164bc96e87eba65f1bf8203ecb9ab4e",
+      "merged_sha256": "3341891b34a5e8251693b22af6dcbff5190d27cd48e2a275e9843a890b404e44",
+      "source_sha256": "fd85c5730442978d29bd38489d55846adadaa644f3f1724bdd28faee1eb9c8e4",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR11",
+      "previous": 730,
+      "added": 6281,
+      "overlap": 0,
+      "old_sha256": "3ef9b6b83e4fe117c9f17539c334c971bf593e6e5722c0d8299fa3d51c153518",
+      "merged_sha256": "3a2aab0b44216aaf4c06f271d513aad7cfd0b158bce467366d96fa62f916a812",
+      "source_sha256": "3e16106519f5eb42554d6978d1612cb79a8d3d882cbb4000daca751f013298ee",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "GR12",
+      "previous": 1456,
+      "added": 1406,
+      "overlap": 0,
+      "old_sha256": "5b6181513484bd7cebc6c3715ebdeb81b465994b83a81cbc8c754a2c8f32d001",
+      "merged_sha256": "0e104766fe853a1b4a8aee4fe068790bfd83c9456093812cc4657d7ef53997d7",
+      "source_sha256": "d4b6a073d2d2c97f91a81d09804be1243965a11f49425fe236c92436df799574",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H02",
+      "previous": 2906,
+      "added": 6854,
+      "overlap": 0,
+      "old_sha256": "770860babe9e4a534ba991fe8aa73cc95f7aa94288510dbb75619ce681513e1c",
+      "merged_sha256": "85fd7338ca992e6281143ce2d13eb2dc42bc6fcb1b7f2aa6f86b99a060b1a9e5",
+      "source_sha256": "cdb258b88027c6b6d97d5b36888f5a168e44db77bcbf0e1f5c9694bf6a013297",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H03",
+      "previous": 1460,
+      "added": 8330,
+      "overlap": 0,
+      "old_sha256": "2d02195f15954f300d27c66f64e1080a399037230cee99568bde523163f3ef41",
+      "merged_sha256": "c4457ad0d00f7a8c12016dabe95dade627d48c960bc70325e29278327400faef",
+      "source_sha256": "0869cf7293ca53cfe2183fa46cd05283150ebf5df5ea0020f23762c5d9879e33",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H05",
+      "previous": 799,
+      "added": 8656,
+      "overlap": 0,
+      "old_sha256": "073eae9b4f0d64bd74c11e6a26c1fbd17dd4318ef65f05dc64cff2e604ed367c",
+      "merged_sha256": "b2b83e83b9b5a795f821c4a45db4ee32e7176ba76e984c0e30c8ef892b814baa",
+      "source_sha256": "7279103e57617033355d751188977e852cebcbcbd9ac6e9880467486605788c7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H06",
+      "previous": 3319,
+      "added": 6165,
+      "overlap": 0,
+      "old_sha256": "1cf4a3e9c0abd440c7dfafaeb85df8936967ae44b220fa1c43d9437b4ce5bac5",
+      "merged_sha256": "9411fcd1896c76d9f02e0813e63897b50f95f091b5743ee24cce4e87a2aa38b4",
+      "source_sha256": "99326da9aaa43943db7c456e2cfe1d9c6870f6ac58cf583a921986855248526d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H07",
+      "previous": 4783,
+      "added": 4716,
+      "overlap": 0,
+      "old_sha256": "dc162ac8325b13e50ce28b01599db5d391cc5f1e1a792681421ddc025754e501",
+      "merged_sha256": "91a2d9ebdb11001f3743eed87218d770b41d257f213bf6dc24b17cb03dc2309d",
+      "source_sha256": "c3662f6a4657afde6315edb0692ddd7d8a132655e3e816e6dee3c06ee50fdf75",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H08",
+      "previous": 4424,
+      "added": 5080,
+      "overlap": 0,
+      "old_sha256": "623904c695f75a2f4bbbdd45c5a7d9035b7c4bc70d7d7032f3b72adf125468a8",
+      "merged_sha256": "f727d7c3bbd514cde0009c6ef3f8ed595fe9b5890f52a85077b1875190c3743c",
+      "source_sha256": "9022f29a13bad3e362c120335d0283a2fb01d0356990463176926a15ca986db9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H09",
+      "previous": 6935,
+      "added": 2526,
+      "overlap": 0,
+      "old_sha256": "37c6e2d3a1b0a81ee96fe8c76eda5c1eb4042593f0967c0768d978d8d1a7d089",
+      "merged_sha256": "0164ea56b1a0f9155563f71a356060a8fdaf8b0d282cd9b0d8948d60d1f95a7d",
+      "source_sha256": "679a5b01cc3d1c61a88dac83b04f5779495471db851a04edc7d00a1c2ba3ec9f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H10",
+      "previous": 3011,
+      "added": 6161,
+      "overlap": 0,
+      "old_sha256": "3f02d052d79f57e4bc01133f6d6c2e4a1866a81b0a1d2a5169bceefdc70ad8ea",
+      "merged_sha256": "dc463f82bf5582cf2a18e6c8d3a7f861cfccee3505ed64b585d951fa6cb62756",
+      "source_sha256": "0d45e155871febdd1d1ef00ea5b54dd6dcf3d23685ba86e6e757088cf18d0c3e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H101",
+      "previous": 4841,
+      "added": 4341,
+      "overlap": 0,
+      "old_sha256": "b17231b883ec818d703ba78a7ad0c987f946fa6c12a56e0e5ffc944cf4d9c450",
+      "merged_sha256": "3eabd292364259f0a68d7fab8002d44a160fbd38adf2653043a12f388ab4a33a",
+      "source_sha256": "fb170cbefc7a97798f6a93c5dfcfbdae0f8a0029a71f74e2fef3a50c205fde7f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H102",
+      "previous": 1993,
+      "added": 2724,
+      "overlap": 0,
+      "old_sha256": "09f294eecc9e3d66c7da8c506b4dbbe54dff86ece308615933725128f48a0096",
+      "merged_sha256": "35a26c336859923d0258e940043559abea399b14be990842263f679e74ecaaf5",
+      "source_sha256": "cb09937236c9fd7eb4951acd7db6425c39a9d7a0162746cc64e7d1555d5505d2",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H103",
+      "previous": 1429,
+      "added": 2793,
+      "overlap": 0,
+      "old_sha256": "5ada701038bca6f376896fbf6a4aa6645673f71fc7ca93d7a191e6f55f2e4215",
+      "merged_sha256": "f4899396490c9e471683003b771f2697e98fd7b3759a19d14b6c5628b42eb2c9",
+      "source_sha256": "ad8162c8dacb8d7613e732e81eff170b041a063ab0b7d6c64fb2cd4cca70a4f9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H107",
+      "previous": 1646,
+      "added": 331,
+      "overlap": 0,
+      "old_sha256": "2e152d9416467293578e1ed5e73cfbdd07cd0a8cf82575699b032ea3ffe5ccce",
+      "merged_sha256": "def6622ecc1b0a66f93ecd5f917386fe99c02e1fd3a76a4cfee7d1cabe28f245",
+      "source_sha256": "5788c2d7d617a4b8f8b3a80193a463b33aa84efe50eafdefd7536830ed694414",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H11",
+      "previous": 781,
+      "added": 2891,
+      "overlap": 0,
+      "old_sha256": "7dc0639bedcf6934a416b8e74e4852b1c0c87a33c74570c9b9e103a4de232c3a",
+      "merged_sha256": "55ff72843c10312de1628e874cc3c00cacd7b7c359e974f0b68f9d26d3812f87",
+      "source_sha256": "1e9da0266835e22ac5de1c5fc23a07c6903685d20aa21760fe1ef0e5e1f71eab",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "H12",
+      "previous": 454,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "c08986be3d868549a4cd36a0542d9374ba6a6af82bfebec1b2624ae09ddf6087",
+      "merged_sha256": "5bb076b2a0bea6773d49473f70dbc930f87a5c16e4efde63dd5c35a50c3cac7f",
+      "source_sha256": "37bd4748a18dba225e2f9b4c883891e32d55de6d972b87c046ba438c9644cddf",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J01",
+      "previous": 8832,
+      "added": 693,
+      "overlap": 0,
+      "old_sha256": "c43880369f9df6e1755f2fcac1874571b0b65e658a7f8f8e17babf2775e523bc",
+      "merged_sha256": "4f2356e0185ee2066ecd360f5cb5d254ff39d3591d54d141209a8473eb8ae202",
+      "source_sha256": "17ddc50fd420f4de585367ac568fd712ac760bc0a38f72cfe29a2dce13ae07f7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J02",
+      "previous": 9243,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "dfc2841a4bc5d017c4c319081ad86c98071e289387d06d84083d12b2bc73b401",
+      "merged_sha256": "d1ceb1a396fb569a947cfae67f6a39250c018a088f4bd0b05b31b8bd71f849d0",
+      "source_sha256": "77e6fb9def19d846cf7f05e9bb8729e23f8e86b31cdb89460eb1f5a5e24b1b88",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J03",
+      "previous": 9260,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "1499d3525be92ddb16439ef00a838cbfe196992351911b04e40d484a077dfd28",
+      "merged_sha256": "c15f72795bfbf106755f02fc4ba2a893bf63c3031342e86c51bedcf31b4533eb",
+      "source_sha256": "a33c91a61e5365e0c214435c97dc6734038c3bed40d2126abb540b1e741dcaf0",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J04",
+      "previous": 9207,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "d577fd17aebf0c39e29c2f7fecbb6fdb5c7ac13f542a7671e5639bee7b2d66bb",
+      "merged_sha256": "c64169a0e51913bdce74c6a9e3ff7647069935b16688c22cc28d13b96bce6192",
+      "source_sha256": "134edfa0c382fc37aff1db032d348149527504a83b839b6e44fad0d3b78abaee",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J05",
+      "previous": 8887,
+      "added": 697,
+      "overlap": 0,
+      "old_sha256": "a5377f7f2cfa9d83636bd3f02ac5be48734cd186dc93fcbbe8cb401dd9c465e8",
+      "merged_sha256": "fa249764ec13cf25338a2506e90cbda7ccd02d3ce422b559d70b6af14139971f",
+      "source_sha256": "a32a8c77254faa733cf188487a65f510c016ba7b8541b535d0d68fbcb8c60c06",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J06",
+      "previous": 9214,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "d6c5aba8f5d5a77468e3b42962e93dfa55e1ac0e2a4c979f5d1b8914d78b4092",
+      "merged_sha256": "c7f92fea2d0b90cbfa2b301db6625ff3b14f8825a5ac98ab05baa3a74d423f0c",
+      "source_sha256": "b7e853dde1afc0cb1dd7f2c965ded868bc7d8d2c92f1a3239c27ff49104c3b51",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J07",
+      "previous": 9229,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "f02d5cd39ddf4cb267e390cce133f7c75392aa8914c24c6d86a23850f53fa17b",
+      "merged_sha256": "52a3540fb999daddc9255ace6c0f9e0e7a3016d07572495c1b3deb1869c4678f",
+      "source_sha256": "01929ab3af9927e8bf6928f5c41497d38f5e4c5e233eaa749e521cddc55eb6ec",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J08",
+      "previous": 9136,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "e9bd18859d02e8fbbe6eaf5febca34890bcaffccafd1e827058b720641f59f3d",
+      "merged_sha256": "ade118b1c2db44f5c8e1e77009a9db15994221a898690e751a1f6e807c1b2241",
+      "source_sha256": "ea1f9d9970bfb98125e3384eca872b22e1f93b39482c518fef65bd416792e918",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J11",
+      "previous": 9138,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "fa5924ba5f821f8fc74806d229826af11a0c586b47e7f4924e5b36f96912fb52",
+      "merged_sha256": "5885a5240e90b0582b86ddba3aaf98ea39cddb16481b66da2eeff124dbd566ac",
+      "source_sha256": "333a559d42245fd5861644d9d31f00aa7979928b3fed33fc631bb333ae6a1db8",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J12",
+      "previous": 8672,
+      "added": 693,
+      "overlap": 0,
+      "old_sha256": "0ad7021835b9cd3832ff178fb2bf44a05d54088fc9862a24d60d0dad5c5b003d",
+      "merged_sha256": "6fa4800b11e7b72a20a28b57dad68a94366d99d14f2f45d8aebad196d455836a",
+      "source_sha256": "01236451f781c0cd68c7b515c7303c9c3ff28fa69707ba4d5eeb0de56418cb10",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J14",
+      "previous": 8996,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "40333afe375dd974e48eb444da13b2e904d869e231362bc42e81d65ba63e3718",
+      "merged_sha256": "9d12546a212caece792e5a24997dd6916842fb9f0576ca6f5e05ce2bf8bf1ea8",
+      "source_sha256": "ae671e6994cbe3ca2998297e4dbf630b4e085929f31d4bfff1753f15f7d4cb9a",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J15",
+      "previous": 8984,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "73dfd5f64d1e02c8e4fba73eb3d0d028030cc393977ed5e46426029408f2af84",
+      "merged_sha256": "aefe99ed055db88db7e9c151d1547be6346536ef3ee52fcdb633a09156f7fb86",
+      "source_sha256": "1870181b8d55456616f6bbf77504e3f936ef7ca19c42a81d2908b5bf37610677",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "J16",
+      "previous": 5336,
+      "added": 334,
+      "overlap": 0,
+      "old_sha256": "c26b40e7323985f01d0416e71604ef857e4337b22c6ed429d13ccab264faab67",
+      "merged_sha256": "5f9509df015100181785041033513b594c46936ce7bd3f7350ce55c252bf8b03",
+      "source_sha256": "70225e6e978ea807775ae213bca27b9e7f6132800075aa10582f5d71b9c0bfab",
+      "excluded_soil_rows": 0
+    }
+  ]
+}

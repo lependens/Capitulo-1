@@ -1,0 +1,28 @@
+{
+  "source": "SIAR web, recolección sin API",
+  "scope": "MA07, SE19 y SE21",
+  "snapshot_sha256": "cc4e55642b8d915cce61908d0b9823dc034e9008c238b98f133d84a9b9597f0b",
+  "rows": 23964,
+  "dates_pending_review": 190,
+  "excluded_soil_extra": "Variables adicionales de suelo excluidas del CSV canónico de 23 columnas; originales preservados en SQLite de la recolección web.",
+  "stations": [
+    {
+      "station": "MA07",
+      "rows": 9351,
+      "csv_sha256": "9d1235bd3b41fb06a3b2be9c5b9bcc1830645c6a22319a2754b1e1d334344615",
+      "excluded_soil_rows": 5189
+    },
+    {
+      "station": "SE19",
+      "rows": 7636,
+      "csv_sha256": "90fa9dae4022443d2b5dd9238af4cb0323a1cd7975b42d04eb45cc911944e884",
+      "excluded_soil_rows": 5277
+    },
+    {
+      "station": "SE21",
+      "rows": 6977,
+      "csv_sha256": "be458580258648f9d9c4a9892b83b5c135b7371077efe6bb073e8401227cc40c",
+      "excluded_soil_rows": 5187
+    }
+  ]
+}

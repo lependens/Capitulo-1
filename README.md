@@ -4,6 +4,8 @@ Este repositorio reúne observaciones meteorológicas SIAR, investigación sobre
 
 ## Empezar aquí
 
+**Relevo del 03/12/2026:** [guía para Claude](docs/RELEVO_CLAUDE_2026-12-03.md), [auditoría de integración](docs/AUDITORIA_INTEGRACION_2026-12-03.md) y [mapa de trabajo](CLAUDE.md). Las actas fechadas conservan estados históricos; no acreditan el runtime actual.
+
 1. [Recorrido científico y cronológico](docs/RECORRIDO_CIENTIFICO.md): datos, Quality, dataset, fórmulas, calibración, ML y ANN, V1 y V2, desarrollo, freeze y retrospectiva.
 2. [Memoria científica V2](scientific_pipeline/docs/ET0_V2_MEMORIA_CIENTIFICA.md): métodos, ecuaciones, resultados, bibliografía y límites para revisión.
 3. [Auditoría científica independiente TFG–TFM–ET₀ V2](scientific_pipeline/docs/et0_v2_auditoria_cientifica_tfg_tfm.md): concordancias, discrepancias metodológicas y comprobaciones pendientes.

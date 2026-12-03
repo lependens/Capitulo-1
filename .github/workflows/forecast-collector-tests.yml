@@ -5,12 +5,16 @@ on:
     paths:
       - "forecast_collector/**"
       - "aemet_forecast_collector/**"
+      - "tools/historicos_andalucia/**"
+      - "tools/siar_web_descarga/**"
       - ".github/workflows/forecast-collector-tests.yml"
   push:
     branches: [main]
     paths:
       - "forecast_collector/**"
       - "aemet_forecast_collector/**"
+      - "tools/historicos_andalucia/**"
+      - "tools/siar_web_descarga/**"
       - ".github/workflows/forecast-collector-tests.yml"
 
 permissions:
@@ -32,4 +36,4 @@ jobs:
         working-directory: aemet_forecast_collector
         run: python -m pip install -e ".[test]"
       - name: Run full test suite
-        run: python -m pytest -q -rs forecast_collector/tests aemet_forecast_collector/tests
+        run: python -m pytest -q -rs forecast_collector/tests aemet_forecast_collector/tests aemet_forecast_collector/ops tools/historicos_andalucia tools/siar_web_descarga

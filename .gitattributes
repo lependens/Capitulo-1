@@ -4,3 +4,8 @@ datos_siar_baleares/IB*_datos_completos.csv text eol=lf
 
 # Preserve byte hashes of the IB09 V2 DEVELOPMENT Quality handoff.
 data_quality/siar/ib09-handoff-v2-development/* text eol=lf
+
+# These files are referenced by byte hashes; preserve repository bytes on Windows.
+data_quality/siar/ib09-handoff-v2/* -text
+data_quality/siar/post/SIAR-QA-POST-20261020T193140Z/* -text
+scientific_pipeline/src/siar_science/quality_ib09_v2.py text eol=lf

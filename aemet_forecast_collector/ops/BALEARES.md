@@ -1,3 +1,5 @@
+> **Contexto histórico:** este parte conserva el estado de la ampliación del 26/11. La integración SIAR posterior consume el snapshot por estación; la frase sobre el filtro exclusivo IB04 describe la instalación anterior y no el código actual. El estado desplegado y los ciclos naturales deben verificarse en el servidor.
+
 # AEMET Forecast: estaciones SIAR de Baleares
 
 Configuración derivada de estaciones_baleares.csv, columna Termino, y códigos municipales de AEMET. La predicción es para la capital municipal y no un pronóstico puntual en la estación.

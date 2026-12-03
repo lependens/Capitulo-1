@@ -17,7 +17,11 @@ También se revisaron las ocho ramas remotas antiguas sin PR abierta: ANN, recup
 - La CI Forecast ahora incluye operaciones AEMET y las herramientas históricas/web. Las pruebas POSIX de capacidad se declaran como tales en Windows; siguen ejecutándose en Linux.
 - Se incorpora `tools/repository_audit.py` para repetir el inventario sin modificar fuentes.
 
-Los resultados finales de CI se consultan en la PR de integración. No se declara verificación exhaustiva de referencias externas ni revisión matemática independiente de todas las afirmaciones. La [auditoría documental anterior](AUDITORIA_DOCUMENTAL_2026-11-26.md) registra su comprobación de URL y limitaciones; no se presenta como verificación actual.
+## Resultados de pruebas y referencias
+
+La primera cabeza de [PR #93](https://github.com/lependens/Capitulo-1/pull/93) superó CI Linux Forecast y las tres versiones de Python científicas. Localmente: 127 pruebas científicas y tres de ledger correctas; Forecast/operaciones/herramientas, 160 correctas y ocho omitidas por requisitos POSIX; backend, 35 correctas y 23 omitidas por condiciones de su batería. Las omisiones no equivalen a escenarios validados. La interfaz superó lint, ocho pruebas y compilación, también tras actualizar sus dependencias. Se corrigieron los 15 avisos iniciales de npm audit: el árbol actualizado devuelve cero vulnerabilidades registradas en esa consulta. ECharts pasa a 6.1.0, Vitest a 4.1.12 y se actualizan Vite, ESLint y TypeScript ESLint; se conserva el diseño de la aplicación. La CI de la cabeza final debe estar verde antes del merge. El aviso de tamaño del chunk de gráficos (>500 kB) continúa como mejora de rendimiento, no fallo de compilación.
+
+La comprobación HTTP HEAD de 195 URL extraídas devolvió 160 respuestas 200, 12 respuestas 403, cinco 404, una 410, una 405, una 406, cuatro errores de URL/conexión/certificado y 11 exclusiones LAN. Hay falsos negativos: el extractor trunca un DOI con paréntesis y captura un punto de puntuación de una URL SIAR. Kaggle Notebooks responde de forma distinta según el cliente. El PDF UIB del artículo de Martí devolvió 410; se conserva la referencia bibliográfica y su DOI, sin sustituir el texto por otra fuente no equivalente. El preflight Kaggle puede requerir permisos y la raíz histórica siarapi no es un endpoint de salud. Estos resultados no certifican contenido científico ni acreditan rotura definitiva. La [auditoría anterior](AUDITORIA_DOCUMENTAL_2026-11-26.md) mantiene su propio corte histórico.
 
 ## Hallazgos estructurales que continúan abiertos
 

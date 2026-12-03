@@ -1,6 +1,7 @@
 import hashlib,importlib.util,tempfile,unittest
 from pathlib import Path
 s=importlib.util.spec_from_file_location('guard',str(Path(__file__).resolve().parents[1]/'ops/capture_guard.py'));g=importlib.util.module_from_spec(s);s.loader.exec_module(g)
+@unittest.skipUnless(hasattr(g.os, 'statvfs'), 'POSIX capacity and inode semantics required')
 class GuardTests(unittest.TestCase):
  def setUp(self):
   self.t=tempfile.TemporaryDirectory();self.root=Path(self.t.name);(self.root/'tmp').mkdir();self.run=self.root/'runs/2026/11/26/run_test';self.run.mkdir(parents=True);(self.run/'run.json').write_text('{}');self.man=self.run/'SHA256SUMS';self.man.write_text(hashlib.sha256(b'{}').hexdigest()+'  run.json\n')

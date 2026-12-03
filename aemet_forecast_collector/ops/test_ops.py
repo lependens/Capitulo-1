@@ -115,6 +115,26 @@ class OperationsTests(unittest.TestCase):
         self.assertTrue(all('--immutable' in x for x in calls if x[0] == 'copy'))
         self.assertTrue(all('--download' in x for x in calls if x[0] == 'check'))
 
+    def test_existing_matching_marker_is_idempotent(self):
+        from types import SimpleNamespace
+        marker = {'schema': 'aemet-offsite-complete-v1',
+                  'manifest_sha256': hashlib.sha256((self.run / 'SHA256SUMS').read_bytes()).hexdigest()}
+        responses = [SimpleNamespace(returncode=0, stdout=b'COMPLETE\n'),
+                     SimpleNamespace(returncode=0, stdout=(json.dumps(marker, sort_keys=True) + '\n').encode())]
+        with patch.object(ops, 'RAW', self.raw), patch.object(ops, 'gate'), patch.object(ops, 'cloud') as cloud, patch.object(ops.subprocess, 'run', side_effect=responses):
+            self.assertEqual(ops.reconcile(), 0)
+        self.assertEqual([call.args[0] for call in cloud.call_args_list], ['copy', 'check'])
+        self.assertEqual(list((self.raw / 'tmp').iterdir()), [])
+
+    def test_existing_wrong_marker_is_preserved_and_rejected(self):
+        from types import SimpleNamespace
+        responses = [SimpleNamespace(returncode=0, stdout=b'COMPLETE\n'),
+                     SimpleNamespace(returncode=0, stdout=b'wrong marker')]
+        with patch.object(ops, 'RAW', self.raw), patch.object(ops, 'gate'), patch.object(ops, 'cloud') as cloud, patch.object(ops.subprocess, 'run', side_effect=responses):
+            self.assertEqual(ops.reconcile(), 1)
+        self.assertEqual([call.args[0] for call in cloud.call_args_list], ['copy', 'check'])
+        self.assertTrue((self.run / 'run.json').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

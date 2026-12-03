@@ -27,4 +27,3 @@ ReadWritePaths=/srv/aemet-forecast/raw/tmp /var/lib/aemet-forecast/rclone
 TimeoutStartSec=2h
 StandardOutput=journal
 StandardError=journal
-

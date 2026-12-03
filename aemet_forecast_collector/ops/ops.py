@@ -87,12 +87,34 @@ def reconcile():
             # Marker is independent of capture completeness (partial/failed are valid).
             marker = {'schema': 'aemet-offsite-complete-v1',
                       'manifest_sha256': hashlib.sha256((run / 'SHA256SUMS').read_bytes()).hexdigest()}
-            td = tempfile.mkdtemp(prefix='backup-', dir=RAW / 'tmp')
-            p = Path(td) / 'COMPLETE'
-            with p.open('x') as stream:
-                stream.write(json.dumps(marker, sort_keys=True) + '\n')
-            cloud('copy', td, remote, '--immutable')
-            cloud('check', td, remote, '--download', '--one-way')
+            expected = (json.dumps(marker, sort_keys=True) + '\n').encode('utf-8')
+            base = [RCLONE, '--config',
+                    '/var/lib/aemet-forecast/rclone/rclone.conf',
+                    '--ask-password=false', '--retries', '1',
+                    '--low-level-retries', '1']
+            listing = subprocess.run(
+                base + ['lsf', remote, '--files-only', '--include', '/COMPLETE'],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+            if listing.returncode:
+                raise RuntimeError('remote marker listing failed')
+            names = listing.stdout.decode('utf-8').splitlines()
+            if names == ['COMPLETE']:
+                existing = subprocess.run(
+                    base + ['cat', remote + '/COMPLETE'],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                )
+                if existing.returncode or existing.stdout != expected:
+                    raise RuntimeError('remote marker mismatch or unreadable')
+            elif not names:
+                td = tempfile.mkdtemp(prefix='backup-', dir=RAW / 'tmp')
+                p = Path(td) / 'COMPLETE'
+                with p.open('xb') as stream:
+                    stream.write(expected)
+                cloud('copy', td, remote, '--immutable')
+                cloud('check', td, remote, '--download', '--one-way')
+            else:
+                raise RuntimeError('unexpected remote marker listing')
             print('backup verified:', run.name)
         except Exception:
             failures += 1
@@ -165,4 +187,3 @@ if __name__ == '__main__':
     except Exception as exc:
         print('AEMET operation refused/failed (' + type(exc).__name__ + '); data retained', file=sys.stderr)
         sys.exit(1)
-

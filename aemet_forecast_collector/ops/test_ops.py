@@ -107,7 +107,7 @@ class OperationsTests(unittest.TestCase):
 
     def test_complete_uploaded_only_after_data_check(self):
         calls = []
-        with patch.object(ops, 'RAW', self.raw), patch.object(ops, 'gate'), patch.object(ops, 'cloud', side_effect=lambda *a: calls.append(a)):
+        with patch.object(ops, 'RAW', self.raw), patch.object(ops, 'gate'), patch.object(ops, 'cloud', side_effect=lambda *a: calls.append(a)), patch.object(ops.subprocess, 'run', return_value=__import__('types').SimpleNamespace(returncode=0, stdout=b'')):
             self.assertEqual(ops.reconcile(), 0)
         self.assertEqual([x[0] for x in calls], ['copy', 'check', 'copy', 'check'])
         self.assertEqual(Path(calls[0][1]), self.run)
@@ -118,4 +118,3 @@ class OperationsTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
-

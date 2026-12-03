@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIAR Sync V3</title>
+<style>details{margin:1rem 0}summary{cursor:pointer;font-weight:650;padding:.65rem 0}.scroll{max-height:24rem;overflow:auto}.scroll th{position:sticky;top:0;background:#f3f7f5}button:disabled{opacity:.55}.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.danger{background:#a43832} body{font:16px system-ui;background:#eef4f1;color:#153e35;max-width:1300px;margin:2rem auto;padding:0 1rem}section{background:white;padding:1.5rem;border-radius:10px;margin:1rem 0;overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:.6rem;border-bottom:1px solid #d8e2de;text-align:left}button{background:#14674e;color:white;border:0;padding:.7rem;border-radius:5px}select,input{padding:.5rem}small{color:#765c22}</style></head>
+<body><h1>SIAR Sync V3</h1><p>Cat�logo, observaciones y trabajos</p>
+<section><label>Comunidad aut�noma <select id="community"></select></label>
+<p id="source"></p><details><summary>Elegir estaciones para sincronizar</summary><div class="scroll"><table><thead><tr><th>Seleccionar</th><th>C�digo</th><th>Estaci�n</th><th>Instalaci�n</th><th>Situaci�n SIAR</th></tr></thead><tbody id="stations"></tbody></table></div></details>
+<details open><summary>Datos disponibles por estaci�n</summary><div class="scroll"><table><thead><tr><th>Estaci�n</th><th>Instalaci�n</th><th>Primera observaci�n</th><th>�ltima observaci�n</th><th>Filas guardadas</th><th>Ausencias confirmadas</th><th title="D�as pendientes de volver a consultar tras un error">D�as pendientes de reintento</th><th>�ltima fecha consultada</th></tr></thead><tbody id="data"></tbody></table></div></details>
+<p><label>Fecha final <input type="text" id="target" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10"></label> <button id="submit">Solicitar estaciones</button></p><p id="message"></p></section>
+<section><h2>Control de sincronizaci�n</h2>
+<p id="control-state" role="status"></p>
+<div class="actions"><button id="pause">Pausar</button><button id="resume">Reanudar</button></div>
+<p id="quota"></p>
+<div class="actions"><label>Reserva diaria de registros <input id="reserve" type="number" min="0" max="2147483647" step="1" value="0"></label>
+<button id="save-reserve">Guardar reserva</button><button id="refresh-quota">Consultar cuota SIAR</button></div>
+<p id="controls-message" role="status"></p></section>
+<section><h2>Publicaci�n en GitHub</h2><p id="publication-state" role="status">Consultando estado.</p></section>
+<section><h2>Actividad reciente</h2>
+<p>�ltimas consultas registradas. La lista se actualiza autom�ticamente.</p>
+<pre id="activity" style="background:#172724;color:#e7f1ed;padding:1rem;max-height:20rem;overflow:auto;white-space:pre-wrap">Cargando actividad.</pre></section>
+<section><h2>Trabajos</h2><div class="actions">
+<label><input id="select-queued" type="checkbox"> Seleccionar pendientes visibles</label>
+<button id="remove-selected" class="danger">Quitar seleccionados</button>
+<button id="remove-all" class="danger">Vaciar toda la cola pendiente</button></div>
+<p id="queue-message" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Seleccionar</th><th>Estaci�n</th><th>Hasta</th><th>Estado</th><th>Reanudar</th></tr></thead><tbody id="jobs"></tbody></table></div></section>
+<script>
+const byId=id=>document.getElementById(id);
+function fecha(v){if(!v)return '-';const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:v}function fechaISO(v){const m=v.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return null;const iso=m[3]+'-'+m[2]+'-'+m[1];const d=new Date(iso+'T00:00:00Z');return !Number.isNaN(d.valueOf())&&d.toISOString().slice(0,10)===iso?iso:null}function cell(row,value){const td=document.createElement('td');td.textContent=value??'-';row.append(td)}
+async function api(url,opts){let r=await fetch(url,opts);let data=await r.json();if(!r.ok)throw Error(data.detail||'Error al consultar');return data}
+async function load(){const selected=new Set([...byId('stations').querySelectorAll('input:checked')].map(e=>e.value));const code=byId('community').value; const data=await api('/api/stations?code='+encodeURIComponent(code));if(code!==byId('community').value)return;
+byId('source').textContent=data.message||'';byId('stations').replaceChildren();byId('data').replaceChildren();
+for(const s of data.stations){let tr=document.createElement('tr'),td=document.createElement('td'),cb=document.createElement('input');cb.type='checkbox';cb.value=s.code;cb.checked=selected.has(s.code);td.append(cb);tr.append(td);for(const v of [s.code,s.name,fecha(s.installed),s.state])cell(tr,v);byId('stations').append(tr);
+let dr=document.createElement('tr');for(const v of [s.code,fecha(s.installed),fecha(s.first_observation),fecha(s.last_observation),s.saved,s.confirmed,s.pending,fecha(s.last_queried)])cell(dr,v);byId('data').append(dr)}}
+async function refreshPublication(){const s=await api('/api/publication');const labels={sin_ejecucion:'Sin publicaci�n reciente registrada',preparando:'Preparando archivos',subiendo:'Subiendo a GitHub',verificando:'Verificando el commit y las fechas',completada:'�ltima publicaci�n completada',sin_pendientes:'Sin publicaciones pendientes',error:'La �ltima publicaci�n termin� con error',interrumpida:'La �ltima publicaci�n qued� interrumpida',desconocido:'Estado no disponible'};let t=labels[s.phase]||'Estado no disponible';if(s.started){const start=new Date(s.started);const end=['preparando','subiendo','verificando'].includes(s.phase)?new Date():new Date(s.updated);if(!isNaN(start)&&!isNaN(end))t+=' � duraci�n '+Math.max(0,Math.floor((end-start)/1000))+' s';}if(s.pending!==null&&s.pending!==undefined)t+=' � '+s.pending+' fechas pendientes de publicaci�n';byId('publication-state').textContent=t}
+async function refreshActivity(){const data=await api('/api/activity');const labels={DATA_RETURNED:'Dato recibido',NO_DATA:'Sin datos',ZERO_ROWS:'Sin datos confirmados',CONFIRMED_NO_DATA:'Sin datos',HTTP_ERROR:'Error HTTP; pendiente de reintento',TRANSPORT_ERROR:'Error de conexi�n; pendiente de reintento',INVALID_RESPONSE:'Respuesta inv�lida; pendiente de reintento',QUOTA:'Cuota agotada'};byId('activity').textContent=data.events.length?data.events.map(e=>{let stamp=new Date(e.requested_at_utc).toLocaleString('es-ES',{timeZone:'Europe/Madrid'});return stamp+' � '+e.station_code+' � '+fecha(e.observation_date)+' � '+(labels[e.result_code]||e.result_code)+(e.http_status?' (HTTP '+e.http_status+')':'')}).join('\n'):'Todav�a no hay consultas registradas.'}
+const selectedJobs=new Set();
+const post=(path,body={})=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const jobLabels={QUEUED:'En cola',RUNNING:'En ejecuci�n',WAITING_QUOTA:'En espera de cuota',COMPLETED:'Completado',FAILED:'Fallido'};
+const madrid=v=>new Date(v).toLocaleString('es-ES',{timeZone:'Europe/Madrid'});
+function queueButtons(){
+ const boxes=[...byId('jobs').querySelectorAll('input[type=checkbox]')];
+ byId('select-queued').checked=boxes.length>0&&boxes.every(box=>box.checked);
+ byId('select-queued').indeterminate=boxes.some(box=>box.checked)&&!byId('select-queued').checked;
+ byId('select-queued').disabled=!boxes.length;
+ byId('remove-all').disabled=!boxes.length;
+ byId('remove-selected').disabled=!boxes.some(box=>box.checked);
+}
+async function refreshJobs(){
+ const data=await api('/api/jobs');byId('jobs').replaceChildren();
+ for(const j of data.jobs){
+  const tr=document.createElement('tr'),td=document.createElement('td');tr.append(td);
+  if(['QUEUED','WAITING_QUOTA'].includes(j.state)){
+   const box=document.createElement('input');box.type='checkbox';box.value=j.job_id;
+   box.setAttribute('aria-label','Seleccionar trabajo de '+j.station_code);
+   box.checked=selectedJobs.has(j.job_id);
+   box.addEventListener('change',()=>{if(box.checked)selectedJobs.add(j.job_id);else selectedJobs.delete(j.job_id);queueButtons()});
+   td.append(box);
+  }
+  for(const v of [j.station_code,fecha(j.target_date),j.reason==='QUOTA_RESERVE'?'Reserva de cuota alcanzada':jobLabels[j.state]||j.state,j.resume_at_utc?madrid(j.resume_at_utc):null])cell(tr,v);
+  byId('jobs').append(tr);
+ }
+ queueButtons();
+}
+byId('select-queued').addEventListener('change',event=>{
+ for(const box of byId('jobs').querySelectorAll('input[type=checkbox]')){
+  box.checked=event.target.checked;
+  if(box.checked)selectedJobs.add(Number(box.value));else selectedJobs.delete(Number(box.value));
+ }
+ queueButtons();
+});
+async function removeJobs(all){
+ const ids=[...byId('jobs').querySelectorAll('input:checked')].map(box=>Number(box.value));
+ if(!all&&!ids.length)return;
+ if(!window.confirm(all?'�Quitar todos los trabajos pendientes de la cola?':'�Quitar los trabajos seleccionados de la cola?'))return;
+ try{
+  const result=await post('/api/jobs/remove',{ids,all_queued:all});
+  selectedJobs.clear();await refreshJobs();byId('queue-message').textContent='Trabajos retirados � '+result.removed;
+ }catch(e){byId('queue-message').textContent=e.message}
+}
+byId('remove-selected').onclick=()=>removeJobs(false);
+byId('remove-all').onclick=()=>removeJobs(true);
+let reserveEdited=false;
+byId('reserve').addEventListener('input',()=>reserveEdited=true);
+function paintControls(data){
+ const paused=Boolean(data.paused);
+ byId('control-state').textContent=paused?'Pausa solicitada. Si hay una consulta en curso, finalizar� antes de detenerse.':'Sincronizaci�n habilitada';
+ byId('pause').disabled=paused;byId('resume').disabled=!paused;
+ if(!reserveEdited)byId('reserve').value=data.reserve;
+ const left=data.records_left,available=left===null?'-':Math.max(0,left-data.reserve).toLocaleString('es-ES');
+ const count=v=>v===null?'-':v.toLocaleString('es-ES');
+ byId('quota').textContent='Registros restantes '+count(left)+' � Reserva '+count(data.reserve)+' � Disponibles para V3 '+available+' � Peticiones restantes '+count(data.requests_left)+(data.checked_at?' � Comprobado '+madrid(data.checked_at):' � Sin lectura todav�a');
+}
+async function control(path,body){
+ try{byId('controls-message').textContent='';paintControls(await post(path,body))}
+ catch(e){byId('controls-message').textContent=e.message}
+}
+byId('pause').onclick=()=>control('/api/controls',{paused:true});
+byId('resume').onclick=()=>control('/api/controls',{paused:false});
+byId('save-reserve').onclick=()=>{
+ const input=byId('reserve');
+ if(!input.value||!input.checkValidity()){input.reportValidity();return}
+ reserveEdited=false;return control('/api/controls',{reserve:Number(input.value)});
+};
+byId('refresh-quota').onclick=async()=>{
+ const button=byId('refresh-quota');button.disabled=true;
+ try{await control('/api/quota/refresh',{})}finally{button.disabled=false}
+};
+async function refreshControls(){paintControls(await api('/api/controls'))}
+refreshControls().catch(e=>byId('controls-message').textContent=e.message);
+setInterval(()=>refreshControls().catch(e=>byId('controls-message').textContent=e.message),10000);
+byId('community').addEventListener('change',()=>load().catch(e=>byId('message').textContent=e.message));
+byId('submit').addEventListener('click',async()=>{let stations=[...byId('stations').querySelectorAll('input:checked')].map(e=>e.value),target=fechaISO(byId('target').value);if(!stations.length||!target){byId('message').textContent='Selecciona estaciones y una fecha v�lida en formato dd/mm/aaaa.';return}try{let result=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stations,target})});byId('message').textContent='Trabajos encolados: '+result.jobs.join(', ');await refreshJobs()}catch(e){byId('message').textContent=e.message}});
+(async()=>{try{const data=await api('/api/communities');for(const c of data.communities){const o=document.createElement('option');o.value=c.code;o.textContent=c.name+' � '+c.count;byId('community').append(o)}await load();await refreshJobs();await refreshActivity();await refreshPublication().catch(e=>byId('publication-state').textContent='Estado de publicaci�n no disponible');setInterval(()=>{refreshPublication().catch(e=>byId('publication-state').textContent='Estado de publicaci�n no disponible');refreshActivity().catch(e=>byId('activity').textContent='No se puede actualizar la actividad: '+e.message);refreshJobs().catch(e=>byId('message').textContent='Error al actualizar trabajos: '+e.message);load().catch(e=>byId('message').textContent='Error al actualizar datos: '+e.message)},30000)}catch(e){byId('message').textContent=e.message}})();
+</script></body></html>

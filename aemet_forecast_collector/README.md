@@ -1,3 +1,5 @@
+> **Integración 03/12/2026:** consultar [operaciones](ops/README.md), [piloto](ops/A3-INTEGRATION.md) y [configuración Baleares](ops/BALEARES.md). Los comandos manuales de esta guía describen el paquete; no sustituyen la configuración protegida y las unidades del despliegue. Véase el [relevo](../docs/RELEVO_CLAUDE_2026-12-03.md).
+
 # AEMET Raw Municipal Forecast Collector v0.1
 
 El [inventario del 25/11](../docs/PROJECT_STATUS.md) recoge A1, la captura A2 preservada, la incidencia pendiente del reconciliador y la condición para A3. Los pasos de esta guía describen el diseño y el piloto.

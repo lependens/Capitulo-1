@@ -1,3 +1,5 @@
+> **Prioridades de relevo 03/12/2026:** [preservar V3 completo, verificar Forecast y continuar validaciones](RELEVO_CLAUDE_2026-12-03.md). Esta hoja conserva prioridades históricas; los cambios integrados y límites figuran en la [auditoría actual](AUDITORIA_INTEGRACION_2026-12-03.md).
+
 > **Actualización 26/11/2026:** la tabla siguiente conserva prioridades del 25/11. La memoria ampliada y la fase 2 web se integraron mediante #80–#82; no se deben leer como trabajo aún no iniciado. Forecast continúa con PR en borrador y validaciones pendientes. Véase la [auditoría posterior](AUDITORIA_DOCUMENTAL_2026-11-26.md).
 
 # Hoja de ruta — 25/11/2026

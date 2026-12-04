@@ -325,11 +325,15 @@ def test_malformed_content_type_charset_is_nonfatal():
     assert declared_charset("application/json; charset=\"unterminated") is None
 
 
-def test_payload_http_failure_keeps_wrapper_and_safe_payload_bytes(tmp_path):
+def test_payload_http_failure_keeps_wrapper_and_safe_payload_bytes(tmp_path, monkeypatch):
+    import time
+    delays = []
+    monkeypatch.setattr(time, "sleep", delays.append)
     wrapper_bytes = _wrapper()
     error_body = b"temporary service error"
     fetcher = SequenceFetcher(
         HttpResponse(200, {"Content-Type": "application/json"}, wrapper_bytes),
+        HttpResponse(503, {"Content-Type": "text/plain"}, b"first transient error"),
         HttpResponse(503, {"Content-Type": "text/plain"}, error_body),
     )
     run_path = capture_run(_config(tmp_path / "raw"), api_key=KEY, fetcher=fetcher, now=lambda: NOW)
@@ -337,6 +341,10 @@ def test_payload_http_failure_keeps_wrapper_and_safe_payload_bytes(tmp_path):
     assert metadata["capture"]["status"] == "partial"
     assert next(run_path.rglob("wrapper.raw")).read_bytes() == wrapper_bytes
     assert next(run_path.rglob("payload.raw")).read_bytes() == error_body
+    assert len(fetcher.calls) == 3
+    assert delays == [120.0]
+    assert len(fetcher.calls) == 3
+    assert delays == [120.0]
     assert metadata["http"]["payload"]["status_code"] == 503
 
 
@@ -458,7 +466,7 @@ def test_atomic_publication_failure_leaves_no_visible_run(tmp_path, monkeypatch)
     import aemet_forecast_collector.storage as storage
 
     monkeypatch.setattr(capture_module, "new_run_id", lambda _started: "run_atomic")
-    fetcher, _, _ = _successful_fetcher()
+    fetcher, wrapper_bytes, payload_bytes = _successful_fetcher()
     real_rename = storage.os.rename
 
     def fail_final_rename(source, destination):
@@ -471,7 +479,18 @@ def test_atomic_publication_failure_leaves_no_visible_run(tmp_path, monkeypatch)
         capture_run(_config(tmp_path / "raw"), api_key=KEY, fetcher=fetcher, now=lambda: NOW)
     final_parent = tmp_path / "raw/runs/2026/10/13"
     assert not (final_parent / "run_atomic").exists()
-    assert list(final_parent.iterdir()) == []
+    stages = list(final_parent.iterdir())
+    assert len(stages) == 1 and stages[0].name.startswith(".run_atomic.")
+    stage = stages[0]
+    assert next(stage.rglob("wrapper.raw")).read_bytes() == wrapper_bytes
+    assert next(stage.rglob("payload.raw")).read_bytes() == payload_bytes
+    assert storage.verify_checksums(stage) == []
+    assert storage.verify_checksums(next(stage.glob("IB04/cap_*"))) == []
+    monkeypatch.setattr(storage.os, "rename", real_rename)
+    recovered = final_parent / "run_atomic"
+    real_rename(stage, recovered)
+    assert storage.verify_checksums(recovered) == []
+    assert next(recovered.rglob("payload.raw")).read_bytes() == payload_bytes
 
 
 def test_config_rejects_inline_api_key_and_loads_station_fixture(tmp_path):

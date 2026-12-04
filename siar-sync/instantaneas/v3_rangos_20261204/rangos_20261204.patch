@@ -1,0 +1,253 @@
+--- a/siar_sync_v3/runtime.py
++++ b/siar_sync_v3/runtime.py
+@@ -33,17 +33,25 @@
+     sha256: str
+     row_count: int
+ 
+-def classify_response(*, http_status: int|None, records_returned: int|None, valid_payload: bool, date_specific: bool, failure: str|None=None) -> str:
++def classify_response(*, http_status: int|None, records_returned: int|None, valid_payload: bool, date_specific: bool, failure: str|None=None, range_confirmed: bool=False) -> str:
+     if failure:
+         code = failure.strip().upper()
+         return code if code in FAILURES else "TRANSPORT_ERROR"
+     if http_status != 200: return "HTTP_ERROR"
+     if not valid_payload or records_returned is None or records_returned < 0: return "INVALID_RESPONSE"
+-    if not date_specific: return "INCOMPLETE_RANGE"
++    if not date_specific:
++        # An explicit, valid empty list for a whole range confirms each of its days.
++        if range_confirmed and records_returned == 0: return "ZERO_ROWS"
++        return "INCOMPLETE_RANGE"
+     if records_returned == 0: return "ZERO_ROWS"
+     if records_returned == 1: return "DATA_RETURNED"
+     return "INVALID_RESPONSE"
+ 
++def _retry_backoff(base: timedelta, previous_attempts: int) -> timedelta:
++    """Exponential wait after failed attempts, capped at one day."""
++    if base <= timedelta(0): return base
++    return min(base * (2 ** min(max(previous_attempts, 0), 12)), max(base, timedelta(days=1)))
++
+ def _utc(value: datetime) -> str:
+     if value.tzinfo is None: raise RuntimeLedgerError("timestamps must be timezone-aware")
+     return value.astimezone(timezone.utc).isoformat(timespec="microseconds")
+@@ -133,12 +141,12 @@
+     def __exit__(self,exc_type,exc,tb): self.close()
+ 
+     def record_response(self,station_code: str,day: date,*,range_start: date,range_end: date,requested_at: datetime,
+-        http_status: int|None,records_returned: int|None,valid_payload: bool,evidence_ref: str,failure: str|None=None) -> QueryDecision:
++        http_status: int|None,records_returned: int|None,valid_payload: bool,evidence_ref: str,failure: str|None=None,range_confirmed: bool=False) -> QueryDecision:
+         station=station_code.strip().upper()
+         if not station or range_end<range_start or not range_start<=day<=range_end: raise RuntimeLedgerError("query range must contain the target date")
+         if not evidence_ref.strip(): raise RuntimeLedgerError("query evidence reference is required")
+         result=classify_response(http_status=http_status,records_returned=records_returned,valid_payload=valid_payload,
+-            date_specific=(range_start==range_end==day),failure=failure)
++            date_specific=(range_start==range_end==day),failure=failure,range_confirmed=range_confirmed)
+         stamp=_utc(requested_at); key=(station,day.isoformat()); cur=self.connection.cursor(); cur.execute("BEGIN IMMEDIATE")
+         try:
+             old=cur.execute("SELECT gap_status,attempt_count,next_retry_at_utc FROM runtime_gaps WHERE station_code=? AND observation_date=?",key).fetchone()
+@@ -149,7 +157,7 @@
+                 attempts=0
+                 cur.execute("INSERT INTO runtime_gaps(station_code,observation_date,gap_status,first_detected_at_utc) VALUES(?,?,?,?)",(station,day.isoformat(),PENDING,stamp))
+             status="CONFIRMED_NO_DATA" if result=="ZERO_ROWS" else PENDING
+-            next_retry=None if status in TERMINAL else _utc(requested_at+self.retry_delay)
++            next_retry=None if status in TERMINAL else _utc(requested_at+_retry_backoff(self.retry_delay,attempts))
+             cur.execute("INSERT INTO runtime_query_events(station_code,observation_date,range_start,range_end,requested_at_utc,http_status,result_code,rows_returned,evidence_ref) VALUES(?,?,?,?,?,?,?,?,?)",
+                 (station,day.isoformat(),range_start.isoformat(),range_end.isoformat(),stamp,http_status,result,records_returned,evidence_ref))
+             cur.execute("UPDATE runtime_gaps SET gap_status=?,attempt_count=?,last_attempt_at_utc=?,next_retry_at_utc=?,last_query_result=?,evidence_ref=? WHERE station_code=? AND observation_date=?",
+--- a/siar_sync_v3/worker_v3.py
++++ b/siar_sync_v3/worker_v3.py
+@@ -282,7 +282,16 @@
+                             self.provider.check_pause()
+                         if isinstance(self.provider, LiveSiarProvider) and day == planned_range.start:
+                             self.provider.prepare_range(station.code, day, planned_range.end)
+-                        response = self.provider(station.code, day)
++                        confirmation = (
++                            self.provider.range_confirmation(station.code, day)
++                            if isinstance(self.provider, LiveSiarProvider) else None
++                        )
++                        if confirmation is not None:
++                            # The whole planned range was answered with an explicit empty list.
++                            response, empty_start, empty_end = confirmation
++                        else:
++                            empty_start = empty_end = day
++                            response = self.provider(station.code, day)
+                     except Exception as exc:
+                         if isinstance(exc, CollectionHold):
+                             return {
+@@ -352,13 +361,14 @@
+                         self.ledger.record_response(
+                             station.code,
+                             day,
+-                            range_start=day,
+-                            range_end=day,
++                            range_start=empty_start,
++                            range_end=empty_end,
+                             requested_at=event_now,
+                             http_status=200,
+                             records_returned=0,
+                             valid_payload=True,
+                             evidence_ref=evidence,
++                            range_confirmed=(empty_start != empty_end),
+                         )
+                         no_data += 1
+                         day += timedelta(days=1)
+--- a/siar_sync_v3/live_provider_v3.py
++++ b/siar_sync_v3/live_provider_v3.py
+@@ -1,7 +1,13 @@
+-"""Experimental SIAR provider. No scheduler or production worker is enabled.
++"""SIAR provider for the V3 worker.
+ 
+ Credentials come from the process environment, as supplied by Docker Compose.
+ Do not log the token, the SIAR request URL, or exception details from requests.
++
++Quota policy (2026-12-04): Info/ACCESOS itself costs one request and one
++record, so it is read once per clock minute and the requests/records spent
++since then are counted locally. A range answered with an explicitly empty,
++valid list confirms every day of that range (it costs one request and zero
++records); partial ranges keep the one-day fallback for missing days.
+ """
+ import os
+ import json
+@@ -13,8 +19,7 @@
+ import siar_worker
+ 
+ from .provider_v3 import _parse_siar_response
+-from .worker_v3 import InvalidSiarResponse, QuotaExceeded
+-
++from .worker_v3 import ConfirmedEmpty, InvalidSiarResponse, QuotaExceeded
+ 
+ from .controls_v3 import CollectionHold, quota_values, record_quota, settings
+ 
+@@ -24,11 +29,20 @@
+ 
+ 
+ class LiveSiarProvider:
+-    """Fetch one station-day using the V2.3 authentication and HTTP transport."""
++    """Fetch station ranges/days using the V2.3 authentication and HTTP transport."""
++
++    # Requests kept free in every minute besides the ACCESOS reading itself.
++    MINUTE_REQUEST_MARGIN = 1
+ 
+     def __init__(self, controls_path=None):
+         self._token = None
+         self.controls_path = controls_path
++        self._quota_minute = None
++        self._quota_info = None
++        self._spent_requests = 0
++        self._spent_records = 0
++        self._range_rows = {}
++        self._range_empty = None
+ 
+     def _authenticate(self):
+         nif = os.environ.get("SIAR_NIF")
+@@ -58,24 +72,49 @@
+         return info
+ 
+     def _controlled_quota(self, expected):
++        """Reserve one request and at most "expected" records, pacing per minute."""
+         while True:
+             self.check_pause()
+-            info = self.refresh_quota()
++            minute = int(time.time() // 60)
++            if self._quota_info is None or self._quota_minute != minute:
++                info = self.refresh_quota()
++                self._quota_info = info
++                self._quota_minute = int(time.time() // 60)
++                self._spent_requests = 0
++                self._spent_records = 0
++            info = self._quota_info
+             config = settings(self.controls_path)
+             if config["paused"]:
+                 raise CollectionHold("PAUSED")
+             left = config["records_left"]
+-            if config["requests_left"] == 0 or (left is not None and left < expected):
++            if left is not None:
++                left -= self._spent_records
++            requests_left = config["requests_left"]
++            if requests_left is not None:
++                requests_left -= self._spent_requests
++            if (requests_left is not None and requests_left <= 0) or (left is not None and left < expected):
+                 raise QuotaExceeded("límite diario SIAR")
+             if config["reserve"] and (left is None or left - expected < config["reserve"]):
+                 raise CollectionHold("QUOTA_RESERVE")
+             minute_requests = quota_values(info, "MaxAccesosMinuto", "NumAccesosMinutoActual")
++            if minute_requests is not None and int(info.get("NumAccesosMinutoActual") or 0) < 1:
++                # SIAR sometimes omits the ACCESOS reading itself from the counter.
++                minute_requests -= 1
+             minute_records = quota_values(info, "MaxRegistrosMinuto", "RegistrosAcumuladosMinuto")
+-            if ((minute_requests is None or minute_requests > 1)
+-                    and (minute_records is None or minute_records > expected)):
++            if ((minute_requests is None
++                 or minute_requests - self._spent_requests > self.MINUTE_REQUEST_MARGIN)
++                    and (minute_records is None
++                         or minute_records - self._spent_records > expected)):
++                self._spent_requests += 1
++                self._spent_records += expected
+                 return info
+             siar_worker._sleep_until_next_minute()
+ 
++    def _settle_records(self, expected, actual):
++        """Replace the worst-case record reservation with the rows received."""
++        if self.controls_path and self._quota_info is not None:
++            self._spent_records = max(0, self._spent_records - expected + max(0, actual))
++
+     def _request(self, station_code, start, end):
+         if self._token is None:
+             self._authenticate()
+@@ -113,8 +152,10 @@
+         if type(start) is not date or type(end) is not date or not 0 <= (end-start).days <= 59:
+             raise InvalidSiarResponse("intervalo inválido")
+         self._range_rows = {}
++        self._range_empty = None
+         if start == end:
+             return
++        expected = (end - start).days + 1
+         response = self._request(station_code, start, end)
+         if response.status_code in (401, 403):
+             self._token = None
+@@ -139,6 +180,16 @@
+         keys = [k for k in ("datos", "Datos") if k in data]
+         if len(keys) != 1 or not isinstance(data[keys[0]], list):
+             raise InvalidSiarResponse("datos ausentes o ambiguos")
++        self._settle_records(expected, len(data[keys[0]]))
++        if not data[keys[0]]:
++            # Explicit, valid empty list for the whole range: same evidence
++            # standard as a one-day empty answer, applied to every day in it.
++            try:
++                empty = ConfirmedEmpty(200, body)
++            except ValueError:
++                raise InvalidSiarResponse("respuesta vacía no verificable") from None
++            self._range_empty = (station_code, start, end, empty)
++            return
+         staged = {}
+         for row in data[keys[0]]:
+             if not isinstance(row, dict) or not isinstance(row.get("Fecha"), str):
+@@ -153,6 +204,16 @@
+             staged[day] = _parse_siar_response(one, station_code, day)
+         self._range_rows = staged
+ 
++    def range_confirmation(self, station_code, day):
++        """Return (ConfirmedEmpty, start, end) if an empty range covers the day."""
++        held = getattr(self, "_range_empty", None)
++        if held is None:
++            return None
++        station, start, end, empty = held
++        if station != station_code or type(day) is not date or not start <= day <= end:
++            return None
++        return empty, start, end
++
+     def __call__(self, station_code, day):
+         if not isinstance(station_code, str) or not re.fullmatch(r"[A-Z0-9]{2,12}", station_code):
+             raise InvalidSiarResponse("código de estación inválido")
+@@ -161,8 +222,11 @@
+         cached = getattr(self, "_range_rows", {})
+         if day in cached:
+             return cached.pop(day)
+-        # Missing dates require their own explicit answer, never inferred from a range.
++        # Missing dates inside a range that returned other rows still need
++        # their own explicit answer; they are never inferred from that range.
+         response = self._request(station_code, day, day)
+         if response.status_code in (401, 403):
+             self._token = None
+-        return _parse_siar_response(response, station_code, day)
++        parsed = _parse_siar_response(response, station_code, day)
++        self._settle_records(1, len(parsed) if isinstance(parsed, list) else 0)
++        return parsed

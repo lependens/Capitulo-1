@@ -8,6 +8,7 @@ Componente FastAPI para consultar SIAR y sincronizar los CSV diarios de estacion
 
 - [Recolector por comunidades y validación previa a V3](docs/recolector-web-comunidades-validacion-20261201.md): guía posterior a la fotografía de Extremadura.
 - [Instantánea parcial del publicador V3](instantaneas/v3_publicador_20261203/README.md): no es una distribución instalable completa.
+- [V3: rangos vacíos confirmados y cuota por minuto (4/12/2026)](instantaneas/v3_rangos_20261204/README.md): costes medidos de la API SIAR, validación y cambios en el proveedor, el worker y los reintentos.
 
 - [Recolección histórica de Extremadura sin API: procedencia y criterios para V3](docs/recoleccion-web-extremadura-20261201.md). Datos candidatos; incorporación a V3 pendiente de validación y procedimiento.
 

@@ -1,0 +1,529 @@
+{
+ "resumen": {
+  "Andalucía": {
+   "estaciones": 125,
+   "activas_2025": 102,
+   "con_datos": 125,
+   "dias_periodo": 900313,
+   "dias_con_datos": 886322,
+   "dias_et0": 868720,
+   "dias_pm": 871828,
+   "filas_vacias": 982,
+   "anios_estacion": 2378.4,
+   "cobertura": 96.5,
+   "altitud": [
+    1,
+    145,
+    1201
+   ],
+   "estaciones_10_anios": 101,
+   "variables": {
+    "TempMedia": 99.9,
+    "TempMax": 99.9,
+    "TempMin": 99.9,
+    "HumedadMedia": 99.8,
+    "HumedadMax": 99.7,
+    "HumedadMin": 99.7,
+    "VelViento": 98.8,
+    "Radiacion": 99.9,
+    "Precipitacion": 98.8,
+    "EtPMon": 98.0
+   }
+  },
+  "Extremadura": {
+   "estaciones": 56,
+   "activas_2025": 41,
+   "con_datos": 56,
+   "dias_periodo": 330887,
+   "dias_con_datos": 323963,
+   "dias_et0": 323829,
+   "dias_pm": 323618,
+   "filas_vacias": 165,
+   "anios_estacion": 886.6,
+   "cobertura": 97.9,
+   "altitud": [
+    174,
+    283,
+    740
+   ],
+   "estaciones_10_anios": 39,
+   "variables": {
+    "TempMedia": 100.0,
+    "TempMax": 100.0,
+    "TempMin": 100.0,
+    "HumedadMedia": 99.9,
+    "HumedadMax": 99.9,
+    "HumedadMin": 99.9,
+    "VelViento": 100.0,
+    "Radiacion": 100.0,
+    "Precipitacion": 99.9,
+    "EtPMon": 100.0
+   }
+  }
+ },
+ "qc": {
+  "ET0<0": 0,
+  "ET0>12": 121,
+  "Tmax<Tmin": 0,
+  "Rad<0 o >35": 0,
+  "Hum>100": 124
+ },
+ "provincias": [
+  {
+   "region": "Andalucía",
+   "provincia": "Almería",
+   "estaciones": 13,
+   "dias_et0": 92708,
+   "dias_periodo": 94275,
+   "cobertura": 98.3,
+   "anios_estacion": 253.8
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Cádiz",
+   "estaciones": 12,
+   "dias_et0": 78932,
+   "dias_periodo": 81031,
+   "cobertura": 97.4,
+   "anios_estacion": 216.1
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Córdoba",
+   "estaciones": 11,
+   "dias_et0": 86249,
+   "dias_periodo": 89427,
+   "cobertura": 96.4,
+   "anios_estacion": 236.1
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Granada",
+   "estaciones": 14,
+   "dias_et0": 100873,
+   "dias_periodo": 102596,
+   "cobertura": 98.3,
+   "anios_estacion": 276.2
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Huelva",
+   "estaciones": 19,
+   "dias_et0": 99302,
+   "dias_periodo": 115327,
+   "cobertura": 86.1,
+   "anios_estacion": 271.9
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Jaén",
+   "estaciones": 21,
+   "dias_et0": 154686,
+   "dias_periodo": 156768,
+   "cobertura": 98.7,
+   "anios_estacion": 423.5
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Málaga",
+   "estaciones": 12,
+   "dias_et0": 86902,
+   "dias_periodo": 88291,
+   "cobertura": 98.4,
+   "anios_estacion": 237.9
+  },
+  {
+   "region": "Andalucía",
+   "provincia": "Sevilla",
+   "estaciones": 23,
+   "dias_et0": 169068,
+   "dias_periodo": 172598,
+   "cobertura": 98.0,
+   "anios_estacion": 462.9
+  },
+  {
+   "region": "Extremadura",
+   "provincia": "Badajoz",
+   "estaciones": 28,
+   "dias_et0": 160229,
+   "dias_periodo": 166141,
+   "cobertura": 96.4,
+   "anios_estacion": 438.7
+  },
+  {
+   "region": "Extremadura",
+   "provincia": "Cáceres",
+   "estaciones": 28,
+   "dias_et0": 163600,
+   "dias_periodo": 164746,
+   "cobertura": 99.3,
+   "anios_estacion": 447.9
+  }
+ ],
+ "por_anio": [
+  {
+   "region": "Andalucía",
+   "anio": 2000,
+   "estaciones_activas": 75,
+   "et0": 9307,
+   "esperados": 10348
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2001,
+   "estaciones_activas": 90,
+   "et0": 30008,
+   "esperados": 30821
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2002,
+   "estaciones_activas": 88,
+   "et0": 31589,
+   "esperados": 32105
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2003,
+   "estaciones_activas": 89,
+   "et0": 31670,
+   "esperados": 32059
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2004,
+   "estaciones_activas": 91,
+   "et0": 32449,
+   "esperados": 32868
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2005,
+   "estaciones_activas": 93,
+   "et0": 33070,
+   "esperados": 33425
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2006,
+   "estaciones_activas": 96,
+   "et0": 33510,
+   "esperados": 34545
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2007,
+   "estaciones_activas": 100,
+   "et0": 33950,
+   "esperados": 35138
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2008,
+   "estaciones_activas": 99,
+   "et0": 34542,
+   "esperados": 35810
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2009,
+   "estaciones_activas": 99,
+   "et0": 34663,
+   "esperados": 36119
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2010,
+   "estaciones_activas": 98,
+   "et0": 33441,
+   "esperados": 35437
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2011,
+   "estaciones_activas": 102,
+   "et0": 34599,
+   "esperados": 35892
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2012,
+   "estaciones_activas": 101,
+   "et0": 34944,
+   "esperados": 36658
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2013,
+   "estaciones_activas": 101,
+   "et0": 34528,
+   "esperados": 36519
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2014,
+   "estaciones_activas": 103,
+   "et0": 35240,
+   "esperados": 36688
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2015,
+   "estaciones_activas": 102,
+   "et0": 35558,
+   "esperados": 36626
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2016,
+   "estaciones_activas": 102,
+   "et0": 35258,
+   "esperados": 36732
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2017,
+   "estaciones_activas": 101,
+   "et0": 35428,
+   "esperados": 36865
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2018,
+   "estaciones_activas": 103,
+   "et0": 35457,
+   "esperados": 36684
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2019,
+   "estaciones_activas": 101,
+   "et0": 35742,
+   "esperados": 36865
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2020,
+   "estaciones_activas": 101,
+   "et0": 36014,
+   "esperados": 36966
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2021,
+   "estaciones_activas": 102,
+   "et0": 35670,
+   "esperados": 36914
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2022,
+   "estaciones_activas": 101,
+   "et0": 35346,
+   "esperados": 36865
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2023,
+   "estaciones_activas": 101,
+   "et0": 35596,
+   "esperados": 36865
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2024,
+   "estaciones_activas": 102,
+   "et0": 35539,
+   "esperados": 37056
+  },
+  {
+   "region": "Andalucía",
+   "anio": 2025,
+   "estaciones_activas": 103,
+   "et0": 35602,
+   "esperados": 37443
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2000,
+   "estaciones_activas": 27,
+   "et0": 8553,
+   "esperados": 9882
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2001,
+   "estaciones_activas": 29,
+   "et0": 8725,
+   "esperados": 10073
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2002,
+   "estaciones_activas": 30,
+   "et0": 9066,
+   "esperados": 10247
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2003,
+   "estaciones_activas": 29,
+   "et0": 9444,
+   "esperados": 10585
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2004,
+   "estaciones_activas": 32,
+   "et0": 10812,
+   "esperados": 11304
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2005,
+   "estaciones_activas": 31,
+   "et0": 11271,
+   "esperados": 11315
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2006,
+   "estaciones_activas": 36,
+   "et0": 10983,
+   "esperados": 11103
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2007,
+   "estaciones_activas": 33,
+   "et0": 11260,
+   "esperados": 11655
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2008,
+   "estaciones_activas": 34,
+   "et0": 12057,
+   "esperados": 12352
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2009,
+   "estaciones_activas": 35,
+   "et0": 12411,
+   "esperados": 12425
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2010,
+   "estaciones_activas": 39,
+   "et0": 12850,
+   "esperados": 12947
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2011,
+   "estaciones_activas": 39,
+   "et0": 13367,
+   "esperados": 13466
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2012,
+   "estaciones_activas": 38,
+   "et0": 13584,
+   "esperados": 13609
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2013,
+   "estaciones_activas": 37,
+   "et0": 13479,
+   "esperados": 13505
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2014,
+   "estaciones_activas": 37,
+   "et0": 13501,
+   "esperados": 13505
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2015,
+   "estaciones_activas": 37,
+   "et0": 13502,
+   "esperados": 13505
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2016,
+   "estaciones_activas": 37,
+   "et0": 13542,
+   "esperados": 13542
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2017,
+   "estaciones_activas": 37,
+   "et0": 13504,
+   "esperados": 13505
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2018,
+   "estaciones_activas": 37,
+   "et0": 13503,
+   "esperados": 13505
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2019,
+   "estaciones_activas": 37,
+   "et0": 13502,
+   "esperados": 13505
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2020,
+   "estaciones_activas": 37,
+   "et0": 13535,
+   "esperados": 13542
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2021,
+   "estaciones_activas": 38,
+   "et0": 13505,
+   "esperados": 13769
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2022,
+   "estaciones_activas": 38,
+   "et0": 13436,
+   "esperados": 13551
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2023,
+   "estaciones_activas": 41,
+   "et0": 14402,
+   "esperados": 14435
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2024,
+   "estaciones_activas": 42,
+   "et0": 15067,
+   "esperados": 15067
+  },
+  {
+   "region": "Extremadura",
+   "anio": 2025,
+   "estaciones_activas": 42,
+   "et0": 14968,
+   "esperados": 14988
+  }
+ ]
+}

@@ -21,6 +21,17 @@ Encargos para aprovechar la suscripción de ChatGPT hasta el 3 de enero. Los pre
 
 Orden recomendado: 3 → 1 → 2 → 4 → 5 → 6. El 4 depende del 3.
 
+### Segunda tanda (13-12-2026)
+
+| # | Fichero | Qué | Repo | Puede cambiar código |
+|---|---|---|---|---|
+| 7 | [`07_replica_independiente_06_1.md`](07_replica_independiente_06_1.md) | Réplica con código propio de las cifras del 06.1 | Capitulo-2 (solo lectura) | No |
+| 8 | [`08_auditoria_estadistica.md`](08_auditoria_estadistica.md) | Auditoría de bootstrap, TOST y modelo mixto, con simulación de cobertura | Capitulo-2 (solo lectura) | No |
+| 9 | [`09_viento_calma_y_elegibilidad.md`](09_viento_calma_y_elegibilidad.md) | Cuantificar E1 (viento en calma) y E3–E4 en Andalucía y Extremadura | Capitulo-1 (datos), Capitulo-2 (lectura) | No |
+| 10 | [`10_auditoria_web.md`](10_auditoria_web.md) | Errores, marcador, privacidad y accesibilidad de la web | Capitulo-2 (solo lectura) | No |
+
+Orden recomendado: 9 → 7 → 8 → 10.
+
 ## Reglas (para todos)
 
 - **Capitulo-2: solo lectura.** Hay varios chats de Claude trabajando allí y criterios congelados que no se pueden tocar. Nada de commits ni PR en Capitulo-2.

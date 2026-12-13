@@ -1,46 +1,42 @@
 # SIAR Sync
 
-V3 tiene publicaciones de [CSV evolutivos](../datos_siar_v3) registradas en GitHub. Para estado de integración y acceso, consultar el [inventario del 25/11](../docs/PROJECT_STATUS.md). La guía que sigue describe la base canónica v2.3.3.
+SIAR Sync consulta las **observaciones meteorológicas diarias** de las estaciones de SiAR (MAPA), rellena fechas pendientes y conserva un CSV por estación. Las filas tienen 23 columnas, con fecha, código de estación, temperaturas, humedad, viento, radiación, precipitación y la ET₀ que comunica SiAR (`EtPMon`), entre otros campos. La PM FAO-56 de referencia se calcula por separado en [el pipeline científico](../scientific_pipeline).
 
-Componente FastAPI para consultar SIAR y sincronizar los CSV diarios de estaciones de Baleares. La interfaz se sirve desde `templates/index.html`; la lógica de descarga y sincronización está en `siar_worker.py`.
+## V3 en la instalación operativa
 
-## Recolección web independiente
+### Lanzar una sincronización manual
 
-- [Recolector por comunidades y validación previa a V3](docs/recolector-web-comunidades-validacion-20261201.md): guía posterior a la fotografía de Extremadura.
-- [Instantánea parcial del publicador V3](instantaneas/v3_publicador_20261203/README.md): no es una distribución instalable completa.
-- [V3: rangos vacíos confirmados y cuota por minuto (4/12/2026)](instantaneas/v3_rangos_20261204/README.md): costes medidos de la API SIAR, validación y cambios en el proveedor, el worker y los reintentos.
-- [V3: fecha inicial por trabajo, HTTP 400 y selección por comunidad (6/12/2026)](instantaneas/v3_desde_20261206/README.md): opción «desde instalación / desde fecha», arreglo de las estaciones anteriores a 1999 y casilla «Todas».
+1. Abre el panel de la instalación V3. Elige la comunidad autónoma y marca las estaciones en **Elegir estaciones para sincronizar**. La casilla **Todas** selecciona el conjunto de esa comunidad.
+2. Usa **Consultar desde** para fijar la fecha inicial o usar la instalación de cada estación. Indica la **Fecha final** en formato `DD/MM/AAAA` y pulsa **Solicitar estaciones**. Para el histórico 2000–2025, usa `01/01/2000` y `31/12/2025`. El planificador aplica el periodo de la estación y revisa lo que queda pendiente dentro del intervalo.
+3. Comprueba en **Trabajos** que aparecen las estaciones y el periodo solicitados. Si la sincronización está pausada y quieres ejecutarla, usa **Reanudar**.
 
-- [Recolección histórica de Extremadura sin API: procedencia y criterios para V3](docs/recoleccion-web-extremadura-20261201.md). Datos candidatos; incorporación a V3 pendiente de validación y procedimiento.
+Desde el directorio de una instalación V3 completa, con su entorno configurado, la misma solicitud se puede encolar por terminal. Sustituye el código y las fechas según el trabajo.
 
-## Estado de producción
-
-**Actualizado: 2026-10-23. SIAR-SYNC-RUNTIME = HOLD.** v2.3.2 y v2.3.3 fueron desplegadas y validadas; v2.3.3 es la versión canónica en GitHub, no una PR pendiente. El despliegue conocido está en `/home/josep/siar-sync`; esta copia no sustituye ni actualiza producción.
-
-El diagnóstico comunicado por 02 conserva un checkout residual de datos `quality/recovery-20261012T085131Z`, HEAD `18e6d893...`. El snapshot científico 2025 ya está cerrado y main contiene su recuperación. El worker tiene target default 2025-12-31; todavía no hay modo incremental 2026 demostrado desde último dato útil hasta actualidad sin reabrir huecos históricos. /start podría intentar aproximadamente 1.958 huecos históricos de activas.
-
-El panel mezcla historical gaps y current/prospective lag; tampoco aplica correctamente Fecha_Baja a cerradas aunque el worker sí. Reactivación condicionada a **SIAR-SYNC-PRODUCTION-ALIGNMENT + SIAR-SYNC-INCREMENTAL-2026**. Forecast SIAR/AEMET no dependen de levantar este HOLD. Ver [estado maestro](../docs/PROJECT_STATUS.md).
-
-El worker productivo v2.3.3 tiene SHA-256:
-
-```text
-7d48be629cd6cf584bed491f9e30da57f62a025f67654be1c33706b02886a81f
+```bash
+python3 -m siar_sync_v3.queue_v3 --desde 2000-01-01 --hasta 2025-12-31 IB04
 ```
 
-## Configuración
+### Comprobar la descarga y la publicación
 
-Compose carga variables desde `.env`, que no debe versionarse. Usa `.env.example` como referencia sin secretos. `SIAR_NIF` y `SIAR_PASSWORD` autentican con SIAR; `GITHUB_TOKEN` permite al worker publicar cambios en GitHub; Telegram es opcional. `SIAR_API_KEY` se conserva como variable legacy/deprecada porque `app.py` todavía la lee por compatibilidad.
+- V3 guarda localmente las filas en `csv/<ESTACIÓN>_datos_completos.csv`, dentro del directorio de datos de la instalación. Una ausencia confirmada queda registrada en V3 y no genera una fila. Una fila devuelta por SiAR con variables nulas se conserva como observación recibida.
+- Comprueba que el trabajo figura **Completado** para el periodo solicitado. Contrasta el CSV local con **Datos disponibles por estación** y revisa las ausencias confirmadas y los días pendientes de reintento. Los contadores del panel son por estación, así que, si necesitas certificar un intervalo, comprueba a qué fechas corresponden los pendientes.
+- Si necesitas los CSV para Capitulo-2, revisa además **Publicación en GitHub** y el commit que contiene las estaciones en [`datos_siar_v3/`](../datos_siar_v3). La descarga local y la publicación tienen estados propios.
 
-`SIAR_CA_BUNDLE` es opcional. Si no se define, Requests aplica TLS estándar con `verify=True`. Si se define, se utiliza la ruta del bundle indicado y se mantiene la verificación TLS. Nunca se utiliza `verify=False`.
+### Si falla
 
-## Certificados y workaround TLS
+| Señal | Qué hacer |
+| --- | --- |
+| En espera de cuota o reserva alcanzada | Consulta la hora de **Reanudar** del trabajo y deja que continúe la cola. |
+| Error HTTP, de conexión o respuesta inválida | Revisa la estación, la fecha y el mensaje en **Actividad reciente**. V3 registra las fechas para reintento y aplica esperas crecientes. Si se repite un HTTP 400, comprueba el intervalo y evita pedir fechas anteriores al alcance de la API. |
+| Trabajo fallido | Revisa el motivo, corrige el problema indicado y vuelve a solicitar el periodo afectado. Conserva los CSV y el registro local. |
+| Error o interrupción en la publicación | Comprueba los CSV locales y consulta el estado y los pendientes del publicador. Revisa el registro del publicador antes de volver a encolar una descarga, porque los datos pueden estar ya guardados. |
 
-`certs/siar_extra_chain.pem` contiene únicamente certificados CA públicos, sin claves privadas ni credenciales. Durante el build, el Dockerfile combina el trust store de `certifi` con esa cadena adicional y genera `/app/certs/siar_bundle.pem`. El bundle generado es un artefacto de build y no se versiona.
+Las instantáneas de V3 conservan solo partes de la instalación. Consulta el [publicador y su interfaz](instantaneas/v3_publicador_20261203/README.md), la [gestión de rangos vacíos, cuota y reintentos](instantaneas/v3_rangos_20261204/README.md) y el [selector de fechas y comunidades](instantaneas/v3_desde_20261206/README.md). La [recolección web por comunidades](docs/recolector-web-comunidades-validacion-20261201.md) y el [histórico web de Extremadura](docs/recoleccion-web-extremadura-20261201.md) documentan otra vía de obtención y validación previa a V3.
 
-Este workaround puede retirarse cuando MAPA sirva una cadena TLS compatible con el trust store estándar.
+## Base histórica v2.3.3
 
-## Compose
+El servicio FastAPI de esta carpeta usa [`app.py`](app.py), [`siar_worker.py`](siar_worker.py) y [`templates/index.html`](templates/index.html). Tras validar v2.3.2 y v2.3.3, el estado documentado para este runtime fue **HOLD** el 23/10/2026, pendiente de alinear producción y de validar el modo incremental de 2026. El snapshot científico de 2025 está cerrado. La fecha objetivo predeterminada es el 31/12/2025 y el panel puede contar juntos los huecos históricos y el retraso reciente. El worker respeta la fecha de baja de la estación. Consulta el [estado documentado del proyecto](../docs/PROJECT_STATUS.md).
 
-`docker-compose.yml` conserva el montaje relativo `../:/app/Capitulo-1` para esta estructura del monorepo. No ejecutes este Compose como despliegue de producción. El despliegue conocido, actualmente HOLD, utiliza `/home/josep/siar-sync` hasta que exista una decisión y un procedimiento de despliegue independientes.
+En una instancia de v2.3.3 que ya esté habilitada, introduce el código de una estación balear y su fecha objetivo en el panel. Pulsa **Analizar cobertura** para ver los días pendientes y **Sincronizar pendientes** para lanzar el trabajo. El worker consulta bloques de hasta siete días, guarda de forma atómica en `datos_siar_baleares/<ESTACIÓN>_datos_completos.csv` dentro del checkout montado y publica mediante checkpoints Git. Revisa el mensaje final y vuelve a analizar la cobertura. Si queda algún día pendiente o falla Git, el mensaje final lo indica y las filas escritas permanecen en el CSV local.
 
-`init: true` es requisito canónico del servicio; INC-INFRA-001 quedó resuelta. El worker conserva autenticación dinámica, bloques ≤7 días, esquema 23 columnas, escritura atómica, reintentos y persistencia local aunque falle Git.
+Para una copia aislada de v2.3.3, el [Compose](docker-compose.yml) monta la raíz del checkout en `/app/Capitulo-1` y requiere `init: true`. La configuración privada se carga desde un `.env` local. El fichero [`.env.example`](.env.example) documenta las variables. El [Dockerfile](Dockerfile) combina el almacén de confianza de `certifi` con [la cadena pública adicional de SiAR](certs/siar_extra_chain.pem). La verificación TLS permanece habilitada. Si se usa `SIAR_CA_BUNDLE`, debe apuntar al bundle correspondiente.

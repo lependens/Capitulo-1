@@ -66,6 +66,23 @@ def safe_url(url: str, secret: str | None = None) -> tuple[str, bool]:
         return "[invalid-url]", True
 
 
+# Since 2026-12-09 AEMET returns temporary signed links: /opendata/sh/<folders>/<id>?Expires&Signature&Key-Pair-Id.
+_DATA_PATH = re.compile(r"/opendata/sh/(?:[a-z0-9_-]{1,32}/){0,6}[A-Fa-f0-9]{8,64}")
+_SIGNED_QUERY = {
+    "Expires": re.compile(r"[0-9]{1,12}"),
+    "Signature": re.compile(r"[A-Za-z0-9_~-]{1,1024}"),
+    "Key-Pair-Id": re.compile(r"[A-Z0-9]{1,64}"),
+}
+
+
+def _is_signed_query(query: str) -> bool:
+    """Exactly the three signature parameters, once each, and nothing else."""
+    pairs = [item.partition("=")[::2] for item in query.split("&")]
+    return sorted(name for name, _ in pairs) == sorted(_SIGNED_QUERY) and all(
+        _SIGNED_QUERY[name].fullmatch(value) for name, value in pairs
+    )
+
+
 def is_safe_aemet_data_url(url: str) -> bool:
     try:
         parsed = urlsplit(url)
@@ -75,9 +92,8 @@ def is_safe_aemet_data_url(url: str) -> bool:
             and parsed.port in (None, 443)
             and parsed.username is None
             and parsed.password is None
-            and parsed.path.startswith("/opendata/sh/")
-            and bool(re.fullmatch(r"[A-Fa-f0-9]{8,64}", parsed.path.removeprefix("/opendata/sh/")))
-            and not parsed.query
+            and bool(_DATA_PATH.fullmatch(parsed.path))
+            and (not parsed.query or _is_signed_query(parsed.query))
             and not parsed.fragment
         )
     except ValueError:

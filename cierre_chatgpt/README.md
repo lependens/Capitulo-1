@@ -32,6 +32,21 @@ Orden recomendado: 3 → 1 → 2 → 4 → 5 → 6. El 4 depende del 3.
 
 Orden recomendado: 9 → 7 → 8 → 10.
 
+### Tercera tanda (21-12-2026)
+
+Las dos primeras tandas están hechas. Esta aprovecha los días que quedan hasta el 3 de enero.
+
+| # | Fichero | Qué | Repo | Puede cambiar código |
+|---|---|---|---|---|
+| 11 | [`11_auditoria_previa_03_6.md`](11_auditoria_previa_03_6.md) | Auditoría del código del 03.6 **antes del 1 de enero** | Capitulo-2 (solo lectura) | No |
+| 12 | [`12_auditoria_prevision_04.md`](12_auditoria_prevision_04.md) | Auditoría de la previsión en curso (04, fase B) | Capitulo-2 (solo lectura) | No |
+| 13 | [`13_replica_articulo_baleares.md`](13_replica_articulo_baleares.md) | Réplica del artículo de Baleares, con reentrenamiento y 20 semillas | Capitulo-2 (solo lectura) | No |
+| 14 | [`14_potencia_confirmacion.md`](14_potencia_confirmacion.md) | Simulación: qué puede demostrar la confirmación de 2027 | Capitulo-2 (solo lectura) | No |
+| 15 | [`15_inventario_valencia.md`](15_inventario_valencia.md) | Inventario de la Comunitat Valenciana, sin calcular la ET0 | Capitulo-1 y Capitulo-2 (lectura) | No |
+| 16 | [`16_revision_previa_revista.md`](16_revision_previa_revista.md) | Objeciones al artículo de revista antes de escribirlo | Capitulo-2 (solo lectura) | No |
+
+Orden recomendado: 11 → 13 → 12 → 14 → 16 → 15. Los informes se entregan por PR en Capitulo-1.
+
 ## Reglas (para todos)
 
 - **Capitulo-2: solo lectura.** Hay varios chats de Claude trabajando allí y criterios congelados que no se pueden tocar. Nada de commits ni PR en Capitulo-2.

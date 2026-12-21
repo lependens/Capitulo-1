@@ -58,13 +58,22 @@ class ScientificMathTests(unittest.TestCase):
         self.assertAlmostEqual(ea, 1.70, delta=0.005)
         self.assertAlmostEqual(vapour_pressure_deficit(es, ea), 0.91, delta=0.005)
 
-    def test_fao_example_18_slope_and_rso(self):
-        self.assertAlmostEqual(saturation_vapour_pressure_slope(16.9), 0.122, delta=0.0005)
-        self.assertAlmostEqual(clear_sky_radiation(41.09, 100), 30.90, delta=0.005)
-
     def test_fao_examples_11_and_12_radiation(self):
-        self.assertAlmostEqual(net_longwave_radiation(19.1, 25.1, 2.1, 14.5, 18.8), 3.5, delta=0.05)
-        self.assertAlmostEqual(net_radiation(19.1, 25.1, 2.1, 14.5, 18.8), 7.6, delta=0.10)
+        # Example 10 gives 22°54'S = -22.90° for Rio. Example 11
+        # uses Rso = 0.75 * Ra (Eq. 36, equivalent to Eq. 37 at sea level).
+        ra = extraterrestrial_radiation(-22.90, 135)
+        daylight = daylight_hours(-22.90, 135)
+        rs = (0.25 + 0.50 * (220 / 31) / daylight) * ra
+        rso = clear_sky_radiation(ra, 0)
+        rnl = net_longwave_radiation(19.1, 25.1, 2.1, rs, rso)
+        rn = net_radiation(19.1, 25.1, 2.1, rs, rso)
+        # Radiation values in Examples 10–12 are printed to 0.1 MJ/m²/day.
+        for quantity, actual, printed in (
+            ("Ra", ra, 25.1), ("Rs", rs, 14.5), ("Rso", rso, 18.8),
+            ("Rnl", rnl, 3.5), ("Rn", rn, 7.6),
+        ):
+            with self.subTest(quantity=quantity):
+                self.assertAlmostEqual(actual, printed, delta=0.05)
 
     def test_no_legacy_lower_cloud_floor_and_upper_cap(self):
         self.assertLess(net_longwave_radiation(15, 25, 1.5, 0, 20), 0)
@@ -72,12 +81,48 @@ class ScientificMathTests(unittest.TestCase):
                          net_longwave_radiation(15, 25, 1.5, 30, 20))
 
     def test_fao_example_18_daily_end_to_end(self):
-        # Published 3.9 mm/day; inputs wind and Rs are rounded in FAO's sheet.
-        result = fao56_daily(tmean_c=16.9, tmin_c=12.3, tmax_c=21.5,
-                            rhmin_pct=63, rhmax_pct=84, wind_2m_m_s=2.078,
-                            solar_radiation_mj_m2_day=22.07, latitude_deg=50.8,
-                            elevation_m=100, day_of_year=187)
-        self.assertAlmostEqual(result, 3.9, delta=0.05)
+        # Uccle, 6 July. Convert wind measured at 10 m (Eq. 47)
+        # and infer Rs from sunshine (Eq. 35) before calling the daily model.
+        tmin, tmax = 12.3, 21.5
+        tmean = (tmin + tmax) / 2
+        rhmin, rhmax = 63, 84
+        latitude, elevation, day = 50.8, 100, 187
+        wind_2m = (10 / 3.6) * 4.87 / math.log(67.8 * 10 - 5.42)
+        ra = extraterrestrial_radiation(latitude, day)
+        daylight = daylight_hours(latitude, day)
+        # Eq. 34 gives N ≈ 16.1 h. The printed n/N line mistypes N as 16.3.
+        rs = (0.25 + 0.50 * 9.25 / daylight) * ra
+        rso = clear_sky_radiation(ra, elevation)
+        pressure = atmospheric_pressure(elevation)
+        es = mean_saturation_vapour_pressure(tmin, tmax)
+        ea = actual_vapour_pressure(tmin, tmax, rhmin, rhmax)
+        rnl = net_longwave_radiation(tmin, tmax, ea, rs, rso)
+        rn = net_radiation(tmin, tmax, ea, rs, rso)
+        result = fao56_daily(
+            tmean_c=tmean, tmin_c=tmin, tmax_c=tmax, rhmin_pct=rhmin,
+            rhmax_pct=rhmax, wind_2m_m_s=wind_2m, solar_radiation_mj_m2_day=rs,
+            latitude_deg=latitude, elevation_m=elevation, day_of_year=day,
+        )
+
+        # Half of the last printed unit for each quantity in the FAO sheet.
+        for quantity, actual, printed, tolerance in (
+            ("u2", wind_2m, 2.078, 0.0005),
+            ("P", pressure, 100.1, 0.05),
+            ("delta", saturation_vapour_pressure_slope(tmean), 0.122, 0.0005),
+            ("gamma", psychrometric_constant(pressure), 0.0666, 0.00005),
+            ("es", es, 1.997, 0.0005),
+            ("ea", ea, 1.409, 0.0005),
+            ("VPD", vapour_pressure_deficit(es, ea), 0.589, 0.0005),
+            ("Ra", ra, 41.09, 0.005),
+            ("N", daylight, 16.1, 0.05),
+            ("Rs", rs, 22.07, 0.005),
+            ("Rso", rso, 30.90, 0.005),
+            ("Rnl", rnl, 3.71, 0.005),
+            ("Rn", rn, 13.28, 0.005),
+            ("ET0", result, 3.88, 0.005),
+        ):
+            with self.subTest(quantity=quantity):
+                self.assertAlmostEqual(actual, printed, delta=tolerance)
 
     def test_fao_example_20_hargreaves(self):
         # Lyon July: Tmax=26.6, Tmin=14.8, Ra=40.6; FAO reports 5.0 mm/day.

@@ -4,7 +4,8 @@ from datetime import date,timedelta
 from urllib.request import build_opener,ProxyHandler
 from urllib.parse import urlparse,parse_qs
 import json,sqlite3,subprocess,threading,os,sys,time,csv
-BASE=Path('/home/josep/siar-web-dashboard-v2'); DATA=Path('/home/josep/siar-web-comunidades'); OLD=Path('/home/josep/siar-web-extremadura-anual-20261130'); V3='http://192.168.1.43:8003'; LOCK=threading.Lock(); DATA.mkdir(exist_ok=True)
+BASE=Path('/home/josep/siar-web-dashboard-v2'); DATA=Path(os.environ.get('SIAR_PANEL_DATOS','/home/josep/siar-web-comunidades')); OLD=Path('/home/josep/siar-web-extremadura-anual-20261130'); V3='http://192.168.1.43:8003'; LOCK=threading.Lock(); DATA.mkdir(exist_ok=True)
+DESDE='2004-01-01'; LISTA=Path(__file__).with_name('estaciones_permitidas.json')
 
 def get(path):
  with build_opener(ProxyHandler({})).open(V3+path,timeout=60) as f:return json.load(f)
@@ -50,6 +51,12 @@ def status(code):
   try:plan=json.loads((d/'plan_v3.json').read_text()).get('totals',{})
   except (OSError,ValueError,TypeError):pass
  return {'running':bool(running and running['code']==code),'running_other':running['code'] if running and running['code']!=code else None,'stopping':bool((d/'stop.request').exists() and running and running['code']==code),'totals':counts,'progress_days':progress,'stations':out,'failures':failures,'configured':(d/'config.json').exists(),'last_state':state,'protected':code in ('04','11'),'v3_cross':plan}
+def permitidas(code,stations):
+ lista=json.loads(LISTA.read_text(encoding='utf-8'))['comunidades'].get(code)
+ if not lista:raise ValueError('Comunidad fuera de la lista de estaciones permitidas')
+ elegidas=[s for s in stations if s['code'] in set(lista)]; faltan=sorted(set(lista)-{s['code'] for s in elegidas})
+ if faltan:raise ValueError('Estaciones de la lista que no están en el catálogo: '+', '.join(faltan))
+ return elegidas
 def start(code):
  with LOCK:
   choices={x['code']:x for x in communities()}
@@ -58,10 +65,11 @@ def start(code):
   active=current()
   if active:raise ValueError('Ya hay una recolección en marcha: '+active['code'])
   d=root(code);d.mkdir(mode=0o700,parents=True,exist_ok=True); config=d/'config.json'
+  if (d/'parada_fallos.json').exists():raise ValueError('El recolector se paró solo. Hay que mirar parada_fallos.json y retirarlo antes de reanudar')
   if not config.exists():
-   stations=get('/api/stations?code='+code)['stations']
+   stations=permitidas(code,get('/api/stations?code='+code)['stations'])
    if not stations or any(not s['installed'] for s in stations):raise ValueError('Faltan fechas de instalación en el catálogo; no se ha iniciado')
-   end=(date.today()-timedelta(days=2)).isoformat(); data={'community':code,'name':choices[code]['name'],'start':'2000-01-01','end':end,'stations':stations,'mapping_note':'Catálogo territorial V3; clasificaciones provisionales'}
+   end=(date.today()-timedelta(days=2)).isoformat(); data={'community':code,'name':choices[code]['name'],'start':DESDE,'end':end,'stations':stations,'mapping_note':'Catálogo territorial V3; clasificaciones provisionales'}
    tmp=d/'config.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2));os.replace(tmp,config)
   (d/'stop.request').unlink(missing_ok=True)
   with (d/'recolector.log').open('ab',buffering=0) as log:

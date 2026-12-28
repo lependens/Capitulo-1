@@ -35,11 +35,26 @@ def validate(headers, rows, start, end):
     missing = [x.isoformat() for x, _ in spans(start,end,1) if x not in found]
     return found, missing
 
-def comprobar_total(texto, leidas):
-    # Por ejemplo: 'Mostrando 351 a 365 de 365 registros'
-    total=re.search(r'de\s+([\d.]+)\s+registros', texto or '')
-    if not total: raise ValueError('Total de registros no reconocido')
-    if int(total[1].replace('.',''))!=leidas: raise ValueError('Filas leidas distintas del total de la web')
+POR_PAGINA = 365  # la opcion mas larga que ofrece la propia web
+
+def leer_tramo(texto):
+    """'Mostrando 351 a 365 de 365 registros' -> (351, 365, 365)."""
+    m=re.search(r'([\d.]+)\s+a\s+([\d.]+)\s+de\s+([\d.]+)\s+registros', texto or '')
+    return tuple(int(x.replace('.','')) for x in m.groups()) if m else None
+
+def esperar_tramo(panel, desde, por_pagina=None, segundos=60):
+    """Espera a que la tabla muestre el tramo que empieza en `desde`. Cada pagina se pide a SIAR."""
+    limite=time.monotonic()+segundos; visto=None
+    while time.monotonic()<limite:
+        info=panel.locator('.dt-info')
+        visto=leer_tramo(info.first.text_content(timeout=5000)) if info.count() else None
+        if visto and visto[2]>0:
+            inicio,hasta,total=visto
+            completo=por_pagina is None or hasta==min(total,desde+por_pagina-1)
+            if inicio==desde and completo and panel.locator('table tbody tr').count()==hasta-desde+1: return hasta,total
+        panel.page.wait_for_timeout(250)
+    if visto and visto[2]==0: raise ValueError('SIAR no devuelve registros')
+    raise ValueError('La tabla no llega al registro '+str(desde))
 
 def retrieve(page, station, start, end):
     page.goto(URL, wait_until='domcontentloaded', timeout=60000)
@@ -53,31 +68,18 @@ def retrieve(page, station, start, end):
     page.get_by_role('button',name='Realizar consulta').click()
     panel=page.get_by_role('tabpanel',name=re.compile(r'^'+re.escape(station)+r'\s+-'))
     panel.wait_for(timeout=60000)
-    panel.locator('table tbody tr').first.wait_for(timeout=30000)
-    # La tabla muestra antes una fila de espera; los botones de pagina llegan con los datos.
-    panel.locator('button.dt-paging-button.next').first.wait_for(timeout=30000)
+    hasta,total=esperar_tramo(panel,1)
+    if hasta<total:
+        panel.locator('select.dt-input').select_option(str(POR_PAGINA))
+        hasta,total=esperar_tramo(panel,1,POR_PAGINA)
     headers=[x.text_content().strip() for x in panel.locator('table thead th').all()]
     rows=[]
-    seen_pages=set()
     while True:
-        current=panel.locator('table tbody tr').evaluate_all("els => els.map(tr => Array.from(tr.querySelectorAll('td'), td => td.textContent.trim()))")
-        if not current or not current[0]:
-            raise ValueError('Pagina sin datos verificables')
-        fingerprint=tuple(current[0])
-        if fingerprint in seen_pages:
-            raise ValueError('La paginacion no avanza')
-        seen_pages.add(fingerprint)
-        rows.extend(current)
-        next_button=panel.locator('button.dt-paging-button.next')
-        if next_button.count()!=1:
-            raise ValueError('Paginacion no reconocida')
-        if next_button.get_attribute('aria-disabled')=='true' or 'disabled' in (next_button.get_attribute('class') or '').split():
-            break
-        next_button.click()
-        panel.locator('table tbody tr').first.wait_for(timeout=30000)
-        if len(seen_pages)>400:
-            raise ValueError('Demasiadas paginas')
-    comprobar_total(panel.locator('.dt-info').first.text_content(timeout=10000), len(rows))
+        rows.extend(panel.locator('table tbody tr').evaluate_all("els => els.map(tr => Array.from(tr.querySelectorAll('td'), td => td.textContent.trim()))"))
+        if len(rows)!=hasta: raise ValueError('Filas leidas distintas de las que anuncia la web')
+        if hasta>=total: break
+        panel.locator('button.dt-paging-button.next').click()
+        hasta,total=esperar_tramo(panel,hasta+1,POR_PAGINA)
     validate(headers, rows, start, end)
     return headers, rows
 

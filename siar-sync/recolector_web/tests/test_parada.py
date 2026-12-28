@@ -100,11 +100,40 @@ class BloqueoYRitmo(Base):
   fines=[c[2] for c in self.consultas];self.assertEqual(fines,sorted(fines,reverse=True));self.assertEqual(self.consultas[0][0],'Z01')
 
 class Motor(unittest.TestCase):
- def test_total_de_la_web(self):
+ """Tabla falsa que tarda en responder, como la de SiAR desde el 28-12-2026."""
+ def tabla(self,total,retraso=3):
+  self.peticiones=1;yo=self;estado={'desde':1,'largo':50};visible={'info':'','filas':[['Cargando']]};espera=[retraso]
+  def pintar():
+   d=estado['desde'];h=min(total,d+estado['largo']-1);visible.update(info='Mostrando %d a %d de %d registros'%(d if total else 0,h,total),filas=[[str(i)] for i in range(d,h+1)] or [['Ningún dato']])
+  class Loc:
+   def __init__(self,sel):self.sel=sel
+   first=property(lambda self:self)
+   def count(self):return len(visible['filas']) if 'tr' in self.sel else 1
+   def text_content(self,timeout=0):return visible['info']
+   def evaluate_all(self,_):return [list(f) for f in visible['filas']]
+   def all(self):return []
+   def wait_for(self,**k):pass
+   def select_option(self,v):estado['largo']=int(v);espera[0]=retraso;yo.peticiones+=1
+   def click(self):estado['desde']+=estado['largo'];espera[0]=retraso;yo.peticiones+=1
+  class Reloj:
+   t=0.0
+   def monotonic(self):return Reloj.t
+  def pasa(ms):
+   Reloj.t+=ms/1000;espera[0]-=1
+   if espera[0]==0:pintar()
+  panel=types.SimpleNamespace(locator=Loc,page=types.SimpleNamespace(wait_for_timeout=pasa),wait_for=lambda **k:None)
+  suelto=mock.MagicMock();pagina=mock.MagicMock();pagina.get_by_role.side_effect=lambda rol,**k:panel if rol=='tabpanel' else suelto
   import siar_web_descarga as motor
-  motor.comprobar_total('Mostrando 351 a 365 de 365 registros',365);motor.comprobar_total('Mostrando 1 a 50 de 1.200 registros',1200)
-  for texto,n in (('Mostrando 1 a 50 de 365 registros',50),('',0),(None,3)):
-   with self.assertRaises(ValueError):motor.comprobar_total(texto,n)
+  with mock.patch.object(motor,'time',Reloj()),mock.patch.object(motor,'validate'):
+   return [int(r[0]) for r in motor.retrieve(pagina,'Z01',worker.date(2024,1,1),worker.date(2024,12,31))[1]]
+ def test_ano_normal(self):self.assertEqual(self.tabla(365),list(range(1,366)));self.assertEqual(self.peticiones,2)
+ def test_bisiesto(self):self.assertEqual(self.tabla(366),list(range(1,367)));self.assertEqual(self.peticiones,3)
+ def test_pocas_filas(self):self.assertEqual(self.tabla(31),list(range(1,32)));self.assertEqual(self.peticiones,1)
+ def test_sin_registros_no_inventa_filas(self):
+  with self.assertRaisesRegex(ValueError,'no devuelve registros'):self.tabla(0)
+ def test_leer_tramo(self):
+  import siar_web_descarga as motor
+  self.assertEqual(motor.leer_tramo('Mostrando 1 a 365 de 1.200 registros'),(1,365,1200));self.assertIsNone(motor.leer_tramo(None))
 
 class Panel(unittest.TestCase):
  def setUp(self):

@@ -19,6 +19,6 @@ El primer commit de esta carpeta es la copia exacta (SHA-256) de lo que había e
 - **Parada inmediata si SiAR responde 401, 403 o 429.** No se intenta seguir por otra vía.
 - Tras una parada, `parada_fallos.json` (en la carpeta de la comunidad) guarda el motivo. **No se puede reanudar hasta que alguien lo mire y lo retire.**
 - Un fallo suelto se anota solo cuando otra consulta acierta. Un año que falla dos veces se parte en meses; un mes que falla dos veces queda `FAILED`.
-- El motor espera a que lleguen los botones de página (la tabla enseña antes una fila de espera) y comprueba que las filas leídas son las que anuncia la web. Sin esa espera, el 28-12 fallaban todas las consultas con «Paginacion no reconocida».
+- La web pide cada página de la tabla por separado. El motor espera a que llegue cada tramo, usa la opción de 365 registros por página (2 o 3 peticiones por año en vez de 8) y comprueba que las filas leídas son las que anuncia la web. Antes del 28-12 no esperaba, y con la web lenta fallaban todas las consultas.
 - Colas nuevas: desde 2004-01-01 y solo con las estaciones de `estaciones_permitidas.json`.
 - Un cerrojo impide dos recolectores a la vez en las comunidades del panel.

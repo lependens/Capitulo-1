@@ -6,11 +6,34 @@ Fuente de los datos: Sistema de Información Agroclimática para el Regadío. Mi
 
 | Carpeta | Contenido |
 | --- | --- |
-| `panel/` | `server.py` (panel), `worker.py` (cola), `validar.py`, `huecos_v3.py` y `estaciones_permitidas.json` |
-| `motor/` | Consulta, paginación, normalización y CSV |
-| `tests/` | Pruebas sin red: `python3 -m unittest tests/test_parada.py` |
+| `panel/` | `server.py` e `index.html` (panel), `worker.py` (cola), `validar.py`, `huecos_v3.py`, `estaciones_permitidas.json` y los programas de lotes |
+| `motor/` | Consulta, paginación, normalización y CSV; programas del lote de Extremadura |
+| `tests/` | Pruebas sin red de las reglas nuevas |
 
-El primer commit de esta carpeta es la copia exacta (SHA-256) de lo que había en uso el 28-12-2026. **Faltan por guardar** `index.html`, los scripts de preparar, auditar, importar y publicar lotes, y las pruebas antiguas.
+Todo se copió del servidor el 28-12-2026 y se comprobó por SHA-256 antes de cambiar nada. No están en el repo los datos, las bases SQLite ni `extremadura_estaciones.json` (el catálogo que usan `extremadura_anual.py`, `extremadura_noche.py` y los programas de Extremadura).
+
+## Programas de lotes
+
+Pasan una comunidad terminada a SIAR Sync V3. **Escriben en V3 y en GitHub: solo con el visto bueno de Josep.** Las credenciales no están en el código; las de publicar se leen del entorno del servidor y se borran al acabar.
+
+| Paso | General | Copias de lotes ya hechos |
+| --- | --- | --- |
+| Preparar (instantánea, huellas, conflictos y fechas vacías) | `preparar_lote_v3.py` (la comunidad está escrita dentro) | `preparar_{galicia,murcia,valencia}_v3.py` |
+| Auditar | `auditar_lote_independiente.py <lote>` | — |
+| Importar | `importar_lote_nuevo_v3.py <lote>`; no escribe nada sin `--aplicar` | `importar_lote_v3.py` (Castilla-La Mancha) |
+| Publicar | `publicar_lote_nuevo_v3.py <lote>`; **publica directamente**, sin modo de prueba | `publicar_lote_v3.py`, `publicar_murcia_auditada_v3.py`, `publicar_valencia_pendiente_v3.py` |
+
+Extremadura usó los suyos, en `motor/`: `preparar_extremadura_v3.py`, `incorporar_extremadura_v3.py` y `validar_pendientes_v3.py`.
+
+## Pruebas
+
+```bash
+python3 -m unittest tests/test_parada.py
+(cd motor && python3 -m unittest test_ba206 test_extremadura_noche test_siar_web_descarga)
+SIAR_PANEL_DATOS=$(mktemp -d) PYTHONPATH=panel python3 -m unittest panel/tests_andalucia/*.py
+```
+
+Las del motor necesitan Python ≥ 3.11, no red. `panel/test_validacion.py` solo funciona en el servidor, porque lee un bloque real de Galicia.
 
 ## Reglas de funcionamiento (desde el 28-12-2026)
 

@@ -13,6 +13,10 @@ URL = 'https://servicio.mapa.gob.es/siarweb/consultaDatos/consultaDatos'
 SCHEMA = {0:'fecha', 1:'tempmedia', 2:'tempmax', 3:'horat', 4:'tempm',
           5:'horat', 6:'hummedia', 7:'hummax', 9:'hummin', 11:'velviento',
           12:'dirviento', 16:'rad', 17:'precip', 19:'et0'}
+# La web cambio los nombres de las columnas el 28-12-2026, no el orden.
+SCHEMA_2026_12 = {0:'fecha', 1:'tempmedia', 2:'tempmax', 3:'horatempmax', 4:'tempm',
+          5:'horatempmin', 6:'humedadmedia', 7:'humedadmax', 9:'humedadmin', 11:'velviento',
+          12:'dirviento', 16:'rad', 17:'precip', 18:'pepmon', 19:'etpmon'}
 
 def spans(first, last, days):
     while first <= last:
@@ -22,7 +26,7 @@ def spans(first, last, days):
 
 def validate(headers, rows, start, end):
     normalized = [x.lower().replace(' ', '') for x in headers]
-    if len(headers) <= max(SCHEMA) or any(not normalized[i].startswith(p) for i,p in SCHEMA.items()):
+    if len(headers) <= max(SCHEMA) or not any(all(normalized[i].startswith(p) for i,p in e.items()) for e in (SCHEMA,SCHEMA_2026_12)):
         raise ValueError('Esquema de SIAR no reconocido')
     found = {}
     for row in rows:

@@ -2,7 +2,7 @@ import csv,hashlib,json,os,sqlite3,sys
 from pathlib import Path
 from datetime import datetime,timezone,date
 from decimal import Decimal,InvalidOperation
-from worker import normalize,canon
+from worker import normalize,canon,SUELO
 ROOT=Path('/home/josep/siar-web-comunidades'); V3=Path('/home/josep/siar-sync-v3-data/csv')
 COL=canon.COLUMNS
 def numeric_equal(a,b):
@@ -28,7 +28,7 @@ def validate(code):
   try:
    for start,end,digest,data,rawmiss in blocks:
     if hashlib.sha256(data.encode()).hexdigest()!=digest:raise ValueError('Hash de bloque incorrecto')
-    block=json.loads(data);missing.update(json.loads(rawmiss));extras.update(h for h in block['headers'][20:] if not (h.startswith('Tª S. 10 cm') or h.startswith('Tª S. 30 cm')))
+    block=json.loads(data);missing.update(json.loads(rawmiss));extras.update(h for h in block['headers'][20:] if not h.startswith(SUELO[0]+SUELO[1]))
     for r in block['rows']:
      row=normalize(code,block['headers'],r);day=row[0]
      if not start<=day<=end:raise ValueError('Fecha fuera de bloque')

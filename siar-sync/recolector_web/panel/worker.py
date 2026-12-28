@@ -9,11 +9,12 @@ from playwright.sync_api import sync_playwright
 import extremadura_anual as annual
 import extremadura_noche as canon
 canon_original=canon.normalize
+SUELO=(('Tª S. 10 cm','Temp suelo 10 cm'),('Tª S. 30 cm','Temp suelo 30 cm'))
 def normalize(station,headers,row):
  if len(headers)<20 or len(headers)!=len(row): raise ValueError('columnas incoherentes')
  values=canon_original(station,headers[:20],row[:20]); seen=set()
  for heading,value in zip(headers[20:],row[20:]):
-  index=18 if heading.startswith('Tª S. 10 cm') else 19 if heading.startswith('Tª S. 30 cm') else None
+  index=18 if heading.startswith(SUELO[0]) else 19 if heading.startswith(SUELO[1]) else None
   if index is not None:
    if index in seen: raise ValueError('columna de suelo duplicada')
    values[index]=canon.number(value);seen.add(index)

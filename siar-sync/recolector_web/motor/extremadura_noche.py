@@ -8,6 +8,11 @@ from siar_web_descarga import retrieve, save_block
 
 COLUMNS=('Fecha','TempMedia','TempMax','HorMinTempMax','TempMin','HorMinTempMin','HumedadMedia','HumedadMax','HorMinHumMax','HumedadMin','HorMinHumMin','VelViento','DirViento','VelVientoMax','HorMinVelMax','DirVientoVelMax','Radiacion','Precipitacion','TempSuelo1','TempSuelo2','EtPMon','PePMon','Estacion')
 EXPECTED=('Fecha','Temp Media','Temp Max','Hora T','Temp Mín','Hora T','Hum Media','Hum Max','Hora Hum','Hum Min','Hora Hum','Vel Viento','Dir Viento','Vel V. Max','Hora Vel','Dir V. Vel Max','Rad','Precip','P. Efect','ET0')
+# Nombres exactos de la web desde el 28-12-2026: mismas columnas y mismo orden, comprobado con MU01 en 2024.
+CABECERAS_2026_12=('Fecha','Temp media (ºC)','Temp max (ºC)','Hora temp max','Temp mínima (ºC)','Hora temp min','Humedad media (%)','Humedad max (%)','Hora hum max','Humedad min (%)','Hora hum mín','Velviento (m/s)','DirViento (º)','VelVientoMax (m/s)','Hora velMax','Dir viento vel max (º)','Radiación (mJ/m2)','Precipitación (mm)','PePMon','EtPMon')
+
+def cabeceras_conocidas(h):
+ return len(h)==20 and (tuple(h)==CABECERAS_2026_12 or all(x.startswith(e) for x,e in zip(h,EXPECTED)))
 
 def number(s):
     s=s.strip()
@@ -25,8 +30,8 @@ def hour(s):
     return str(int(m[1])*100+int(m[2]))
 
 def normalize(station,headers,row):
- if len(headers) not in (20,21) or len(row)!=len(headers) or any(not h.startswith(e) for h,e in zip(headers[:20],EXPECTED)): raise ValueError('cabeceras desconocidas')
- if len(headers)==21 and not headers[20].startswith('Tª S. 10 cm'): raise ValueError('columna de suelo desconocida')
+ if len(headers) not in (20,21) or len(row)!=len(headers) or not cabeceras_conocidas(headers[:20]): raise ValueError('cabeceras desconocidas')
+ if len(headers)==21 and not headers[20].startswith(('Tª S. 10 cm','Temp suelo 10 cm')): raise ValueError('columna de suelo desconocida')
  day=datetime.strptime(row[0],'%d/%m/%Y').date().isoformat()
  v=[hour(x) if i in (3,5,8,10,14) else number(x) for i,x in enumerate(row[1:20],1)]
  soil10=number(row[20]) if len(row)==21 else ''

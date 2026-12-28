@@ -135,6 +135,23 @@ class Motor(unittest.TestCase):
   import siar_web_descarga as motor
   self.assertEqual(motor.leer_tramo('Mostrando 1 a 365 de 1.200 registros'),(1,365,1200));self.assertIsNone(motor.leer_tramo(None))
 
+class Cabeceras(unittest.TestCase):
+ NUEVA=list(worker.canon.CABECERAS_2026_12)+['Temp suelo 10 cm (ºC)','Temp suelo 30 cm (ºC)']
+ VIEJA=['Fecha','Temp Media (ºC)','Temp Max (ºC)','Hora Tª Max','Temp Mín (ºC)','Hora Tª Min','Hum Media (%)','Hum Max (%)','Hora Hum Max','Hum Min (%)','Hora Hum Mín','Vel Viento (m/s)','Dir Viento (º)','Vel V. Max (m/s)','Hora Vel Max V.','Dir V. Vel Max (º)','Rad (MJ/m2)','Precip (mm)','P. Efect (mm)','ET0 (mm)','Tª S. 10 cm (ºC)','Tª S. 30 cm (ºC)']
+ # Fila real de MU01, 01/01/2024
+ FILA=['01/01/2024','12,55','18,48','12:10','8,28','01:20','69,86','88,90','20:30','46,86','11:40','0,56','297,80','2,38','12:32','121,40','8,54','0,00','0,00','0,93','13,73','14,81']
+ def test_web_nueva_y_antigua_dan_la_misma_fila(self):
+  import siar_web_descarga as motor
+  d=worker.date(2024,1,1)
+  for h in (self.NUEVA,self.VIEJA):motor.validate(h,[self.FILA],d,d)
+  a,b=(worker.normalize('MU01',h,self.FILA) for h in (self.NUEVA,self.VIEJA));self.assertEqual(a,b)
+  fila=dict(zip(worker.canon.COLUMNS,a));self.assertEqual((fila['EtPMon'],fila['PePMon'],fila['Radiacion'],fila['TempSuelo1'],fila['TempSuelo2']),('0.93','0.00','8.54','13.73','14.81'))
+ def test_orden_cambiado_se_rechaza(self):
+  h=self.NUEVA[:];h[18],h[19]=h[19],h[18]
+  with self.assertRaises(ValueError):worker.normalize('MU01',h,self.FILA)
+ def test_hora_en_blanco_no_se_rellena(self):
+  f=self.FILA[:];f[3]='';self.assertEqual(worker.normalize('MU01',self.NUEVA,f)[3],'')
+
 class Panel(unittest.TestCase):
  def setUp(self):
   self.lista=json.loads(server.LISTA.read_text(encoding='utf-8'))['comunidades']

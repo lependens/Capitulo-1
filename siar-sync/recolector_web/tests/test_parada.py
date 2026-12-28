@@ -99,6 +99,13 @@ class BloqueoYRitmo(Base):
   root=self.preparar(['Z02','Z01'],'2023-01-01');self.correr(root,lambda *_:None)
   fines=[c[2] for c in self.consultas];self.assertEqual(fines,sorted(fines,reverse=True));self.assertEqual(self.consultas[0][0],'Z01')
 
+class Motor(unittest.TestCase):
+ def test_total_de_la_web(self):
+  import siar_web_descarga as motor
+  motor.comprobar_total('Mostrando 351 a 365 de 365 registros',365);motor.comprobar_total('Mostrando 1 a 50 de 1.200 registros',1200)
+  for texto,n in (('Mostrando 1 a 50 de 365 registros',50),('',0),(None,3)):
+   with self.assertRaises(ValueError):motor.comprobar_total(texto,n)
+
 class Panel(unittest.TestCase):
  def setUp(self):
   self.lista=json.loads(server.LISTA.read_text(encoding='utf-8'))['comunidades']

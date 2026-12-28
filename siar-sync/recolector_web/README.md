@@ -7,7 +7,7 @@ Fuente de los datos: Sistema de Información Agroclimática para el Regadío. Mi
 | Carpeta | Contenido |
 | --- | --- |
 | `panel/` | `server.py` (panel), `worker.py` (cola), `validar.py`, `huecos_v3.py` y `estaciones_permitidas.json` |
-| `motor/` | Consulta, paginación, normalización y CSV. Copia exacta del servidor, sin cambios |
+| `motor/` | Consulta, paginación, normalización y CSV |
 | `tests/` | Pruebas sin red: `python3 -m unittest tests/test_parada.py` |
 
 El primer commit de esta carpeta es la copia exacta (SHA-256) de lo que había en uso el 28-12-2026. **Faltan por guardar** `index.html`, los scripts de preparar, auditar, importar y publicar lotes, y las pruebas antiguas.
@@ -19,5 +19,6 @@ El primer commit de esta carpeta es la copia exacta (SHA-256) de lo que había e
 - **Parada inmediata si SiAR responde 401, 403 o 429.** No se intenta seguir por otra vía.
 - Tras una parada, `parada_fallos.json` (en la carpeta de la comunidad) guarda el motivo. **No se puede reanudar hasta que alguien lo mire y lo retire.**
 - Un fallo suelto se anota solo cuando otra consulta acierta. Un año que falla dos veces se parte en meses; un mes que falla dos veces queda `FAILED`.
+- El motor espera a que lleguen los botones de página (la tabla enseña antes una fila de espera) y comprueba que las filas leídas son las que anuncia la web. Sin esa espera, el 28-12 fallaban todas las consultas con «Paginacion no reconocida».
 - Colas nuevas: desde 2004-01-01 y solo con las estaciones de `estaciones_permitidas.json`.
 - Un cerrojo impide dos recolectores a la vez en las comunidades del panel.

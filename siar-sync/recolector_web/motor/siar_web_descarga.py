@@ -35,6 +35,12 @@ def validate(headers, rows, start, end):
     missing = [x.isoformat() for x, _ in spans(start,end,1) if x not in found]
     return found, missing
 
+def comprobar_total(texto, leidas):
+    # Por ejemplo: 'Mostrando 351 a 365 de 365 registros'
+    total=re.search(r'de\s+([\d.]+)\s+registros', texto or '')
+    if not total: raise ValueError('Total de registros no reconocido')
+    if int(total[1].replace('.',''))!=leidas: raise ValueError('Filas leidas distintas del total de la web')
+
 def retrieve(page, station, start, end):
     page.goto(URL, wait_until='domcontentloaded', timeout=60000)
     page.get_by_role('link',name='Seleccionar estaciones *').click()
@@ -48,6 +54,8 @@ def retrieve(page, station, start, end):
     panel=page.get_by_role('tabpanel',name=re.compile(r'^'+re.escape(station)+r'\s+-'))
     panel.wait_for(timeout=60000)
     panel.locator('table tbody tr').first.wait_for(timeout=30000)
+    # La tabla muestra antes una fila de espera; los botones de pagina llegan con los datos.
+    panel.locator('button.dt-paging-button.next').first.wait_for(timeout=30000)
     headers=[x.text_content().strip() for x in panel.locator('table thead th').all()]
     rows=[]
     seen_pages=set()
@@ -69,6 +77,7 @@ def retrieve(page, station, start, end):
         panel.locator('table tbody tr').first.wait_for(timeout=30000)
         if len(seen_pages)>400:
             raise ValueError('Demasiadas paginas')
+    comprobar_total(panel.locator('.dt-info').first.text_content(timeout=10000), len(rows))
     validate(headers, rows, start, end)
     return headers, rows
 

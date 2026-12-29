@@ -1,6 +1,9 @@
 {
  "origen": "lependens/Capitulo-2 studies/10_mas_regiones/data/estaciones_captura.csv",
  "origen_sha256": "5528999e18de0c12678a3c3fac52face6c01e13ce47c0af2e9b49c95bb15a30b",
+ "anadidas": {
+  "HU11": "Grañén, de baja el 2025-07-04. Pedida por el director el 2026-12-29 para el estudio 11"
+ },
  "nombres": {
   "02": "Aragón",
   "15": "Navarra",
@@ -18,6 +21,7 @@
    "HU08",
    "HU09",
    "HU10",
+   "HU11",
    "HU12",
    "HU13",
    "HU14",

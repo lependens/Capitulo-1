@@ -8,6 +8,7 @@ Fuente de los datos: Sistema de Información Agroclimática para el Regadío. Mi
 | --- | --- |
 | `panel/` | `server.py` e `index.html` (panel), `worker.py` (cola), `validar.py`, `huecos_v3.py`, `estaciones_permitidas.json` y los programas de lotes |
 | `motor/` | Consulta, paginación, normalización y CSV; programas del lote de Extremadura |
+| `comparacion/` | Muestra sorteada y comparador web–API de Aragón (estudio 11 de Capitulo-2) |
 | `tests/` | Pruebas sin red de las reglas nuevas |
 
 Todo se copió del servidor el 28-12-2026 y se comprobó por SHA-256 antes de cambiar nada. No están en el repo los datos, las bases SQLite ni `extremadura_estaciones.json` (el catálogo que usan `extremadura_anual.py`, `extremadura_noche.py` y los programas de Extremadura).
@@ -45,5 +46,5 @@ Las del motor necesitan Python ≥ 3.11, no red. `panel/test_validacion.py` solo
 - La web pide cada página de la tabla por separado. El motor espera a que llegue cada tramo, usa la opción de 365 registros por página (2 o 3 peticiones por año en vez de 8) y comprueba que las filas leídas son las que anuncia la web. Antes del 28-12 no esperaba, y con la web lenta fallaban todas las consultas.
 - La web cambió los nombres de las columnas el 28-12-2026. Se aceptan los nuevos y los antiguos; cualquier otro nombre u orden se rechaza. Comprobado con MU01 en 2024 (366 días) frente a la web antigua: temperaturas, humedades, radiación, lluvia, ET0 y suelo iguales; dos días de viento cambian 0,01 m/s por redondeo.
 - **La web nueva deja en blanco las horas de las 00:00** (24 casos en MU01 en 2024). Se guardan vacías, no se rellenan.
-- Colas nuevas: desde 2004-01-01 y solo con las estaciones de `estaciones_permitidas.json`.
+- Colas nuevas: desde 2004-01-01 y solo con las estaciones de `estaciones_permitidas.json` (las 130 activas y HU11, de baja en 2025).
 - Un cerrojo impide dos recolectores a la vez en las comunidades del panel.

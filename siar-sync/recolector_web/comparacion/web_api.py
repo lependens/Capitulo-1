@@ -21,7 +21,8 @@ GRUPOS = {
     'viento': ('VelViento', 'VelVientoMax'),
     'radiacion': ('Radiacion',),
 }
-TOLERANCIA, LIMITE = Decimal('0.05'), 0.01
+TOLERANCIA = Decimal('0.05')
+LIMITE_TOTAL, LIMITE_GRUPO, LIMITE_FALTAN = 0.01, 0.02, 0.05   # se para si se SUPERA cualquiera
 AQUI = Path(__file__).resolve().parent
 
 def muestra():
@@ -33,32 +34,51 @@ def muestra():
     return {'semilla': SEMILLA, 'estaciones': estaciones, 'dias': [d.isoformat() for d in sorted(rng.sample(dias, 30))]}
 
 def leer(carpeta, estacion, dias):
-    f = next(p for p in (Path(carpeta) / (estacion + s) for s in ('_datos_completos.csv', '_datos_web_v3.csv')) if p.exists())
+    f = next((p for p in (Path(carpeta) / (estacion + s) for s in ('_datos_completos.csv', '_datos_web_v3.csv')) if p.exists()), None)
+    if f is None: return {}   # sin fichero, faltan todos sus días
     columnas = [c for g in GRUPOS.values() for c in g]
     with f.open(encoding='utf-8-sig', newline='') as h:
         return {r['Fecha']: {c: r[c].strip() for c in columnas} for r in csv.DictReader(h) if r['Fecha'] in dias}
 
 def comparar(web, api, m):
-    grupos = {g: {'comparados': 0, 'difieren_mas_de_0_05': 0, 'difieren_algo': 0, 'solo_en_un_origen': 0} for g in GRUPOS}
-    faltan = {'web': 0, 'api': 0}
+    """Falta un valor si no está el día en ese origen o si la casilla está vacía solo en él.
+
+    Vacía en los dos con el día presente no es una falta: se cuenta aparte.
+    """
+    grupos = {g: {'esperados': 0, 'comparados': 0, 'difieren_algo': 0, 'difieren_mas_de_0_05': 0,
+                  'faltan_web': 0, 'faltan_api': 0, 'vacios_en_los_dos': 0} for g in GRUPOS}
+    dias_faltan = {'web': 0, 'api': 0}
     for e in m['estaciones']:
         a, b = leer(web, e, set(m['dias'])), leer(api, e, set(m['dias']))
         for d in m['dias']:
-            faltan['web'] += d not in a; faltan['api'] += d not in b
-            if d not in a or d not in b: continue
+            fa, fb = a.get(d), b.get(d)
+            dias_faltan['web'] += fa is None; dias_faltan['api'] += fb is None
             for g, columnas in GRUPOS.items():
+                t = grupos[g]
                 for c in columnas:
-                    x, y = a[d][c], b[d][c]
-                    if bool(x) != bool(y): grupos[g]['solo_en_un_origen'] += 1
-                    elif x:
+                    x, y = (fa or {}).get(c, ''), (fb or {}).get(c, '')
+                    t['esperados'] += 1
+                    t['faltan_web'] += fa is None or (not x and bool(y))
+                    t['faltan_api'] += fb is None or (not y and bool(x))
+                    t['vacios_en_los_dos'] += fa is not None and fb is not None and not x and not y
+                    if x and y:
                         dif = abs(Decimal(x) - Decimal(y))
-                        grupos[g]['comparados'] += 1
-                        grupos[g]['difieren_algo'] += dif > 0
-                        grupos[g]['difieren_mas_de_0_05'] += dif > TOLERANCIA
-    n = sum(g['comparados'] for g in grupos.values()); malos = sum(g['difieren_mas_de_0_05'] for g in grupos.values())
-    return {'estaciones': m['estaciones'], 'dias': len(m['dias']), 'dias_estacion_que_faltan': faltan, 'grupos': grupos,
-            'comparados': n, 'difieren_mas_de_0_05': malos, 'proporcion': round(malos / n, 5) if n else None,
-            'resultado': 'SIN_DATOS' if not n else 'PARAR_Y_AVISAR' if malos / n > LIMITE else 'CUMPLE'}
+                        t['comparados'] += 1
+                        t['difieren_algo'] += dif > 0
+                        t['difieren_mas_de_0_05'] += dif > TOLERANCIA
+    suma = lambda k: sum(t[k] for t in grupos.values())
+    parte = lambda x, n: x / n if n else 0
+    n, malos, esperados = suma('comparados'), suma('difieren_mas_de_0_05'), suma('esperados')
+    motivos = []
+    if parte(malos, n) > LIMITE_TOTAL: motivos.append('más del 1 % de todos los valores difiere en más de 0,05')
+    motivos += ['más del 2 % de los valores de ' + g + ' difiere en más de 0,05' for g, t in grupos.items() if parte(t['difieren_mas_de_0_05'], t['comparados']) > LIMITE_GRUPO]
+    motivos += ['falta en la ' + o + ' más del 5 % de los valores esperados' for o in ('web', 'api') if parte(suma('faltan_' + o), esperados) > LIMITE_FALTAN]
+    if not n: motivos.append('no hay ningún valor que comparar')
+    return {'estaciones': m['estaciones'], 'dias': len(m['dias']), 'dias_estacion_que_faltan': dias_faltan, 'grupos': grupos,
+            'esperados': esperados, 'comparados': n, 'difieren_mas_de_0_05': malos,
+            'faltan': {'web': suma('faltan_web'), 'api': suma('faltan_api')},
+            'grupos_sin_comparar': [g for g, t in grupos.items() if not t['comparados']],
+            'motivos': motivos, 'resultado': 'PARAR_Y_AVISAR' if motivos else 'CUMPLE'}
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['muestra']:

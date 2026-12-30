@@ -162,7 +162,7 @@ class Panel(unittest.TestCase):
    p.start();self.addCleanup(p.stop)
   import shutil
   for c in ('02','05'):shutil.rmtree(server.DATA/c,ignore_errors=True)
- def test_lista(self):self.assertEqual({k:len(v) for k,v in self.lista.items()},{'02':48,'15':27,'07':56})
+ def test_lista(self):self.assertEqual({k:len(v) for k,v in self.lista.items()},{'02':48,'15':27,'07':57})
  def test_config_desde_2004_y_solo_la_lista(self):
   server.start('02');cfg=json.loads((server.DATA/'02'/'config.json').read_text())
   self.assertEqual(cfg['start'],'2004-01-01');self.assertEqual({s['code'] for s in cfg['stations']},set(self.lista['02']))

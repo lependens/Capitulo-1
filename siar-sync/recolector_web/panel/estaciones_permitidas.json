@@ -2,7 +2,8 @@
  "origen": "lependens/Capitulo-2 studies/10_mas_regiones/data/estaciones_captura.csv",
  "origen_sha256": "5528999e18de0c12678a3c3fac52face6c01e13ce47c0af2e9b49c95bb15a30b",
  "anadidas": {
-  "HU11": "Grañén, de baja el 2025-07-04. Pedida por el director el 2026-12-29 para el estudio 11"
+  "HU11": "Grañén, de baja el 2025-07-04. Pedida por el director el 2026-12-29 para el estudio 11",
+  "LE08": "Sahagún, de baja el 2026-10-28. Pedida por el director el 2026-12-30 para el estudio 13"
  },
  "nombres": {
   "02": "Aragón",
@@ -107,6 +108,7 @@
    "LE05",
    "LE06",
    "LE07",
+   "LE08",
    "LE09",
    "P01",
    "P02",

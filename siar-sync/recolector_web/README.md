@@ -19,10 +19,12 @@ Pasan una comunidad terminada a SIAR Sync V3. **Escriben en V3 y en GitHub: solo
 
 | Paso | General | Copias de lotes ya hechos |
 | --- | --- | --- |
-| Preparar (instantánea, huellas, conflictos y fechas vacías) | `preparar_lote_v3.py` (la comunidad está escrita dentro) | `preparar_{galicia,murcia,valencia}_v3.py` |
+| Preparar (instantánea, huellas, conflictos y fechas vacías) | `preparar_lote_v3.py <código>` | `preparar_{galicia,murcia,valencia}_v3.py` |
 | Auditar | `auditar_lote_independiente.py <lote>` | — |
-| Importar | `importar_lote_nuevo_v3.py <lote>`; no escribe nada sin `--aplicar` | `importar_lote_v3.py` (Castilla-La Mancha) |
-| Publicar | `publicar_lote_nuevo_v3.py <lote>`; **publica directamente**, sin modo de prueba | `publicar_lote_v3.py`, `publicar_murcia_auditada_v3.py`, `publicar_valencia_pendiente_v3.py` |
+| Separar estaciones nuevas y ya existentes en V3 | `lotes/separar_lote.py <lote>` | — |
+| Importar las nuevas | `importar_lote_nuevo_v3.py <lote>`; no escribe nada sin `--aplicar` | `importar_lote_v3.py` (Castilla-La Mancha) |
+| Importar las que V3 ya tiene (conserva sus filas y añade solo las fechas que faltan; exige V3 en pausa) | `lotes/importar_fusion.py <lote>`; no escribe nada sin `--aplicar`. La publica V3 al reanudarse | Andalucía, 3-12-2026 (solo en el servidor) |
+| Publicar las nuevas | `publicar_lote_nuevo_v3.py <lote>`; **publica directamente**, sin modo de prueba | `publicar_lote_v3.py`, `publicar_murcia_auditada_v3.py`, `publicar_valencia_pendiente_v3.py` |
 
 Extremadura usó los suyos, en `motor/`: `preparar_extremadura_v3.py`, `incorporar_extremadura_v3.py` y `validar_pendientes_v3.py`.
 
@@ -30,6 +32,8 @@ Extremadura usó los suyos, en `motor/`: `preparar_extremadura_v3.py`, `incorpor
 
 ```bash
 python3 -m unittest tests/test_parada.py
+python3 -m unittest tests/test_web_api.py
+python3 -m unittest tests/test_lotes.py
 (cd motor && python3 -m unittest test_ba206 test_extremadura_noche test_siar_web_descarga)
 SIAR_PANEL_DATOS=$(mktemp -d) PYTHONPATH=panel python3 -m unittest panel/tests_andalucia/*.py
 ```

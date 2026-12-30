@@ -3,6 +3,8 @@ from pathlib import Path
 from decimal import Decimal,InvalidOperation
 sys.path.insert(0,'/home/josep/siar-web-dashboard-v2')
 from worker import normalize,canon
+COMUNIDADES=sys.argv[1:]
+if not COMUNIDADES or any(len(c)!=2 or not c.isdigit() for c in COMUNIDADES):sys.exit('Uso: preparar_lote_v3.py CODIGO [CODIGO...]')
 BASE=Path('/home/josep/siar-web-comunidades'); V3=Path('/home/josep/siar-sync-v3-data/csv'); dest=Path('/home/josep/siar-sync-v3-data/preparaciones-web')/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');dest.mkdir(parents=True,exist_ok=False)
 sha=lambda x:hashlib.sha256(x).hexdigest()
 def read_target(code):
@@ -21,7 +23,7 @@ def eq(a,b):
  try:return Decimal(a)==Decimal(b)
  except InvalidOperation:return False
 summary={'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'PREPARACION_NO_IMPORTADA','communities':{},'note':'Copia de trabajo; requiere nueva verificación, tratamiento de conflictos y revisión del ledger antes de importar o publicar'}
-for community in ('12','08'):
+for community in COMUNIDADES:
  src=BASE/community; folder=dest/community;folder.mkdir();config=json.loads((src/'config.json').read_text());(folder/'config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2));live=sqlite3.connect('file:'+str(src/'progreso.sqlite')+'?mode=ro',uri=True);db=sqlite3.connect(folder/'progreso-copia.sqlite');live.backup(db);live.close();assert db.execute('pragma integrity_check').fetchone()[0]=='ok'
  stats=dict(db.execute('select status,count(*) from web_tasks group by status'));outdir=folder/'csv';outdir.mkdir();result=[]; missing_file=(folder/'fechas-revision.csv').open('x',encoding='utf8',newline='');mw=csv.writer(missing_file);mw.writerow(['estacion','fecha','evidencia','inicio_bloque','fin_bloque','sha256_bloque','periodo_catalogo'])
  for st in config['stations']:

@@ -26,7 +26,7 @@ try:
    os.link(tmp,target,follow_symlinks=False)
   finally:os.unlink(tmp)
   paths.append('datos_siar_v3/'+name);digests[name]=digest
- provenance={'source':'SIAR web, recolección manual automatizada sin API','scope':info['name'],'snapshot_sha256':info['snapshot_sha256'],'dates_pending_review':sum(x.get('missing',0) for x in info['stations']),'rows':len(pending),'excluded_soil_extra':'Valores de suelo web excluidos de la copia V3; originales preservados en SQLite','stations':[{'station':x['station'],'rows':x['rows'],'csv_sha256':x['source_csv_sha256'],'excluded_soil_rows':x['soil_values_excluded_rows']} for x in info['stations']]}
+ provenance={'source':'SIAR web, consultada con un navegador automático, sin API','scope':info['name'],'snapshot_sha256':info['snapshot_sha256'],'dates_pending_review':sum(x.get('missing',0) for x in info['stations']),'rows':len(pending),'excluded_soil_extra':'Valores de suelo web excluidos de la copia V3; originales preservados en SQLite','stations':[{'station':x['station'],'rows':x['rows'],'csv_sha256':x['source_csv_sha256'],'excluded_soil_rows':x['soil_values_excluded_rows']} for x in info['stations']]}
  prov=folder/'procedencia';prov.mkdir(exist_ok=True);record=prov/(LOT.parent.name+'-'+LOT.name+'-siar-web.json')
  with record.open('x',encoding='utf8') as out:json.dump(provenance,out,ensure_ascii=False,indent=2);out.write('\n')
  paths.append('datos_siar_v3/procedencia/'+record.name);pdigest=hashlib.sha256(record.read_bytes()).hexdigest()

@@ -1,0 +1,34 @@
+{
+  "source": "SIAR web, consultada con un navegador automático, sin API",
+  "scope": "Madrid, Comunidad de - estaciones nuevas",
+  "snapshot_sha256": "f0341d7d06083ea1448256ddfe4c93f5a91013780ac5253d07058dae4f91aef2",
+  "dates_pending_review": 1190,
+  "rows": 30705,
+  "excluded_soil_extra": "Valores de suelo web excluidos de la copia V3; originales preservados en SQLite",
+  "stations": [
+    {
+      "station": "M04",
+      "rows": 8358,
+      "csv_sha256": "8339ff9b1a21607d0ccdc404666d3cd0b5cb59d53fcd2e07d272a9629bef7369",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "M05",
+      "rows": 7848,
+      "csv_sha256": "2d9e1043b86203988125d9e0c315437d0307fba0cb496f5847799f3780a09094",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "M06",
+      "rows": 7848,
+      "csv_sha256": "9ce571255a1117ea9642e25857d50354a2b100d6d7f7e25c2e852e1942bbf94f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "M102",
+      "rows": 6651,
+      "csv_sha256": "72a283860cf0d2c174393671a969ce515489f5b7b85e6b8cd77753da7baf73b7",
+      "excluded_soil_rows": 0
+    }
+  ]
+}

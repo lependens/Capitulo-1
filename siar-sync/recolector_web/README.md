@@ -24,7 +24,7 @@ Pasan una comunidad terminada a SIAR Sync V3. **Escriben en V3 y en GitHub: solo
 | Separar estaciones nuevas y ya existentes en V3 | `lotes/separar_lote.py <lote>` | — |
 | Importar las nuevas | `importar_lote_nuevo_v3.py <lote>`; no escribe nada sin `--aplicar` | `importar_lote_v3.py` (Castilla-La Mancha) |
 | Importar las que V3 ya tiene (conserva sus filas y añade solo las fechas que faltan; exige V3 en pausa) | `lotes/importar_fusion.py <lote>`; no escribe nada sin `--aplicar`. La publica V3 al reanudarse | Andalucía, 3-12-2026 (solo en el servidor) |
-| Publicar las nuevas | `publicar_lote_nuevo_v3.py <lote>`; **publica directamente**, sin modo de prueba | `publicar_lote_v3.py`, `publicar_murcia_auditada_v3.py`, `publicar_valencia_pendiente_v3.py` |
+| Publicar las nuevas | `publicar_lote_nuevo_v3.py <lote>`; **publica directamente**, sin modo de prueba. Usar `/usr/bin/python3` (necesita pandas) y lanzarlo seguido tras importar: si falla, V3 publica los CSV al minuto siguiente, pero sin la ficha de procedencia | `publicar_lote_v3.py`, `publicar_murcia_auditada_v3.py`, `publicar_valencia_pendiente_v3.py` |
 
 Extremadura usó los suyos, en `motor/`: `preparar_extremadura_v3.py`, `incorporar_extremadura_v3.py` y `validar_pendientes_v3.py`.
 

@@ -1,0 +1,55 @@
+{
+  "fecha": "2027-01-01",
+  "origen": "SIAR web, consultada con un navegador automático, sin API; fusionada con los CSV que SIAR Sync V3 ya tenía",
+  "scope": "Madrid, Comunidad de",
+  "snapshot_sha256": "f0341d7d06083ea1448256ddfe4c93f5a91013780ac5253d07058dae4f91aef2",
+  "commit_datos": "d99b13a1a43c3ec1f48b77d8841bf220c9de6407",
+  "estaciones": 3,
+  "filas_anteriores": 16567,
+  "filas_incorporadas": 8651,
+  "fechas_coincidentes": 16566,
+  "celdas_coincidentes_que_difieren_mas_de_0_05": 0,
+  "criterio": "Se conservan exactamente las filas previas de V3; se añaden solo fechas sin fila. Variables extra de suelo excluidas de la copia V3 y conservadas en origen.",
+  "fechas_que_la_api_dio_sin_datos_y_la_web_si_tiene": {
+    "M01": [
+      "2003-11-02"
+    ],
+    "M02": [
+      "2011-03-11",
+      "2011-03-12",
+      "2011-03-13"
+    ]
+  },
+  "estaciones_detalle": [
+    {
+      "station": "M01",
+      "previous": 8095,
+      "added": 336,
+      "overlap": 8095,
+      "old_sha256": "d2d35f7b2a74d35971b260d8b95841a1dbf918b684c32b8158ba1c7860b11d5c",
+      "merged_sha256": "b3ab9548b3f3f4e15599f2e3f4edfc0f7dba4cbdf5fffe6a7c058d0ede017322",
+      "source_sha256": "136dbf364d961f34a603ffaefacc17dba341463c4727ea409821e31307a9eb59",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "M02",
+      "previous": 7272,
+      "added": 1122,
+      "overlap": 7272,
+      "old_sha256": "9d77614155b5110bfd5f3b804b3c6ed2f607e1537d1fa50da968ed259727d149",
+      "merged_sha256": "cbf9d9bd0279d9117d7b9ee8e586d2d12f540c5c4576af87e5a13dd857bd6cc2",
+      "source_sha256": "6a2b44fa409e3765e9c8eb905fcabee1a392f06e9dcaae7a9fd9855d8db13e9c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "M03",
+      "previous": 1200,
+      "added": 7193,
+      "overlap": 1199,
+      "old_sha256": "0e22c345939f82b823038dcea765f289c1d33eed6a1ab78cb0e6d27d84424ec6",
+      "merged_sha256": "290ec621da9918b391e01d523f5d1d63aa348091942e7c674c4c070565fb3a05",
+      "source_sha256": "157a7a16aa30be7b1178e388fd48d82a228dec01fcf2ba213b11962491fb21a2",
+      "excluded_soil_rows": 5697
+    }
+  ]
+}

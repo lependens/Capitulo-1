@@ -1,0 +1,298 @@
+{
+  "source": "SIAR web, consultada con un navegador automático, sin API",
+  "scope": "Aragón",
+  "snapshot_sha256": "7d2e355da101360614536a8ff74eaccebe4ce9ebd4f0fa4e560b160c6e86eb4d",
+  "dates_pending_review": 214,
+  "rows": 383957,
+  "excluded_soil_extra": "Valores de suelo web excluidos de la copia V3; originales preservados en SQLite",
+  "stations": [
+    {
+      "station": "HU01",
+      "rows": 8381,
+      "csv_sha256": "b9e5fe7e73c3604e8c8c1c9ae221fc056d1177decbe012e70e5dbaf3718f4ba6",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU02",
+      "rows": 8395,
+      "csv_sha256": "3ba778daf7ca3cc6431c32654e70ce89b7381004744026a60f832da00edbc29e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU03",
+      "rows": 8393,
+      "csv_sha256": "7e2185268e1669ea8e583e90a264950129c6a81a3aa4e2460046b0ab0ff8f62c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU04",
+      "rows": 8389,
+      "csv_sha256": "9c8e55d1688963e10b1fa538faa352edabccfc15e5587211be7d0743eb5b4ce7",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU05",
+      "rows": 8396,
+      "csv_sha256": "c1026e52ff982ca9939ae2113e9eb25d352f1834d1a98ad775366039eed5b410",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU06",
+      "rows": 8393,
+      "csv_sha256": "c1254b37c05bc2452cc81a6dbae8601c2916e5753ec7ba00be009830e9ad0ae0",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU07",
+      "rows": 8396,
+      "csv_sha256": "01655194ea875a053d8fa30dd45be9e4df122bd6afaa737d1d85f288cc4a9c13",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU08",
+      "rows": 8396,
+      "csv_sha256": "e49dd32240899af7c3598da96cc7f84cf5444c2bb51361dfb446cf34a69653db",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU09",
+      "rows": 8383,
+      "csv_sha256": "d31c53b743799cafaa41d727a9e65656cdedc64ec17921c54b2658233803c19c",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU10",
+      "rows": 8396,
+      "csv_sha256": "8ea2bba9fe4129e8c89de8ecd3a94bc0b62bea4402118071be214710761f02b3",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU12",
+      "rows": 8357,
+      "csv_sha256": "77e889dbd8237812b7bc4b3013917fbc704c02d44585b9356a97c8b992ca7e36",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU13",
+      "rows": 8393,
+      "csv_sha256": "df5121eaa46258196589144d9b1f103b50afbac6b58d10eb2911373bd4ea7f1e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU14",
+      "rows": 8373,
+      "csv_sha256": "37c1c3a1fc8233dcebc0ce88205f523427580704cf32d1a815aa2652eee13561",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU15",
+      "rows": 8376,
+      "csv_sha256": "551e8c227d6f99d40a91b26618754dd92d8245b3b747e52d87b41dd1285363eb",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU17",
+      "rows": 8322,
+      "csv_sha256": "7133ba7841aae1f630f17af216f691b59ca7e7a83b5aa37d9b6f24277e03d0c9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU18",
+      "rows": 7866,
+      "csv_sha256": "cfc5fc81c958e8dc96a752bdaeefee527b34ba5c1a56554a81a1de33e8db3c92",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU19",
+      "rows": 7865,
+      "csv_sha256": "3a87d5098b4dd3a42709cff49ebf2316ad880f04ef22b941b0ca59bfd266eab6",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU20",
+      "rows": 7865,
+      "csv_sha256": "f094637b76f6542eb339bf9216325237d161d3dd7ba380609f353102a431c558",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU21",
+      "rows": 7864,
+      "csv_sha256": "0d736af9142d1e929743fcf0f5ca0cb0d16751d51e1e300f14dd75318640efea",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU22",
+      "rows": 6126,
+      "csv_sha256": "60f5c5d9b25e281c2d544d8923a583b3eea9bc73846b301c197e8916bc82716f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "TE01",
+      "rows": 8396,
+      "csv_sha256": "ae9f31c09ba93c81a4598d58126eb353c953dfc0cce73974580d2e883584f45e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "TE02",
+      "rows": 8396,
+      "csv_sha256": "b10ed585e4d94fdf9c3abb11512bfde44e7c5bcf5fbfcbeceb66429c0695bdbc",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "TE03",
+      "rows": 8356,
+      "csv_sha256": "e35c138e57fed652e7e47d793c914f6c0261904064357bb4b7597a60102ba6bb",
+      "excluded_soil_rows": 5452
+    },
+    {
+      "station": "TE04",
+      "rows": 7872,
+      "csv_sha256": "577347606473aac751e38b44cea410133f1ab8f98e5fd64c6e0a4253614b942f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "TE05",
+      "rows": 7870,
+      "csv_sha256": "12fffed9f88a4924e600938f050ce5a088be72f3fbc2eb5b8bb86352def01575",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "TE06",
+      "rows": 7872,
+      "csv_sha256": "ff65ebaecb0403a5dae4d67f38e81148a6647f186f5dd8c0cac00ec7570c9318",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z01",
+      "rows": 8365,
+      "csv_sha256": "97a386a6887a8e9525a6e3136c514d802dbfb67ac55e966fca1660d637ae7a8e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z02",
+      "rows": 8394,
+      "csv_sha256": "5b34d486eb905b664edf0e228b5a3a3c6a91d9aaae75097db6f8fb4d17b656ce",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z03",
+      "rows": 8390,
+      "csv_sha256": "cd9717a4f5be83867fff3b313e1d63513c6927f00d472f61336951db4030889b",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z04",
+      "rows": 8388,
+      "csv_sha256": "de270098c515198671a19e408bb023e600130308defe95b05ec9aca566d06822",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z05",
+      "rows": 8390,
+      "csv_sha256": "ee8ac0f0c2a0ba1d3f17e9cd13c49cfadb0ac1462ca805609d08387a703a551f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z06",
+      "rows": 8395,
+      "csv_sha256": "9bad2c66f24e9e1fc7b3bf543f44d5bc7ce7940d566d77d70594d671482da6d1",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z07",
+      "rows": 8392,
+      "csv_sha256": "9befa10b2586ea234d05590851640e212af848fe3c6e0d298db5bfc2540f4fa9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z08",
+      "rows": 8396,
+      "csv_sha256": "1c412676fc7b4197fd70d1764c91502873d4d7a3dd190e7df2de9bea47e679c4",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z11",
+      "rows": 8390,
+      "csv_sha256": "8a3dd1f4211dd538955420bf275df61dd4cf13210c48d450cbe47e8260defb81",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z14",
+      "rows": 8396,
+      "csv_sha256": "fc62d04c43cd411864f31b7c70ea7f263708812f3175e352134578a5f3483a83",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z15",
+      "rows": 8387,
+      "csv_sha256": "0da94c6865d2aa05e97b0d723fff273d4ec4ad73f961290c75a2135f04380ec9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z16",
+      "rows": 8362,
+      "csv_sha256": "a01fbc973055fa1beeac894bab2b74c634baa811f543b7d08c74891912dd070e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z17",
+      "rows": 7868,
+      "csv_sha256": "23666bfe522d9f6d4e3d1ed02084e63a24b73419cb2e5397e6b36c646c7dec31",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z18",
+      "rows": 7871,
+      "csv_sha256": "fd46e0d332f8e5654e6c9cd35d441f7cf3bf3bb00704d7cc2dcc4c7f0e96da11",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z20",
+      "rows": 7871,
+      "csv_sha256": "d690c767a0791e211f10646376517ee7b4c75ce61ce4113bd2c6a12a10ec6122",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z21",
+      "rows": 7871,
+      "csv_sha256": "7e7ccf7a4cb4b1946d82196e20d2937ef11aaf54f1bda85308faabf4d668ab55",
+      "excluded_soil_rows": 5342
+    },
+    {
+      "station": "Z22",
+      "rows": 7761,
+      "csv_sha256": "9ff57f669c8568022c0f8a7c467a79b2ddb0a2d2f32b220e328eaed324527c88",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z23",
+      "rows": 6133,
+      "csv_sha256": "c744bda308a269d32fe16e0d93e6537fc807912aed44bd5756c45bbc454d547d",
+      "excluded_soil_rows": 5453
+    },
+    {
+      "station": "Z24",
+      "rows": 6086,
+      "csv_sha256": "392988803d57d8e6204c41d04008abab4f7e10ff34db5e42ab178e6097ef94ea",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z25",
+      "rows": 5963,
+      "csv_sha256": "7cad93ca6e47b258a03fbf9c6be802bb9df6523f286779d0e4ad5a752bb4fd44",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "Z26",
+      "rows": 5958,
+      "csv_sha256": "e22aaa2a3b054785ee135acef55a60ef6399e46a1da52182d6699a191c0fa4b9",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "HU11",
+      "rows": 7843,
+      "csv_sha256": "f823aa61bcbc273f7270ed4f88b7c174941199191b3bc014024d267feceba4be",
+      "excluded_soil_rows": 4900
+    }
+  ]
+}

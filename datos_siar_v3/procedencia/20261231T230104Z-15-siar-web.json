@@ -1,0 +1,172 @@
+{
+  "source": "SIAR web, consultada con un navegador automático, sin API",
+  "scope": "Navarra, Comunidad Foral de",
+  "snapshot_sha256": "9968899c3dab56b81414de60c83ba0c75206568da08c6670d42afaf7f1494624",
+  "dates_pending_review": 2886,
+  "rows": 216257,
+  "excluded_soil_extra": "Valores de suelo web excluidos de la copia V3; originales preservados en SQLite",
+  "stations": [
+    {
+      "station": "NA02",
+      "rows": 8393,
+      "csv_sha256": "595954cd9b3d62b38bb8e9d4e275507a2a143256e55072e1e8a28e0f1e400b1d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA03",
+      "rows": 8398,
+      "csv_sha256": "aca95551a52ee76a21184d09ce9cd321f22373bf45e7a7eb5995372de8045ddd",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA04",
+      "rows": 8398,
+      "csv_sha256": "d449a7a0d122143b6eb39296537d70de7e46d3a8c24533b4c4421bcbcbe6e8f1",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA05",
+      "rows": 8385,
+      "csv_sha256": "0913be014288907105e36fde3e8c00daf5e65d0aa1756ce1c878a92aba362996",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA06",
+      "rows": 8393,
+      "csv_sha256": "673917723a5207ee4126bdf04838b0c1d66217e7c91541b8db5c44393637f266",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA07",
+      "rows": 8380,
+      "csv_sha256": "1cf012dadf42796011ba8009201c2d1bfed80b331b4ef214af01ce85211a05b0",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA08",
+      "rows": 8398,
+      "csv_sha256": "3f5ae54a0dc951663f351f3a3e2e9316f7e7bbacd067594e1ae6ce71ee643218",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA09",
+      "rows": 8310,
+      "csv_sha256": "05fb4eed721a81c7682e9c9f8767f82eb5d96f8aadb9c7d4fb7138f38764e0ad",
+      "excluded_soil_rows": 5393
+    },
+    {
+      "station": "NA10",
+      "rows": 8336,
+      "csv_sha256": "d3eaab065b682ee3da5ec04cb78a46e2cc8d119bc469665b6f1aea462d4617c8",
+      "excluded_soil_rows": 5394
+    },
+    {
+      "station": "NA101",
+      "rows": 8040,
+      "csv_sha256": "e79280868dbe80634df83984a7b8587326d070f90115631c62b849b03b17df50",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA102",
+      "rows": 8046,
+      "csv_sha256": "3fd7b93d0fdd686d29ee45ed4a8e0ff3007efd86db85b2e5209c2950cfb3230f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA103",
+      "rows": 8142,
+      "csv_sha256": "7c795fc252a8ee67e4f910749a9953d113227fec24057680fa69b682fbe35c9b",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA104",
+      "rows": 8268,
+      "csv_sha256": "42c41a830681c5669e3966b348f3e19b56a80cdcc46331eb2f54129168bc5ba1",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA105",
+      "rows": 8123,
+      "csv_sha256": "86c21ad958cd29bb1af96c932e2254c59dee4db738d4bc07a8ca86eba4bad579",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA106",
+      "rows": 8215,
+      "csv_sha256": "20bc005f66a4f883b73ad018f6f0031be50e415bd3e0fb1d4207dcc5f0d91009",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA107",
+      "rows": 8301,
+      "csv_sha256": "7d88cfb849be866ebf063da7bc14aba252ed5c373526678c0b4d83ea52a8d43e",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA108",
+      "rows": 8213,
+      "csv_sha256": "97543873af99ee70fa47d1b9ca85b3e2d42912430194c371f96a4761696dea32",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA109",
+      "rows": 8152,
+      "csv_sha256": "cde10130d3ee896ef9b2bf600507850f3c7101a4e03145b0b77597299bf5ca51",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA11",
+      "rows": 8389,
+      "csv_sha256": "33e31c4d53c205de91f5ad1201ab5e95f5da419043147b56ee672e8b8bcfa10f",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA110",
+      "rows": 7950,
+      "csv_sha256": "6d03f6ca14d41eeea223a2fd290aec2fec39c7fa0a1d72e54b0da30d88ac3270",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA111",
+      "rows": 8144,
+      "csv_sha256": "1445af20c9d948f61e62c10fea7c728c8887e71f28bdf908032a3ca6f0c084a4",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA13",
+      "rows": 8393,
+      "csv_sha256": "a4ef2c9cad851fca550335f273faa45bdc3da0ced9ab5f4253ac0a45eb4c7c0d",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA14",
+      "rows": 8398,
+      "csv_sha256": "1d6212dea2b3e78ffad8d75844734a80df94b566e091555f16485bbe9dfe60de",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA15",
+      "rows": 7874,
+      "csv_sha256": "1b89276860eac9716d8ea44c8b153aee1b7986f856e443803446ac97315acef5",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA16",
+      "rows": 7874,
+      "csv_sha256": "b72d0b2f493a95c0d7d9ac4fa71759721f0f2d5b897c97afaa367825f0fd3b52",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA17",
+      "rows": 5565,
+      "csv_sha256": "bac56516d36ce9741e117386155c3455fa31c34ca16964be80e70a9d05be40aa",
+      "excluded_soil_rows": 0
+    },
+    {
+      "station": "NA18",
+      "rows": 4779,
+      "csv_sha256": "fdbe5bf665f9a7c38486c4f8edfd557434eedea0229bbc84cf9f3d30ce563837",
+      "excluded_soil_rows": 4553
+    }
+  ]
+}
